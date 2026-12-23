@@ -7,3 +7,7 @@ dist/
 # Contact messages from local API runs (personal data)
 api/data/
 .DS_Store
+# Docker secrets such as the Postgres password (decisions/0014)
+secrets/
+# Database dumps contain contact messages (personal data)
+backups/

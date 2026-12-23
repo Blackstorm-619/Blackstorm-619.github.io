@@ -1,7 +1,7 @@
 # 0011: Contact endpoint, storage, anti-spam, and the localhost-only port 8088
 
 - Date: 2026-12-23
-- Status: Accepted. Changes the web port given in 0004 (8080 → 8088, bound to 127.0.0.1).
+- Status: Accepted. Changes the web port given in 0004 (8080 → 8088, bound to 127.0.0.1). The JSONL storage in Docker is superseded by [0014](0014-postgres-driver-migrations-secrets.md) (PostgreSQL); the rest stands.
 
 ## Context
 Phase 3 adds `POST /api/contact` and a form on the site. The site is public through ngrok, so the endpoint will get spam and abuse. There is no database until Phase 4. Messages contain personal data (names and email addresses).

@@ -16,6 +16,8 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0010 | [`shared/` folder and api runtime (type stripping, no build)](0010-shared-folder-and-api-runtime.md) | Accepted |
 | 0011 | [Contact endpoint, anti-spam, localhost-only port 8088](0011-contact-endpoint-and-anti-abuse.md) | Accepted (changes 0004's port) |
 | 0012 | [Repos cache in the api, frontend falls back to snapshot](0012-repos-cache-and-frontend-fallback.md) | Accepted (extends 0002) |
+| 0013 | [Public site on GitHub Pages, deployed from this repo](0013-github-pages-static-deploy.md) | Accepted (Phase 5) |
+| 0014 | [PostgreSQL: postgres.js, SQL migrations, password as a Compose secret](0014-postgres-driver-migrations-secrets.md) | Accepted |
 
 ## Template
 

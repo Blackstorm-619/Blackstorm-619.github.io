@@ -12,8 +12,11 @@ RUN npm ci --omit=dev && npm cache clean --force
 # Same layout as the repo, so ../../shared imports resolve.
 COPY shared/ /app/shared/
 COPY api/src ./src
+# Applied at startup (decisions/0014); scripts/ holds the one-off JSONL import.
+COPY api/migrations ./migrations
+COPY api/scripts ./scripts
 
-# Contact messages are written here; docker-compose mounts a named volume on it.
+# Used only when no database is configured (the JSONL file store).
 RUN mkdir -p data && chown node:node data
 USER node
 

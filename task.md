@@ -48,7 +48,7 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 
 ## Phase 3: Backend ([0005](decisions/0005-phased-architecture-fastify-postgres.md), [0010](decisions/0010-shared-folder-and-api-runtime.md), [0011](decisions/0011-contact-endpoint-and-anti-abuse.md), [0012](decisions/0012-repos-cache-and-frontend-fallback.md))
 - [x] `shared/`: types, site config (moved from `web/`), GitHub fetch, contact limits
-- [x] `api/` Fastify + TS service (runs with type stripping), Dockerfile (non-root, healthcheck), Compose entry with the `api-data` volume
+- [x] `api/` Fastify + TS service (runs with type stripping), Dockerfile (non-root, healthcheck), Compose entry with the `api-data` volume (replaced by PostgreSQL in Phase 4)
 - [x] nginx `/api/` proxy (resolves the api per request, so the site still loads if the api is down)
 - [x] `GET /api/repos`: 1 h in-memory cache, shared in-flight fetch, stale fallback, 60 s back-off
 - [x] `POST /api/contact`: strict schema, honeypot, 5/h per-IP rate limit, JSONL store (mode 0600), logs ids only
@@ -59,8 +59,20 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [ ] **User:** try the contact form in a browser (http://localhost:8088 or the ngrok URL)
 - [ ] Optional: get notified of new messages (email or similar, needs a new decision)
 
-## Phase 4: Database ([0005](decisions/0005-phased-architecture-fastify-postgres.md)), outline
-- [ ] `postgres` Compose service with a named volume
-- [ ] Choose a migration tool (new decision record)
-- [ ] Tables: contact messages, cached repo data
-- [ ] `DATABASE_URL` in `.env`
+## Phase 4: Database ([0005](decisions/0005-phased-architecture-fastify-postgres.md), [0014](decisions/0014-postgres-driver-migrations-secrets.md))
+- [x] `db` Compose service: `postgres:18-alpine`, `db-data` volume, healthcheck, no published port. The api waits for it to be healthy.
+- [x] Driver and migration tool chosen: postgres.js v4, plus plain SQL files in `api/migrations/` applied at startup by `src/db/migrate.ts` (one transaction, advisory lock)
+- [x] Tables (`0001_init.sql`): `contact_messages`, `repos_cache` (single row, keyed by the featured-repo list)
+- [x] Password as a Compose secret (`secrets/postgres_password.txt`, gitignored, random) instead of `DATABASE_URL` in `.env`. The api still accepts `DATABASE_URL` and `PG*` variables, and without them it falls back to the JSONL file.
+- [x] Repos cache survives restarts: loaded in the background at startup, saved after each fetch
+- [x] Imported the 2 Phase 3 messages with `scripts/import-messages.ts` (can be run again safely). Removed the `api-data` mount.
+- [x] Tests: 20 unit tests, plus 5 database tests (`TEST_DATABASE_URL`, `*_test` databases only). They caught JSON being encoded twice in `jsonb`, which is now fixed.
+- [x] Verified (2026-12-23): migration applied; contact rows stored; repos served from the DB after an api restart with no GitHub call; with the DB stopped, contact returns 500 while repos and health still work; it recovers without a restart; with no DB reachable at startup it exits 1 at once (Docker restarts it); ngrok `/`, `/api/health` and `/api/repos` all 200
+- [ ] **User:** once happy, delete the old volume: `docker volume rm projects_api-data`
+- [ ] Optional: scheduled backups (`pg_dump` into `backups/`, gitignored)
+
+## Phase 5: Public site on GitHub Pages ([0013](decisions/0013-github-pages-static-deploy.md)), outline
+- [ ] Static build mode (`VITE_API_ENABLED=false`): snapshot repos, contact links instead of the form
+- [ ] GitHub Actions workflow: build `web/` and deploy to Pages, plus a daily run to refresh `repos.json`
+- [ ] Before going public: scan the git history for secrets, decide about the ngrok URL in this file, add a license
+- [ ] **User:** create the GitHub repo (`Blackstorm-619.github.io` for a root URL) and push

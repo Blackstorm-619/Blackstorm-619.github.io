@@ -8,3 +8,6 @@ task.md
 # Contact messages (personal data) must never end up in an image.
 api/data
 api/test
+# Secrets and database dumps must never end up in an image.
+secrets
+backups

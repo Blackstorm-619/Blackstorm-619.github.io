@@ -1,10 +1,17 @@
 # Start everything:   docker compose up --build -d
 # Public URL:         open http://localhost:4040 (ngrok inspector)
-# Stop:               docker compose down   (contact messages persist in the api-data volume)
+# Stop:               docker compose down   (the database persists in the db-data volume;
+#                     `down -v` deletes it, and every contact message with it)
 #
 # Reads these from .env in this folder (create it yourself; it is gitignored):
 #   NGROK_AUTHTOKEN=...   required for the ngrok service
 #   GITHUB_TOKEN=...      optional, raises the API's GitHub rate limit
+#
+# Needs secrets/postgres_password.txt (gitignored). Create it once with a random value:
+#   node -e "require('fs').mkdirSync('secrets',{recursive:true});require('fs').writeFileSync('secrets/postgres_password.txt',require('crypto').randomBytes(24).toString('base64url'))"
+# Postgres only reads it when the db-data volume is first created (decisions/0014).
+# Outside Docker Desktop (Linux, CI), Compose mounts it with the host's owner and mode, so it must be
+# readable by the containers' users (postgres and node): `chmod 644 secrets/postgres_password.txt`.
 
 services:
   web:
@@ -30,8 +37,36 @@ services:
       # nginx + ngrok sit in front of the api (decisions/0011).
       TRUST_PROXY_HOPS: "2"
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      # PostgreSQL (decisions/0014). The password is a secret file, not an environment variable.
+      PGHOST: db
+      PGUSER: portfolio
+      PGDATABASE: portfolio
+      PGPASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:18-alpine
+    # No published port: only the api reaches it, over the Compose network.
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
     volumes:
-      - api-data:/app/api/data
+      # Postgres 18 images keep data under /var/lib/postgresql/<version>/, so mount the parent.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     restart: unless-stopped
 
   ngrok:
@@ -46,7 +81,9 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Phase 4: postgres, with a named volume
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
 
 volumes:
-  api-data:
+  db-data:

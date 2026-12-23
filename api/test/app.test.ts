@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import type { Repo, ReposResponse } from '../../shared/types.ts'
 import { buildApp, type AppOptions } from '../src/app.ts'
+import type { ReposCacheEntry, ReposCacheStore } from '../src/routes/repos.ts'
 import { createMemoryStore } from '../src/store.ts'
 
 const sampleRepo: Repo = {
@@ -92,6 +93,75 @@ describe('GET /api/repos', () => {
     const res = await app.inject({ method: 'GET', url: '/api/repos' })
     assert.equal(res.statusCode, 503)
     assert.ok(res.json<{ error: string }>().error)
+  })
+})
+
+describe('GET /api/repos with a persisted cache', () => {
+  function memoryCache(initial: ReposCacheEntry | null = null) {
+    const saved: ReposCacheEntry[] = []
+    const cache: ReposCacheStore & { saved: ReposCacheEntry[] } = {
+      saved,
+      async load() {
+        return initial
+      },
+      async save(entry) {
+        saved.push(entry)
+      },
+    }
+    return cache
+  }
+  const githubDown = async (): Promise<Repo[]> => {
+    throw new Error('GitHub down')
+  }
+
+  it('serves a fresh saved copy after a restart without calling GitHub', async () => {
+    let calls = 0
+    const { app } = await makeApp({
+      now: () => 10_000,
+      reposTtlMs: 60_000,
+      reposCache: memoryCache({ repos: [sampleRepo], fetchedAt: 5_000 }),
+      fetchRepos: async () => (calls++, []),
+    })
+    const res = await app.inject({ method: 'GET', url: '/api/repos' })
+    assert.equal(res.json<ReposResponse>().source, 'github')
+    assert.deepEqual(res.json<ReposResponse>().repos, [sampleRepo])
+    assert.equal(calls, 0)
+  })
+
+  it('serves an expired saved copy as stale when GitHub is down, instead of 503', async () => {
+    const { app } = await makeApp({
+      now: () => 999_999,
+      reposTtlMs: 1000,
+      reposCache: memoryCache({ repos: [sampleRepo], fetchedAt: 0 }),
+      fetchRepos: githubDown,
+    })
+    const res = await app.inject({ method: 'GET', url: '/api/repos' })
+    assert.equal(res.statusCode, 200)
+    assert.equal(res.json<ReposResponse>().source, 'stale')
+  })
+
+  it('saves each successful fetch', async () => {
+    const cache = memoryCache()
+    const { app } = await makeApp({ now: () => 42, reposCache: cache })
+    await app.inject({ method: 'GET', url: '/api/repos' })
+    await new Promise((r) => setImmediate(r)) // the save isn't awaited by the route
+    assert.deepEqual(cache.saved, [{ repos: [sampleRepo], fetchedAt: 42 }])
+  })
+
+  it('still works when the store fails to load or save', async () => {
+    const { app } = await makeApp({
+      reposCache: {
+        load: async () => {
+          throw new Error('db down')
+        },
+        save: async () => {
+          throw new Error('db down')
+        },
+      },
+    })
+    const res = await app.inject({ method: 'GET', url: '/api/repos' })
+    assert.equal(res.statusCode, 200)
+    assert.equal(res.json<ReposResponse>().source, 'github')
   })
 })
 

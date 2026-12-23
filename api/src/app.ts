@@ -5,12 +5,14 @@ import rateLimit from '@fastify/rate-limit'
 import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify'
 import type { ApiError, Repo } from '../../shared/types.ts'
 import { contactRoutes } from './routes/contact.ts'
-import { reposRoutes } from './routes/repos.ts'
+import { reposRoutes, type ReposCacheStore } from './routes/repos.ts'
 import type { MessageStore } from './store.ts'
 
 export interface AppOptions {
   fetchRepos: () => Promise<Repo[]>
   reposTtlMs: number
+  /** Keeps the last good repos across restarts (PostgreSQL). Optional. */
+  reposCache?: ReposCacheStore
   store: MessageStore
   /** Per-IP limit for POST /api/contact. */
   contactRateLimit?: { max: number; timeWindow: number | string }
@@ -46,7 +48,12 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   await app.register(rateLimit, { global: false })
 
   app.get('/api/health', async () => ({ status: 'ok' }))
-  await app.register(reposRoutes, { fetchRepos: options.fetchRepos, ttlMs: options.reposTtlMs, now: options.now })
+  await app.register(reposRoutes, {
+    fetchRepos: options.fetchRepos,
+    ttlMs: options.reposTtlMs,
+    now: options.now,
+    persisted: options.reposCache,
+  })
   await app.register(contactRoutes, {
     store: options.store,
     rateLimit: options.contactRateLimit ?? { max: 5, timeWindow: '1 hour' },
