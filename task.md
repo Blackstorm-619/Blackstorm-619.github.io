@@ -37,7 +37,14 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [x] Verified ngrok (2026-12-23): the public URL serves the site (200), the resume PDF and deep links. URL: `https://tinsel-doorstop-pranker.ngrok-free.dev`.
 - [x] Resume: `web/public/resume.pdf` (provided by the user), with `resumeUrl: '/resume.pdf'`
 - [ ] Check whether the ngrok URL stays the same after `docker compose restart ngrok`. If it changes, pin the domain from the ngrok dashboard with `--url` in `docker-compose.yml`.
-- [ ] **User:** commit Phase 0–2 when ready
+- [x] Committed Phases 0–2 as `c528273` on `master` (2026-12-23). Added `.gitattributes` to keep LF line endings.
+
+## Tooling ([0009](decisions/0009-code-review-hook.md))
+- [x] `code-reviewer` subagent and FileChanged review hook, tested live (2026-12-23)
+- [x] Fixed the review's first finding: validate `homepage` URLs in `fetch-repos.ts`
+- [ ] Open from an earlier review: `getProfile()` in `web/src/lib/api.ts` is synchronous, unlike the "all async" rule. Fix it in Phase 3, when the profile might come from the API.
+- [ ] Open from an earlier review (nit): `ProjectCard.tsx` has identical "Code →" and "Live →" link names on every card. Add aria-labels that include the project name.
+- [ ] Open from an earlier review: `Projects.tsx` effect has no cancellation. Fix it in Phase 3, when `getRepos` makes real requests.
 
 ## Phase 3: Backend ([0005](decisions/0005-phased-architecture-fastify-postgres.md)), outline
 - [ ] `api/` Fastify + TS service with Dockerfile and Compose entry

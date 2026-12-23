@@ -12,6 +12,7 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0006 | [Secrets live in an untracked .env](0006-secrets-in-env-file.md)         | Accepted |
 | 0007 | [Fetch script runs on Node's built-in TS support](0007-run-build-script-with-native-node-ts.md) | Accepted |
 | 0008 | [Docker build details (no build token, root context, no .env.example)](0008-docker-build-details.md) | Accepted |
+| 0009 | [Automatic code review on file change (hook + subagent)](0009-code-review-hook.md) | Accepted |
 
 ## Template
 

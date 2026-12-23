@@ -32,6 +32,16 @@ const headers: Record<string, string> = {
 }
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
 
+function safeWebUrl(value: string | null): string | null {
+  if (!value) return null
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
 async function fetchRepo(name: string): Promise<GitHubRepo> {
   const res = await fetch(`https://api.github.com/repos/${config.githubUser}/${name}`, { headers })
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status} ${res.statusText}`)
@@ -50,7 +60,8 @@ async function main() {
           language: gh.language,
           stars: gh.stargazers_count,
           topics: gh.topics ?? [],
-          homepage: gh.homepage || null,
+          // Free-text field on GitHub: only keep real web URLs so a `javascript:` value never reaches an href.
+          homepage: safeWebUrl(gh.homepage),
           url: gh.html_url,
           updatedAt: gh.pushed_at,
         }
