@@ -34,7 +34,7 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [!] `.env.example`: blocked by the `.env.*` deny rule, see 0008. The `.env` format is documented in `docker-compose.yml`.
 - [x] Verified web: healthy, `/` returns 200 no-cache, deep link returns index.html, assets are gzipped and cached for a year, missing asset returns 404, and GitHub is reachable from the build
 - [x] **User:** create `projects/.env` containing `NGROK_AUTHTOKEN=<token>`
-- [x] Verified ngrok (2026-12-23): the public URL serves the site (200), the resume PDF and deep links. URL: `https://tinsel-doorstop-pranker.ngrok-free.dev`.
+- [x] Verified ngrok (2026-12-23): the public URL serves the site (200), the resume PDF and deep links. Find the URL with `curl -s http://localhost:4040/api/tunnels`.
 - [x] Resume: `web/public/resume.pdf` (provided by the user), with `resumeUrl: '/resume.pdf'`
 - [ ] Check whether the ngrok URL stays the same after `docker compose restart ngrok`. If it changes, pin the domain from the ngrok dashboard with `--url` in `docker-compose.yml`.
 - [x] Committed Phases 0–2 as `c528273` on `master` (2026-12-23). Added `.gitattributes` to keep LF line endings.
@@ -71,8 +71,12 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [ ] **User:** once happy, delete the old volume: `docker volume rm projects_api-data`
 - [ ] Optional: scheduled backups (`pg_dump` into `backups/`, gitignored)
 
-## Phase 5: Public site on GitHub Pages ([0013](decisions/0013-github-pages-static-deploy.md)), outline
-- [ ] Static build mode (`VITE_API_ENABLED=false`): snapshot repos, contact links instead of the form
-- [ ] GitHub Actions workflow: build `web/` and deploy to Pages, plus a daily run to refresh `repos.json`
-- [ ] Before going public: scan the git history for secrets, decide about the ngrok URL in this file, add a license
-- [ ] **User:** create the GitHub repo (`Blackstorm-619.github.io` for a root URL) and push
+## Phase 5: Public site on GitHub Pages ([0013](decisions/0013-github-pages-static-deploy.md), [0015](decisions/0015-pages-build-mode-and-workflow.md))
+- [x] Static build: `npm run build:pages` (Vite mode `pages`): snapshot repos, no form, no `/api` code in the bundle
+- [x] Base path from `VITE_BASE`; `resumeUrl` and assets follow it (checked with `/portfolio/`)
+- [x] `.github/workflows/pages.yml`: lint, build and deploy on push, daily at 03:17 UTC, or by hand
+- [x] Git history scanned (2026-12-23): no tokens, keys, `.env` or message files ever committed; the only author email is the public gmail
+- [x] MIT license (`LICENSE`, added when the GitHub repo was created). Removed the ngrok URL from this file; it's still in older commits, which is harmless.
+- [x] **User:** created `Blackstorm-619/Blackstorm-619.github.io` (site at https://blackstorm-619.github.io/). Local `master` renamed to `main` and merged with GitHub's initial commit.
+- [ ] **User:** on GitHub, Settings → Pages → Source: "GitHub Actions"
+- [ ] Push (`git remote add origin ...`, `git push -u origin master`) and check the first workflow run and the live site

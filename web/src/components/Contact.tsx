@@ -1,4 +1,5 @@
 import type { ContactLink } from '../../../shared/types.ts'
+import { apiEnabled } from '../lib/api.ts'
 import styles from './Contact.module.css'
 import { ContactForm } from './ContactForm.tsx'
 
@@ -21,7 +22,8 @@ export function Contact({ links }: { links: ContactLink[] }) {
           </li>
         ))}
       </ul>
-      <ContactForm />
+      {/* The static GitHub Pages build has no server to receive messages (decisions/0015). */}
+      {apiEnabled && <ContactForm />}
     </section>
   )
 }

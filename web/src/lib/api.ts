@@ -5,11 +5,18 @@ import config from '../../../shared/portfolio.config.ts'
 import snapshot from '../data/repos.json'
 
 /**
- * Featured repos from the API (cached GitHub data). If the API can't be reached, for example
- * in a static-only deploy or with `npm run dev` and no API running, the build-time snapshot is
- * used instead, so the projects section never ends up empty.
+ * False in the static build for GitHub Pages (`npm run build:pages`, Vite mode "pages",
+ * decisions/0015): there is no server, so nothing calls /api and the contact form is hidden.
+ */
+export const apiEnabled = import.meta.env.MODE !== 'pages'
+
+/**
+ * Featured repos from the API (cached GitHub data). In the static build, or if the API can't be
+ * reached (for example `npm run dev` with no API running), the build-time snapshot is used
+ * instead, so the projects section never ends up empty.
  */
 export async function getRepos(signal?: AbortSignal): Promise<Repo[]> {
+  if (!apiEnabled) return snapshot as Repo[]
   try {
     const res = await fetch('/api/repos', { signal, headers: { Accept: 'application/json' } })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -28,7 +35,16 @@ export async function getRepos(signal?: AbortSignal): Promise<Repo[]> {
  */
 export function getProfile(): Omit<PortfolioConfig, 'featuredRepos'> {
   const { featuredRepos: _unused, ...profile } = config
-  return profile
+  return { ...profile, resumeUrl: profile.resumeUrl && sitePath(profile.resumeUrl) }
+}
+
+/**
+ * Turns a site-root path from the config ("/resume.pdf") into one that works under the deploy's
+ * base path: GitHub Pages serves a project repo at /<repo>/. Full URLs are returned unchanged.
+ */
+function sitePath(url: string): string {
+  if (!url.startsWith('/') || url.startsWith('//')) return url
+  return import.meta.env.BASE_URL.replace(/\/$/, '') + url
 }
 
 /** Sends the contact form. Throws an Error with a message that can be shown to the user. */

@@ -18,6 +18,7 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0012 | [Repos cache in the api, frontend falls back to snapshot](0012-repos-cache-and-frontend-fallback.md) | Accepted (extends 0002) |
 | 0013 | [Public site on GitHub Pages, deployed from this repo](0013-github-pages-static-deploy.md) | Accepted (Phase 5) |
 | 0014 | [PostgreSQL: postgres.js, SQL migrations, password as a Compose secret](0014-postgres-driver-migrations-secrets.md) | Accepted |
+| 0015 | [GitHub Pages build: Vite mode, base path, workflow](0015-pages-build-mode-and-workflow.md) | Accepted |
 
 ## Template
 

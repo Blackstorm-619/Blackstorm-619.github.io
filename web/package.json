@@ -7,6 +7,7 @@
     "dev": "vite",
     "fetch-repos": "node scripts/fetch-repos.ts",
     "build": "npm run fetch-repos && tsc -b && vite build",
+    "build:pages": "npm run fetch-repos && tsc -b && vite build --mode pages",
     "lint": "oxlint",
     "preview": "vite preview"
   },
