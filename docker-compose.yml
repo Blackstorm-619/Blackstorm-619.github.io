@@ -1,0 +1,30 @@
+# Start everything:   docker compose up --build -d
+# Public URL:         open http://localhost:4040 (ngrok inspector)
+# Stop:               docker compose down
+#
+# Reads NGROK_AUTHTOKEN from .env in this folder (copy .env.example to .env).
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: portfolio-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    command: http web:80
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports:
+      - "127.0.0.1:4040:4040" # inspector, only reachable from this machine
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Phase 3: api (Fastify), behind nginx at /api/
+  # Phase 4: postgres, with a named volume

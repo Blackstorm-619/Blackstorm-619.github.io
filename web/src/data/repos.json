@@ -1,0 +1,62 @@
+[
+  {
+    "name": "LLM_from_scratch_solo",
+    "description": "A GPT-style language model built from first principles in Python and PyTorch: tokenization, multi-head self-attention, transformer blocks and a full pretraining loop.",
+    "language": "Jupyter Notebook",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/LLM_from_scratch_solo",
+    "updatedAt": "2026-08-21T13:33:43Z"
+  },
+  {
+    "name": "feedrank",
+    "description": "C++ social feed system with Max Heap ranking, SQLite, and Docker",
+    "language": "C++",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/feedrank",
+    "updatedAt": "2026-07-15T12:56:22Z"
+  },
+  {
+    "name": "pathfinding-visualizer",
+    "description": "Interactive C++ pathfinding algorithm visualizer with Dijkstra, A*, BFS, DFS",
+    "language": "C++",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/pathfinding-visualizer",
+    "updatedAt": "2026-07-09T12:41:06Z"
+  },
+  {
+    "name": "Motiverse_video_query",
+    "description": "LLM-powered video query system - MotiveVerse Hackathon 2nd Place, Score - 83.2/90",
+    "language": "Jupyter Notebook",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/Motiverse_video_query",
+    "updatedAt": "2026-07-08T11:39:38Z"
+  },
+  {
+    "name": "flask-ecommerce-app",
+    "description": "Full-stack e-commerce app in Flask: accounts, product pages, cart, checkout and reviews, with SQLAlchemy and SQLite.",
+    "language": "HTML",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/flask-ecommerce-app",
+    "updatedAt": "2026-05-08T18:24:26Z"
+  },
+  {
+    "name": "Chatbots-",
+    "description": "A collection of chatbot projects in Python.",
+    "language": "Python",
+    "stars": 0,
+    "topics": [],
+    "homepage": null,
+    "url": "https://github.com/Blackstorm-619/Chatbots-",
+    "updatedAt": "2026-12-22T10:46:27Z"
+  }
+]

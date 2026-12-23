@@ -1,0 +1,32 @@
+# Decisions
+
+One file per decision, numbered in order (`NNNN-short-title.md`). Records are never deleted: when a decision changes, write a new record and set the old one's status to `Superseded by NNNN`.
+
+| #    | Decision                                                                 | Status   |
+|------|--------------------------------------------------------------------------|----------|
+| 0001 | [Frontend: Vite + React + TypeScript](0001-frontend-vite-react-ts.md)    | Accepted |
+| 0002 | [GitHub data fetched at build time](0002-github-data-at-build-time.md)   | Accepted |
+| 0003 | [Hand-picked repo list in config](0003-hand-picked-repo-list.md)         | Accepted |
+| 0004 | [Docker + nginx + ngrok via Compose](0004-docker-nginx-ngrok-compose.md) | Accepted |
+| 0005 | [Phased architecture: Fastify + PostgreSQL later](0005-phased-architecture-fastify-postgres.md) | Accepted |
+| 0006 | [Secrets live in an untracked .env](0006-secrets-in-env-file.md)         | Accepted |
+| 0007 | [Fetch script runs on Node's built-in TS support](0007-run-build-script-with-native-node-ts.md) | Accepted |
+| 0008 | [Docker build details (no build token, root context, no .env.example)](0008-docker-build-details.md) | Accepted |
+
+## Template
+
+```markdown
+# NNNN: Title
+
+- Date: YYYY-MM-DD
+- Status: Accepted | Superseded by NNNN
+
+## Context
+What problem or question led to this decision.
+
+## Decision
+What we chose.
+
+## Consequences
+What this makes easier or harder, and what to revisit later.
+```
