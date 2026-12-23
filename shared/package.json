@@ -1,0 +1,6 @@
+{
+  "name": "@portfolio/shared",
+  "private": true,
+  "description": "Config, types and GitHub helpers used by both web/ and api/. No dependencies; imported by relative path.",
+  "type": "module"
+}

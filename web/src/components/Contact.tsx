@@ -1,7 +1,7 @@
-import type { ContactLink } from '../types.ts'
+import type { ContactLink } from '../../../shared/types.ts'
 import styles from './Contact.module.css'
+import { ContactForm } from './ContactForm.tsx'
 
-// Phase 3 adds a contact form here that posts to /api/contact.
 export function Contact({ links }: { links: ContactLink[] }) {
   return (
     <section id="contact" className="container section">
@@ -21,6 +21,7 @@ export function Contact({ links }: { links: ContactLink[] }) {
           </li>
         ))}
       </ul>
+      <ContactForm />
     </section>
   )
 }

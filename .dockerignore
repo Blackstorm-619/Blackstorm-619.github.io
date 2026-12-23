@@ -5,3 +5,6 @@
 .git
 decisions
 task.md
+# Contact messages (personal data) must never end up in an image.
+api/data
+api/test

@@ -1,7 +1,7 @@
 # 0004: Serve with nginx in Docker, expose with ngrok, all via Compose
 
 - Date: 2026-12-22
-- Status: Accepted. The GITHUB_TOKEN build secret is superseded by [0008](0008-docker-build-details.md).
+- Status: Accepted. The GITHUB_TOKEN build secret is superseded by [0008](0008-docker-build-details.md). The host port is superseded by [0011](0011-contact-endpoint-and-anti-abuse.md) (now `127.0.0.1:8088`).
 
 ## Context
 The site must run in a Docker container, be served by nginx, and be reachable publicly through ngrok.

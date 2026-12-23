@@ -4,4 +4,6 @@ dist/
 .env.*
 !.env.example
 *.log
+# Contact messages from local API runs (personal data)
+api/data/
 .DS_Store

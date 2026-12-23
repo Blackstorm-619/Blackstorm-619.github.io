@@ -1,4 +1,4 @@
-import type { Repo } from '../types.ts'
+import type { Repo } from '../../../shared/types.ts'
 import styles from './ProjectCard.module.css'
 
 // GitHub's colors for the languages that appear in the featured repos; others fall back to grey.
@@ -19,11 +19,12 @@ function displayName(name: string) {
 const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' })
 
 export function ProjectCard({ repo }: { repo: Repo }) {
+  const title = displayName(repo.name)
   return (
     <article className={styles.card}>
       <h3 className={styles.title}>
         <a href={repo.url} target="_blank" rel="noreferrer">
-          {displayName(repo.name)}
+          {title}
         </a>
       </h3>
       <p className={styles.description}>{repo.description || 'No description yet.'}</p>
@@ -47,17 +48,24 @@ export function ProjectCard({ repo }: { repo: Repo }) {
             {repo.language}
           </span>
         )}
-        {repo.stars > 0 && <span>★ {repo.stars}</span>}
+        {repo.stars > 0 && (
+          <span>
+            <span aria-hidden="true">★</span> {repo.stars}
+            <span className="sr-only"> {repo.stars === 1 ? 'star' : 'stars'}</span>
+          </span>
+        )}
         <span>Updated {dateFormat.format(new Date(repo.updatedAt))}</span>
       </div>
 
       <div className={styles.links}>
+        {/* Every card has the same visible link text, so hidden text adds the project name.
+            The accessible name still starts with the visible word ("Code", "Live"): WCAG 2.5.3. */}
         <a href={repo.url} target="_blank" rel="noreferrer">
-          Code →
+          Code<span className="sr-only"> for {title} on GitHub</span> <span aria-hidden="true">→</span>
         </a>
         {repo.homepage && (
           <a href={repo.homepage} target="_blank" rel="noreferrer">
-            Live →
+            Live<span className="sr-only"> site for {title}</span> <span aria-hidden="true">→</span>
           </a>
         )}
       </div>

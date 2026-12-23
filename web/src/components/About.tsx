@@ -1,4 +1,4 @@
-import type { PortfolioConfig } from '../types.ts'
+import type { PortfolioConfig } from '../../../shared/types.ts'
 import styles from './About.module.css'
 
 type Props = Pick<PortfolioConfig, 'skills'> & { paragraphs: PortfolioConfig['about'] }

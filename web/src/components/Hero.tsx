@@ -1,4 +1,4 @@
-import type { PortfolioConfig } from '../types.ts'
+import type { PortfolioConfig } from '../../../shared/types.ts'
 import styles from './Hero.module.css'
 
 type Props = { profile: Pick<PortfolioConfig, 'name' | 'title' | 'tagline' | 'githubUser' | 'resumeUrl'> }

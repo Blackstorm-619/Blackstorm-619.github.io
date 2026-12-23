@@ -1,4 +1,4 @@
-import type { PortfolioConfig } from './src/types.ts'
+import type { PortfolioConfig } from './types.ts'
 
 // Edit this file to change what the site says. Content is taken from the GitHub profile README
 // (github.com/Blackstorm-619/Blackstorm-619).

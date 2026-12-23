@@ -13,6 +13,9 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0007 | [Fetch script runs on Node's built-in TS support](0007-run-build-script-with-native-node-ts.md) | Accepted |
 | 0008 | [Docker build details (no build token, root context, no .env.example)](0008-docker-build-details.md) | Accepted |
 | 0009 | [Automatic code review on file change (hook + subagent)](0009-code-review-hook.md) | Accepted |
+| 0010 | [`shared/` folder and api runtime (type stripping, no build)](0010-shared-folder-and-api-runtime.md) | Accepted |
+| 0011 | [Contact endpoint, anti-spam, localhost-only port 8088](0011-contact-endpoint-and-anti-abuse.md) | Accepted (changes 0004's port) |
+| 0012 | [Repos cache in the api, frontend falls back to snapshot](0012-repos-cache-and-frontend-fallback.md) | Accepted (extends 0002) |
 
 ## Template
 

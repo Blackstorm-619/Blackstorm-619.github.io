@@ -17,7 +17,7 @@ Set `GITHUB_TOKEN` in the environment for a higher GitHub API rate limit. It's o
 
 ## Where things are
 
-- `portfolio.config.ts`: name, bio, skills, contact links and the featured repo list. Edit this to change site content.
+- `../shared/portfolio.config.ts`: name, bio, skills, contact links and the featured repo list. Edit this to change site content.
 - `scripts/fetch-repos.ts`: writes `src/data/repos.json`. On failure it keeps the existing file.
 - `src/lib/api.ts`: the only data-access module. Components must not import data directly.
 - `src/components/`: one component per section, each with a `.module.css`.
