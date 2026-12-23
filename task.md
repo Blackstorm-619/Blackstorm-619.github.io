@@ -78,5 +78,6 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [x] Git history scanned (2026-12-23): no tokens, keys, `.env` or message files ever committed; the only author email is the public gmail
 - [x] MIT license (`LICENSE`, added when the GitHub repo was created). Removed the ngrok URL from this file; it's still in older commits, which is harmless.
 - [x] **User:** created `Blackstorm-619/Blackstorm-619.github.io` (site at https://blackstorm-619.github.io/). Local `master` renamed to `main` and merged with GitHub's initial commit.
-- [ ] **User:** on GitHub, Settings → Pages → Source: "GitHub Actions"
-- [ ] Push (`git remote add origin ...`, `git push -u origin master`) and check the first workflow run and the live site
+- [x] Pages source: "GitHub Actions"
+- [x] Pushed to `origin/main` (2026-12-23). First workflow run succeeded, and https://blackstorm-619.github.io/ serves the site, `/resume.pdf` and the favicon (all 200), with no `/api` calls in the bundle.
+- [ ] **User:** look over the live site in a browser
