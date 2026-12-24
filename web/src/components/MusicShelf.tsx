@@ -82,10 +82,9 @@ interface Props {
 }
 
 /**
- * Music (milestone 8, decisions/0022): one compact centred column (420px at most): the dark
- * Spotify player, the selected song's cover with a glossy record half out to its right and a
- * a tray of thumbnails between two rails (as wide as the player) that the cover sits on, and a
- * title + status label. Picking a thumbnail swaps the featured cover (the record slides back in and
+ * Music (milestone 8, decisions/0022): one centred column (760px at most): the slim dark
+ * Spotify player, the selected song's cover with a glossy record half out to its right, and a
+ * tray of thumbnails between two rails (as wide as the player) that the cover sits on. Picking a thumbnail swaps the featured cover (the record slides back in and
  * out again) and loads the track. The record spins only while Spotify reports playback (never
  * with reduced motion: CSS). Tracks without a link show a message in the player slot; songs
  * without a cover get a typographic sleeve.
@@ -93,8 +92,6 @@ interface Props {
 export function MusicShelf({ items }: Props) {
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
-  // Playback has started on the selected song at least once ("Paused" rather than "Selected").
-  const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0) // bumped by Retry: runs the player effect again
   const hostRef = useRef<HTMLDivElement>(null)
@@ -132,12 +129,10 @@ export function MusicShelf({ items }: Props) {
             loadDark(created, wantedUriRef.current ?? firstUri)
             created.addListener('playback_started', () => {
               setPlaying(true)
-              setStarted(true)
             })
             created.addListener('playback_update', (event) => {
               if (typeof event.data?.isPaused !== 'boolean') return
               setPlaying(!event.data.isPaused)
-              if (!event.data.isPaused) setStarted(true)
             })
           })
         })
@@ -171,7 +166,6 @@ export function MusicShelf({ items }: Props) {
     if (index === active) return
     setActive(index)
     setPlaying(false)
-    setStarted(false)
     const uri = uris[index]
     wantedUriRef.current = uri
     if (uri && controllerRef.current) loadDark(controllerRef.current, uri)
@@ -250,19 +244,14 @@ export function MusicShelf({ items }: Props) {
           })}
         </ul>
       </div>
-      {/* Which song is selected, and what the player is doing with it. */}
-      <p className={styles.nowLabel}>
-        <span className={styles.nowTitle}>{activeItem.title}</span>
-        <span className={styles.nowStatus} data-playing={isPlaying ? '' : undefined}>
-          {isPlaying ? 'Now playing' : started && showPlayer ? 'Paused' : 'Selected'}
-        </span>
-        {activeItem.note && <span className={styles.note}>{activeItem.note}</span>}
-      </p>
     </div>
   )
 }
 
-/** Album art (uncropped), or a typographic sleeve until a cover is added. Decorative: the title is in text nearby. */
+/**
+ * Album art (uncropped), or a typographic sleeve until a cover is added. Decorative: the title is in the player (or its
+ * placeholder) and in each thumbnail button's label.
+ */
 function Sleeve({ item, small = false }: { item: MusicItem; small?: boolean }) {
   if (item.cover) {
     return <img className={styles.cover} src={item.cover} alt="" loading="lazy" decoding="async" />

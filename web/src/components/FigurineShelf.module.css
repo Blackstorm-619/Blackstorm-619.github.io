@@ -124,7 +124,7 @@
 
 .jerseyContent {
   position: absolute;
-  inset: 30% 25% 10%;
+  inset: 22% 25% 20%; /* centred at 51% of the shirt's height (was 60%): chest height, like a real jersey */
   display: flex;
   flex-direction: column;
   align-items: center;

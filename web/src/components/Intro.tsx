@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { markIntroSeen } from '../lib/intro.ts'
 import { duration, easing, prefersReducedMotion } from '../lib/motion.ts'
 import styles from './Intro.module.css'
@@ -273,8 +273,6 @@ export function Intro({ name, title, onDone }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const closingRef = useRef(false)
-  // Read once: with reduced motion (only reachable via ?intro=1) the canvas is a still frame.
-  const [still] = useState(prefersReducedMotion)
   const onDoneRef = useRef(onDone)
   useEffect(() => {
     onDoneRef.current = onDone
@@ -344,7 +342,7 @@ export function Intro({ name, title, onDone }: Props) {
           {name}
         </h1>
         <p id="intro-hint" className={styles.hint}>
-          {still ? 'Welcome.' : 'Move or tap to play with the nodes.'}
+          Carpe diem
         </p>
         <button ref={buttonRef} type="button" className={`button button-primary ${styles.enter}`} onClick={close}>
           Enter site

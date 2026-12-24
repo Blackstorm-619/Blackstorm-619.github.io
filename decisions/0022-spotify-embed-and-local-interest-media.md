@@ -40,3 +40,7 @@ Milestone 8 turns Interests into an interactive showcase: a music player with a 
 - Later the same day: both tray rails doubled to 10px (`--rail`); the lower rail sits about 7px lower (at 74% of the thumbnail height instead of 69%), and the tray is 84px tall so the selected thumbnail still clears the thicker top rail.
 - Later the same day: the player switched to Spotify's 80px slim embed (the only height shorter than 152px; in-between heights clip) and the column widened to `min(100%, 760px)`, so the player is a long, low bar. The "link coming soon" panel follows at 80px. The lower rail is 13px thick (top rail stays 10px), and the thumbnails spread across the whole tray (`space-between`, 12px minimum gap).
 - Later the same day: two more songs (10 in all). At 760px the thumbnails shrink slightly to about 62px to keep one row.
+
+## Update (2026-12-25, user request): label under the tray removed
+- The title + "Now playing / Paused / Selected" label under the tray is gone: the player and the lifted thumbnail already show which song is selected and whether it plays. The spin still runs only while playing. `MusicItem.note` is removed from `shared/types.ts` (it was only shown in that label, and no song had one); the config comment now says notes are for posters and Sports items.
+- Jersey numbers sit higher, centred at about 51% of the shirt's height instead of 60%.

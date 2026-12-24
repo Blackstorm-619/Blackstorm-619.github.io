@@ -40,3 +40,6 @@ This replaces the grabbing and dragging parts of the two notes above (implementa
 - **Pure repulsion:** the cursor or a moving finger pushes nodes away at full strength whatever the speed (no speed scaling).
 - **A tap or click anywhere** on the canvas sends the combo ripple. It never closes the intro; only the Enter button or Enter/Escape do.
 - **Livelier motion:** `MAX_SPEED` 8 → 15 (close nodes and combo taps no longer hit the cap early), `DAMPING` 0.975 → 0.989 (less friction, nodes glide), idle drift `MIN_SPEED` 0.12 → 0.2 and starting speed 0.3–0.8 px per frame.
+
+## Update (2026-12-25, user request): hint line
+- The line under the name now reads "Carpe diem" in every case, replacing "Move or tap to play with the nodes." (and "Welcome." under reduced motion). It still describes the dialog for screen readers (`aria-describedby`).

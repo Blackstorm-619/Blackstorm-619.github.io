@@ -96,7 +96,7 @@ const config: PortfolioConfig = {
   //   poster:  web/public/interests/<group>/<name>.webp -> poster: '/interests/movies/<name>.webp' (2:3)
   //   avatar:  web/public/interests/sports/<name>.webp  -> avatar: '/interests/sports/<name>.webp' (transparent)
   // spotifyUrl: a track link from Spotify's Share menu (https://open.spotify.com/track/...).
-  // Add `note: '...'` to any item for a one-line comment.
+  // Add `note: '...'` to a poster or Sports item for a one-line comment (songs have none: decisions/0022).
   interests: [
     {
       group: 'Music',

@@ -89,8 +89,6 @@ export type InterestGroup =
 /** A track on the vinyl shelf. */
 export interface MusicItem {
   title: string
-  /** Optional one-line comment. */
-  note?: string
   /** Track link from Spotify's Share menu, e.g. https://open.spotify.com/track/<id>. Loads it in the player. */
   spotifyUrl?: string
   /** Album art (square), e.g. "/interests/music/water-fountain.webp". Shown uncropped. */

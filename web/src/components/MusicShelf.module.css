@@ -221,40 +221,6 @@
   font-size: 0.6rem;
 }
 
-.nowLabel {
-  display: grid;
-  justify-items: center;
-  gap: 0.1rem;
-  margin: 0;
-  text-align: center;
-}
-
-.nowTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.nowStatus {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.nowStatus[data-playing] {
-  color: var(--accent);
-}
-
-.note {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--text-secondary);
-}
-
 /* --- Two-rail crate --------------------------------------------------------------------------- */
 
 /* Slim matte rails above and below; the thumbnails sit packed between them. */
