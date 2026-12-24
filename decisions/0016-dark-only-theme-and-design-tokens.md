@@ -30,3 +30,7 @@ The redesign (Phase 6) is a motion-heavy, dark developer portfolio. The current 
 
 ## Update (2026-12-24, milestone 8): material tokens for the Interests shelves
 New `:root` tokens in `web/src/index.css`, so the shelves follow palette changes instead of carrying literal shades: `--bg-deep` (recessed frames, vinyl), `--bg-raised` (sleeves, posters, jerseys), `--vinyl-groove`, `--pedestal-top`, `--pin`, `--highlight-faint` (faint white sheen), `--shadow-ink` and `--shadow-soft` (black shadows). The Interests modules use only tokens; the cyan washes are `color-mix()` of `--accent`.
+
+## Update (2026-12-25): old aliases removed (milestone 10)
+- `--bg`, `--surface`, `--text`, `--muted`, `--border` and `--accent-contrast` are gone; nothing used them. Components use the semantic names only.
+- The Interests materials (vinyl grooves, pedestals, poster pins, deep backgrounds) already use tokens (`--vinyl-groove`, `--pedestal-top`, `--pin`, `--bg-deep`, `--bg-raised`); no literal colours are left in the component CSS. Jersey colours stay in the config, per figure.

@@ -66,8 +66,11 @@
 }
 
 .placeholderText {
+  flex: 1;
   display: grid;
-  gap: 0;
+  grid-template-columns: minmax(0, 1fr) auto; /* Retry goes beside the title and hint: the panel is only 80px tall */
+  column-gap: var(--space-3);
+  row-gap: 0;
   min-width: 0;
 }
 
@@ -81,9 +84,11 @@
 }
 
 .retry {
-  justify-self: start;
-  margin-top: 0.15rem;
-  padding: 0.1rem 0.7rem;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-height: 44px; /* a full touch target */
+  padding: 0 1rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   background: none;
@@ -344,6 +349,41 @@
   box-shadow:
     0 10px 18px -8px var(--shadow-ink),
     0 0 0 2px var(--accent);
+}
+
+/*
+ * Phones: 10 songs would shrink the thumbnails to about 20px, too small to tap. Below 640px they stay 44px and the tray
+ * scrolls sideways. overflow-x also clips vertically, so the list keeps room above (the 5px lift, the 2px ring and the
+ * 3px-offset focus outline all fit inside --rail-pad) and --tray-under below for the outline.
+ */
+@media (max-width: 640px) {
+  .music {
+    --thumb: 44px;
+    --tray-under: 8px;
+  }
+
+  .crate {
+    height: calc(var(--rail-pad) + var(--thumb) + var(--tray-under));
+  }
+
+  .thumbs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none; /* the cut-off cover at the edge shows that it scrolls */
+    padding-bottom: var(--tray-under);
+  }
+
+  .thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumbSlot {
+    flex: none;
+    scroll-snap-align: start;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
