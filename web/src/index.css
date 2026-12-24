@@ -6,7 +6,8 @@
   --border-subtle: rgba(255, 255, 255, 0.08);
   --accent: #22d3ee;
   --accent-glow: rgba(34, 211, 238, 0.35); /* restrained: active states, hover borders, sheen, primary CTA */
-  --accent-sheen: rgba(34, 211, 238, 0.1); /* fills: button sweep, card glow */
+  --accent-sheen: rgba(34, 211, 238, 0.1); /* fills: button sweep */
+  --accent-ambient: rgba(34, 211, 238, 0.07); /* wide, soft washes: cursor glow, section atmosphere */
   --overlay-light: rgba(255, 255, 255, 0.22); /* sweep over the cyan primary button */
   --text-primary: #f4f4f5;
   --text-secondary: #9ca3af;
@@ -250,10 +251,11 @@ main[tabindex='-1']:focus {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
+  /* Wide, soft ambient spread rather than a tight spotlight. */
   background: radial-gradient(
-    420px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    var(--accent-sheen),
-    transparent 60%
+    640px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--accent-ambient),
+    transparent 65%
   );
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);

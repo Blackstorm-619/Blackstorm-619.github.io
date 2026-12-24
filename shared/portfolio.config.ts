@@ -28,50 +28,66 @@ const config: PortfolioConfig = {
     { group: 'Tools & libraries', items: ['Docker', 'Git', 'Linux', 'SFML'] },
   ],
 
-  // From the resume. Shown as expandable rows in the Experience section.
+  // Experience: one full-screen slide each, in this order. Roles, positions and achievements from
+  // the resume; the JEE slide from the owner. Keep bullets short: one slide is shown at a time.
+  // shortTitle: timeline label on narrow screens. A bullet can link: { text, url }.
   experience: [
     {
       role: 'UG Research Assistant (ML)',
+      shortTitle: 'Research',
       org: 'Chemistry Department, IIT Hyderabad',
       start: 'Aug 2025',
       end: 'Dec 2025',
       highlights: [
-        'Built datasets for chemical structures such as MOFs and COFs for computational modeling tasks.',
-        'Applied data preprocessing, regression modeling and visualization using Python (Pandas, NumPy, Seaborn, scikit-learn).',
+        'Built datasets of chemical structures (MOFs, COFs) for computational modeling.',
+        'Data preprocessing, regression modeling and visualization in Python: Pandas, NumPy, Seaborn, scikit-learn.',
       ],
     },
     {
       role: 'Marketing Lead',
+      shortTitle: 'Tayog',
       org: 'Tayog',
       start: 'Jun 2025',
       end: 'Dec 2025',
       highlights: [
-        'Drove user acquisition from 100–200 to 1000+ signups over 3 months across 15+ colleges.',
-        'Achieved Top 5 in a startup pitch competition, validating product-market fit.',
-        'Recruited and managed 5–15 cross-functional ambassadors across IITs, NITs and IISERs, with a distributed outreach model for simultaneous multi-campus activation.',
+        'Grew signups from 100–200 to 1000+ in 3 months, across 15+ colleges.',
+        'Top 5 in a startup pitch competition, validating product-market fit.',
+        'Recruited and led 5–15 ambassadors across IITs, NITs and IISERs for multi-campus outreach.',
       ],
     },
-  ],
-
-  // From the resume. Shown as a compact strip below the experience rows.
-  highlights: [
     {
-      kind: 'achievement',
-      title: 'MotiveVerse AI Hackathon, 2nd place',
-      detail: 'LLM-powered video query system using Claude (AWS Bedrock) for video metadata extraction.',
-      url: 'https://github.com/Blackstorm-619/Motiverse_video_query',
+      role: 'Positions of Responsibility',
+      shortTitle: 'PoRs',
+      highlights: [
+        'Web Dev Head · Alumni Cell',
+        'Head · Blockspace, the Blockchain Club',
+        'Core member · Blockspace, the Blockchain Club',
+        'Coordinator · OCS, the Career Cell',
+        'Coordinator · Cultural Council',
+      ],
     },
     {
-      kind: 'achievement',
-      title: '300+ DSA problems solved',
-      detail: 'On platforms including LeetCode and GeeksforGeeks.',
-      url: 'https://leetcode.com/u/Blackstorm__007/',
+      role: 'Achievements',
+      shortTitle: 'Wins',
+      highlights: [
+        {
+          text: 'MotiveVerse AI Hackathon, 2nd place: an LLM-powered video query system using Claude (AWS Bedrock) for video metadata extraction.',
+          url: 'https://github.com/Blackstorm-619/Motiverse_video_query',
+        },
+        {
+          text: '300+ DSA problems solved, on platforms including LeetCode and GeeksforGeeks.',
+          url: 'https://leetcode.com/u/Blackstorm__007/',
+        },
+      ],
     },
-    { kind: 'position', title: 'Web Dev Head', detail: 'Alumni Cell' },
-    { kind: 'position', title: 'Head', detail: 'Blockspace, the Blockchain Club' },
-    { kind: 'position', title: 'Core member', detail: 'Blockspace, the Blockchain Club' },
-    { kind: 'position', title: 'Coordinator', detail: 'OCS, the Career Cell' },
-    { kind: 'position', title: 'Coordinator', detail: 'Cultural Council' },
+    {
+      role: 'JEE Main & Advanced 2024',
+      shortTitle: "JEE '24",
+      label: 'Drop year',
+      start: '2022',
+      end: '2024',
+      highlights: ['JEE Main: 99.6 percentile (5.7k rank).', 'JEE Advanced: 8.1k rank.'],
+    },
   ],
 
   // Text only, no posters (decisions/0020). Add `note: '...'` to any item for a one-line comment.

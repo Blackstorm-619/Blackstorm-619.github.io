@@ -37,3 +37,32 @@ The redesign adds scroll reveals, expanding rows, a sliding tab indicator, a cas
 ## Implementation note (2026-12-24, before milestone 5)
 - **Reveals replay** (user request): sections hide again when they leave the viewport and reveal again when they come back. The first reveal rises 24px over `--dur-slow`; later ones move 10px over `--dur-base`, from the side the section left by (down from above when scrolling back up). `useInView` now defaults to `once: false` and reports `above`; `Reveal` sets `data-reveal-again` and `data-reveal-from`. Inner staggers (the hero's lines) follow the same attributes and stagger only on the way in.
 - **Navbar indicator** (milestone 5): one highlight layer, as wide as the link list's scrollable content, clipped to the target link with an animated `clip-path` (`inset(... round ...)`), so it slides between links of different widths without animating layout.
+
+## Update (2026-12-24, user request): Experience as a scroll-linked horizontal track
+Replaces milestone 6's two-column tabs (inspired by kocoro.co):
+- **Wide screens with motion:** the Experience cards sit side by side in a sticky, full-height viewport inside a taller section (one screen plus the track's overflow). Scrolling down moves the track left, 1 px across per 1 px down, with `transform: translate3d()`; a cyan hairline (`scaleX`) shows progress.
+- **Performance:** one passive `scroll` listener, throttled to one `requestAnimationFrame`. Layout (track overflow, the section's document offset via `offsetTop`, which ignores the Reveal transform) is measured only on resize, through a `ResizeObserver` on the track and `<body>`. Each frame only writes two transforms; no React re-renders.
+- **Fallbacks:** narrow screens (≤ 760px) get a native horizontal scroll-snap row; wide screens with reduced motion (and before the script runs) get a static grid. The mode follows `(min-width: 761px) and (prefers-reduced-motion: no-preference)` live.
+- Cards show everything (no hover needed) and use `glow-card`. Highlights stay in a strip below.
+
+## Update (2026-12-24, user request): Experience as a fading stage with a bottom timeline
+Replaces the horizontal card track above (kocoro.co feel, less boxy):
+- **Wide screens with motion:** a sticky full-screen stage shows one entry at a time, newest first. The section is one screen tall plus 0.9 of a screen per further entry. Scroll position maps to a point on the timeline: an entry is fully shown within 0.2 of its point and gone by 0.45, so two entries never overlap (a short gap at the midpoint). Leaving entries drift up 14px as they fade; arriving ones settle up into place. Inactive entries get `aria-hidden` and `pointer-events: none`.
+- **Bottom timeline:** one clickable node per entry on a hairline that fills with cyan (`scaleX`); the active node is cyan (`aria-current="step"`). Clicking smooth-scrolls to that entry's point.
+- **Same performance pattern:** passive `scroll` listener, one `requestAnimationFrame`, geometry cached on resize; per frame only `opacity`/`transform` writes, plus attribute changes when the active entry changes. No React re-renders.
+- **Fallbacks:** narrow screens, short screens (under 640px tall, where an entry could be clipped) and reduced motion (and before JS) show every entry in a vertical timeline (hairline with cyan dots); the bottom timeline is hidden there.
+- **Style:** no card boxes. Entries and Highlights sit on the background with hairlines and short cyan rules; a static, wide cyan radial wash sits behind the stage. The shared `.glow-card` cursor glow is now a 640px circle at lower opacity (`--accent-ambient`, 0.07) for a soft ambient spread.
+
+## Update (2026-12-24, user request): one full-screen stage at every size
+Replaces the fallbacks in the note above (vertical timeline, 640px height cutoff):
+- **Full-screen at any size:** the Experience viewport is `100dvh` (`100vh` fallback): navbar room at the top, the stage (`flex: 1; min-height: 0`) in the middle, the horizontal timeline at the bottom. No layout switching by width or height.
+- **Fluid sizing:** padding, gaps and type scale with `clamp()` on `vw` and `vh`; the title is `clamp(1.35rem, min(2.6vw, 4.2vh), 2.15rem)`, line-height 1.12. As a last resort on very small screens, a slide scrolls inside itself (`overflow-y: auto`) instead of clipping.
+- **Timeline labels:** full titles on wide screens, `shortTitle` at 760px and below; one line each, never wrapping.
+- **Reduced motion:** the same stage and timeline, without pinning or fades: one screen tall; clicking a node or pressing Left/Right swaps the slide at once. With motion, Left/Right on the timeline scroll smoothly to the previous or next slide.
+- Inactive slides are `inert` (unfocusable, hidden from assistive tech) as well as `aria-hidden` with `pointer-events: none`, so links on hidden slides can't be tabbed to.
+- Experience is no longer wrapped in `Reveal`; it manages its own motion.
+
+## Update (2026-12-24, user request): Experience slides drift sideways
+- Slides now drift along the timeline's axis instead of vertically: going forward, the outgoing slide fades out drifting left (up to 32px) and the next one fades in from 32px to the right; scrolling back mirrors it, because the offset follows the scroll position only. The fade windows (full within 0.2 of a slide's point, gone by 0.45) are unchanged, so the midpoint gap stays.
+- The stage has `overflow-x: clip`, so the drift never adds a horizontal scrollbar. Still only `opacity` and `transform` per frame, no React re-renders, and reduced motion still swaps slides instantly with no drift.
+- **Case-study drawer:** the scrim fades (`opacity`) without a `backdrop-filter` blur, which would be recomputed on every frame of the fade.

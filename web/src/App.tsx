@@ -2,19 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { About } from './components/About.tsx'
 import { Contact } from './components/Contact.tsx'
+import { Experience } from './components/Experience.tsx'
 import { Header, type NavSection } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
 import { Intro } from './components/Intro.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Reveal } from './components/Reveal.tsx'
-import { getProfile } from './lib/api.ts'
+import { getExperience, getProfile } from './lib/api.ts'
 import { shouldShowIntro } from './lib/intro.ts'
 import { installPointerEffects } from './lib/motion.ts'
 
 const year = new Date().getFullYear()
 
-// Navbar links, in page order. Add Experience and Interests here when those sections exist.
+// Navbar links, in page order (Hero → Experience → Projects → About → Interests → Contact).
+// Add Interests here when that section exists.
 const sections: NavSection[] = [
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
@@ -22,6 +25,7 @@ const sections: NavSection[] = [
 
 export default function App() {
   const profile = getProfile()
+  const experience = getExperience()
   // Decided once per page load: ?intro=1, reduced motion and the once-per-visit flag (decisions/0019).
   const [introOpen, setIntroOpen] = useState(shouldShowIntro)
   const mainRef = useRef<HTMLElement>(null)
@@ -47,6 +51,8 @@ export default function App() {
           <Reveal active={!introOpen}>
             <Hero profile={profile} />
           </Reveal>
+          {/* Not in a Reveal: it's a full-screen pinned section that manages its own motion. */}
+          <Experience experience={experience} />
           <Reveal>
             <Projects />
           </Reveal>

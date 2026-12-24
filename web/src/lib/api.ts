@@ -1,11 +1,8 @@
 // The only place components get data from (decisions/0002, 0012).
 
 import type {
-  ApiError,
   CaseStudy,
-  ContactRequest,
   ExperienceEntry,
-  Highlight,
   InterestGroup,
   MediaRef,
   PortfolioConfig,
@@ -17,7 +14,8 @@ import snapshot from '../data/repos.json'
 
 /**
  * False in the static build for GitHub Pages (`npm run build:pages`, Vite mode "pages",
- * decisions/0015): there is no server, so nothing calls /api and the contact form is hidden.
+ * decisions/0015): there is no server, so nothing calls /api. (The contact form was removed from
+ * the frontend altogether: decisions/0021.)
  */
 export const apiEnabled = import.meta.env.MODE !== 'pages'
 
@@ -44,9 +42,8 @@ export async function getRepos(signal?: AbortSignal): Promise<Repo[]> {
  * Site profile. Synchronous on purpose: it's static content from shared/portfolio.config.ts,
  * bundled into the page, and isn't served by the API (decisions/0012).
  */
-export function getProfile(): Omit<PortfolioConfig, 'featuredRepos' | 'experience' | 'highlights' | 'interests'> {
-  const { featuredRepos: _repos, experience: _experience, highlights: _highlights, interests: _interests, ...profile } =
-    config
+export function getProfile(): Omit<PortfolioConfig, 'featuredRepos' | 'experience' | 'interests'> {
+  const { featuredRepos: _repos, experience: _experience, interests: _interests, ...profile } = config
   return { ...profile, resumeUrl: profile.resumeUrl && sitePath(profile.resumeUrl) }
 }
 
@@ -54,10 +51,6 @@ export function getProfile(): Omit<PortfolioConfig, 'featuredRepos' | 'experienc
 
 export function getExperience(): ExperienceEntry[] {
   return config.experience ?? []
-}
-
-export function getHighlights(): Highlight[] {
-  return config.highlights ?? []
 }
 
 export function getInterests(): InterestGroup[] {
@@ -98,22 +91,4 @@ export function getProjectInfo(repoName: string): ProjectInfo {
 function sitePath(url: string): string {
   if (!url.startsWith('/') || url.startsWith('//')) return url
   return import.meta.env.BASE_URL.replace(/\/$/, '') + url
-}
-
-/** Sends the contact form. Throws an Error with a message that can be shown to the user. */
-export async function sendContact(request: ContactRequest): Promise<void> {
-  let res: Response
-  try {
-    res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(request),
-    })
-  } catch {
-    throw new Error("Couldn't reach the server. Check your connection and try again.")
-  }
-  if (res.ok) return
-  if (res.status === 429) throw new Error("You've sent several messages already. Please try again later.")
-  const body = (await res.json().catch(() => null)) as ApiError | null
-  throw new Error(res.status < 500 && body?.error ? body.error : 'Something went wrong. Please try again later.')
 }

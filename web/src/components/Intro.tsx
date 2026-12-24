@@ -3,22 +3,29 @@ import { markIntroSeen } from '../lib/intro.ts'
 import { duration, easing, prefersReducedMotion } from '../lib/motion.ts'
 import styles from './Intro.module.css'
 
-// Interactive intro (decisions/0019): cyan nodes on a canvas that react to the pointer. Visitors can
-// drag nodes and tap to send a ripple; only the Enter button or the Enter/Escape keys close it.
+// Interactive intro (decisions/0019): cyan nodes on a canvas that drift away from the pointer.
+// Taps and clicks anywhere send a ripple (rapid taps escalate it); only the Enter button or the
+// Enter/Escape keys close it.
 
 // --- Simulation tuning ------------------------------------------------------------------------
 const AREA_PER_NODE = 16_000 // px² of screen per node
 const MIN_NODES = 24
 const MAX_NODES = 90
 const LINK_DISTANCE = 120
-const POINTER_RADIUS = 140 // nodes inside this are pushed away from the cursor
-const POINTER_FORCE = 0.33 // gentle: nodes drift aside rather than scatter
-const GRAB_RADIUS = 36 // pointer-down this close to a node picks it up
+const POINTER_RADIUS = 140 // nodes inside this are pushed away from the cursor or finger
+const POINTER_FORCE = 0.33 // per 60 Hz frame at the centre, fading to 0 at POINTER_RADIUS
+const DAMPING = 0.989 // per 60 Hz frame; closer to 1 = less friction, nodes glide further
+const MIN_SPEED = 0.2 // idle drift: nodes never slow below this
+const IDLE_SPEED_MIN = 0.3 // starting drift speed range
+const IDLE_SPEED_MAX = 0.8
+const MAX_SPEED = 15 // px per frame; caps pushes and combo taps
 const RIPPLE_RADIUS = 220
-const RIPPLE_FORCE = 3.8
-const DAMPING = 0.975 // per 60 Hz frame; lower = pushes fade out sooner
-const MIN_SPEED = 0.12 // nodes never stop drifting completely
-const MAX_SPEED = 8 // also caps flung nodes
+const RIPPLE_FORCE = 6.5 // single tap
+// Rapid taps or clicks anywhere escalate the ripple: combo 1 (single tap) up to RIPPLE_COMBO_MAX.
+const RIPPLE_COMBO_WINDOW_MS = 500 // next tap within this keeps the combo going; later resets it to 1
+const RIPPLE_COMBO_MAX = 5
+const RIPPLE_COMBO_FORCE_STEP = 0.35 // +35% force per combo step (×2.4 at combo 5)
+const RIPPLE_COMBO_RADIUS_STEP = 0.2 // +20% radius per combo step (×1.8 at combo 5)
 
 interface Node {
   x: number
@@ -32,6 +39,8 @@ interface Ripple {
   x: number
   y: number
   age: number // 0 to 1
+  radius: number // final radius
+  combo: number // 1 to RIPPLE_COMBO_MAX
 }
 
 function runSimulation(canvas: HTMLCanvasElement): () => void {
@@ -46,11 +55,12 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
   let nodes: Node[] = []
   const ripples: Ripple[] = []
   const pointer = { x: 0, y: 0, active: false }
-  let grabbed: { node: Node; id: number; lastX: number; lastY: number; vx: number; vy: number } | null = null
+  let lastRippleTime = -Infinity
+  let rippleCombo = 0
 
   const randomNode = (): Node => {
     const angle = Math.random() * Math.PI * 2
-    const speed = 0.2 + Math.random() * 0.4
+    const speed = IDLE_SPEED_MIN + Math.random() * (IDLE_SPEED_MAX - IDLE_SPEED_MIN)
     return {
       x: Math.random() * width,
       y: Math.random() * height,
@@ -78,8 +88,8 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
   }
 
   const step = (dt: number) => {
+    const damping = DAMPING ** dt
     for (const node of nodes) {
-      if (grabbed?.node === node) continue
       if (pointer.active) {
         const dx = node.x - pointer.x
         const dy = node.y - pointer.y
@@ -90,7 +100,6 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
           node.vy += (dy / dist) * push
         }
       }
-      const damping = DAMPING ** dt
       node.vx *= damping
       node.vy *= damping
       const speed = Math.hypot(node.vx, node.vy)
@@ -114,7 +123,7 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
         node.y = Math.max(0, Math.min(height, node.y))
       }
     }
-    for (const ripple of ripples) ripple.age += 0.025 * dt
+    for (const ripple of ripples) ripple.age += 0.022 * dt
     while (ripples.length && ripples[0].age >= 1) ripples.shift()
   }
 
@@ -137,18 +146,32 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
         }
       }
     }
+    ctx.globalAlpha = 0.85
     for (const node of nodes) {
-      ctx.globalAlpha = grabbed?.node === node ? 1 : 0.85
       ctx.beginPath()
-      ctx.arc(node.x, node.y, grabbed?.node === node ? node.r + 2 : node.r, 0, Math.PI * 2)
+      ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2)
       ctx.fill()
     }
     for (const ripple of ripples) {
-      ctx.globalAlpha = (1 - ripple.age) * 0.5
+      // Higher combos: brighter, thicker, and extra inner rings (one at combo 3, two at combo 5).
+      const level = ripple.combo - 1
+      const alpha = (1 - ripple.age) * Math.min(0.5 + level * 0.08, 0.85)
+      const radius = ripple.age * ripple.radius
+      ctx.lineWidth = 1 + level * 0.5
+      ctx.globalAlpha = alpha
       ctx.beginPath()
-      ctx.arc(ripple.x, ripple.y, ripple.age * RIPPLE_RADIUS, 0, Math.PI * 2)
+      ctx.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2)
       ctx.stroke()
+      const innerRings = Math.floor(level / 2)
+      for (let i = 1; i <= innerRings; i++) {
+        ctx.lineWidth = 1
+        ctx.globalAlpha = alpha * 0.45
+        ctx.beginPath()
+        ctx.arc(ripple.x, ripple.y, radius * (1 - i * 0.25), 0, Math.PI * 2)
+        ctx.stroke()
+      }
     }
+    ctx.lineWidth = 1
     ctx.globalAlpha = 1
   }
 
@@ -173,57 +196,35 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
   }
   const onVisibility = () => (document.hidden ? stop() : start())
 
-  // --- Pointer: hover pushes, drag moves a node, tap elsewhere sends a ripple -----------------
+  // --- Pointer: hover (or a moving finger) pushes; a tap or click anywhere sends a ripple ------
   // The canvas fills the viewport from 0,0 (fixed overlay), so viewport coordinates are canvas coordinates.
-  const local = (event: PointerEvent) => ({ x: event.clientX, y: event.clientY })
   const onPointerMove = (event: PointerEvent) => {
-    const p = local(event)
-    pointer.x = p.x
-    pointer.y = p.y
+    pointer.x = event.clientX
+    pointer.y = event.clientY
     pointer.active = true
-    if (grabbed && event.pointerId === grabbed.id) {
-      grabbed.vx = p.x - grabbed.lastX
-      grabbed.vy = p.y - grabbed.lastY
-      grabbed.lastX = p.x
-      grabbed.lastY = p.y
-      grabbed.node.x = p.x
-      grabbed.node.y = p.y
-    }
   }
   const onPointerDown = (event: PointerEvent) => {
-    const p = local(event)
-    let nearest: Node | null = null
-    let nearestDist = GRAB_RADIUS
+    const x = event.clientX
+    const y = event.clientY
+    const now = event.timeStamp
+    rippleCombo = now - lastRippleTime <= RIPPLE_COMBO_WINDOW_MS ? Math.min(rippleCombo + 1, RIPPLE_COMBO_MAX) : 1
+    lastRippleTime = now
+    const level = rippleCombo - 1
+    const radius = RIPPLE_RADIUS * (1 + level * RIPPLE_COMBO_RADIUS_STEP)
+    const force = RIPPLE_FORCE * (1 + level * RIPPLE_COMBO_FORCE_STEP)
+    ripples.push({ x, y, age: 0, radius, combo: rippleCombo })
     for (const node of nodes) {
-      const dist = Math.hypot(node.x - p.x, node.y - p.y)
-      if (dist < nearestDist) {
-        nearest = node
-        nearestDist = dist
-      }
-    }
-    if (nearest) {
-      grabbed = { node: nearest, id: event.pointerId, lastX: p.x, lastY: p.y, vx: 0, vy: 0 }
-      canvas.setPointerCapture(event.pointerId)
-      return
-    }
-    ripples.push({ x: p.x, y: p.y, age: 0 })
-    for (const node of nodes) {
-      const dx = node.x - p.x
-      const dy = node.y - p.y
+      const dx = node.x - x
+      const dy = node.y - y
       const dist = Math.hypot(dx, dy)
-      if (dist > 0 && dist < RIPPLE_RADIUS) {
-        const push = (1 - dist / RIPPLE_RADIUS) * RIPPLE_FORCE
+      if (dist > 0 && dist < radius) {
+        const push = (1 - dist / radius) * force
         node.vx += (dx / dist) * push
         node.vy += (dy / dist) * push
       }
     }
   }
-  const release = (event: PointerEvent) => {
-    if (grabbed && event.pointerId === grabbed.id) {
-      grabbed.node.vx = grabbed.vx // fling with the last movement
-      grabbed.node.vy = grabbed.vy
-      grabbed = null
-    }
+  const onPointerUp = (event: PointerEvent) => {
     if (event.pointerType !== 'mouse') pointer.active = false // a lifted finger stops pushing
   }
   const onPointerLeave = () => {
@@ -238,8 +239,8 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
   if (!still) {
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerdown', onPointerDown)
-    canvas.addEventListener('pointerup', release)
-    canvas.addEventListener('pointercancel', release)
+    canvas.addEventListener('pointerup', onPointerUp)
+    canvas.addEventListener('pointercancel', onPointerUp)
     canvas.addEventListener('pointerleave', onPointerLeave)
   }
 
@@ -249,8 +250,8 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
     document.removeEventListener('visibilitychange', onVisibility)
     canvas.removeEventListener('pointermove', onPointerMove)
     canvas.removeEventListener('pointerdown', onPointerDown)
-    canvas.removeEventListener('pointerup', release)
-    canvas.removeEventListener('pointercancel', release)
+    canvas.removeEventListener('pointerup', onPointerUp)
+    canvas.removeEventListener('pointercancel', onPointerUp)
     canvas.removeEventListener('pointerleave', onPointerLeave)
   }
 }
@@ -343,7 +344,7 @@ export function Intro({ name, title, onDone }: Props) {
           {name}
         </h1>
         <p id="intro-hint" className={styles.hint}>
-          {still ? 'Welcome.' : 'Move, tap or drag to play with the nodes.'}
+          {still ? 'Welcome.' : 'Move or tap to play with the nodes.'}
         </p>
         <button ref={buttonRef} type="button" className={`button button-primary ${styles.enter}`} onClick={close}>
           Enter site

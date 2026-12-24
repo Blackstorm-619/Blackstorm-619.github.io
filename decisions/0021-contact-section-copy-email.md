@@ -20,3 +20,8 @@ The GitHub Pages build has no API, so the contact form is hidden there (0015) an
 ## Consequences
 - The email address is in the page, as it already is in the `mailto:` link. Spam bots can read it either way.
 - The Clipboard API needs a secure context. GitHub Pages, ngrok and `localhost` all are; plain-HTTP LAN addresses aren't, and get the fallback message.
+
+## Update (2026-12-24, user request): contact form removed from the frontend
+- The message form (name, email, message) is gone from every build: dev, Docker and Pages. `ContactForm.tsx`, its CSS and the `sendContact()` helper in `web/src/lib/api.ts` were deleted. This replaces the "contact form stays when `apiEnabled`" point above.
+- The Contact section will be only the "Let's talk" heading, the Copy Email button and the social links (milestone 9).
+- The api's `POST /api/contact` route, its storage and its tests are left in place for now (no frontend calls it). `ContactRequest` stays in `shared/types.ts` because the api uses it.

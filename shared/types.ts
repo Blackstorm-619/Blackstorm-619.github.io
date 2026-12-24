@@ -32,7 +32,8 @@ export interface CaseStudy {
   outcome?: string
   /** Tech tags for the project row, preview card and drawer. */
   stack: string[]
-  /** Screenshot or GIF for the hover preview. Without one, a text-style preview card is drawn. */
+  /** Screenshot or GIF for the hover preview and the drawer's media slot. Without one, the hover shows a
+   * text-style card and the drawer shows no media box. */
   preview?: MediaRef
   /** Architecture diagram, pre-rendered from web/diagrams/<name>.mmd. Without one, an empty slot is shown. */
   diagram?: MediaRef
@@ -46,7 +47,7 @@ export interface FeaturedRepo {
   description?: string
   /** Display name, e.g. "FeedRank". Defaults to the repo name with _ and - as spaces. */
   title?: string
-  /** Projects with a case study open a drawer; the others link straight to GitHub. */
+  /** Shown in the project's drawer. Every project has a drawer; without this, its sections say "Coming soon". */
   caseStudy?: CaseStudy
 }
 
@@ -55,22 +56,24 @@ export interface ContactLink {
   url: string
 }
 
-export interface ExperienceEntry {
-  role: string
-  org: string
-  /** Shown as written, e.g. "Aug 2025". */
-  start: string
-  /** Shown as written, e.g. "Dec 2025" or "Present". */
-  end: string
-  highlights: string[]
-}
+/** A bullet on an Experience slide: plain text, or text that links somewhere (repo, profile). */
+export type ExperiencePoint = string | { text: string; url: string }
 
-/** One item in the strip below the experience timeline. */
-export interface Highlight {
-  kind: 'achievement' | 'position'
-  title: string
-  detail?: string
-  url?: string
+/** One slide of the Experience section: a job, or a group such as positions or achievements. */
+export interface ExperienceEntry {
+  /** Slide title: the role, or the group's name. */
+  role: string
+  /** Compact label for the timeline on narrow screens, e.g. "Tayog". Defaults to `role`. */
+  shortTitle?: string
+  /** Organisation, for jobs. Leave out when there isn't one. */
+  org?: string
+  /** Short tag shown next to (or instead of) the organisation, e.g. "Drop year". */
+  label?: string
+  /** Shown as written, e.g. "Aug 2025" or "2022". Leave out when there are no dates. */
+  start?: string
+  /** Shown as written, e.g. "Dec 2025" or "Present". */
+  end?: string
+  highlights: ExperiencePoint[]
 }
 
 export interface InterestGroup {
@@ -91,7 +94,6 @@ export interface PortfolioConfig {
   contact: ContactLink[]
   featuredRepos: FeaturedRepo[]
   experience?: ExperienceEntry[]
-  highlights?: Highlight[]
   interests?: InterestGroup[]
 }
 

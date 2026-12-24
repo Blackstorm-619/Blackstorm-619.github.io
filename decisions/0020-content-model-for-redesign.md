@@ -36,3 +36,20 @@ New fields in `PortfolioConfig` (all optional, so the api's use of the config is
 - Case studies are stored on their `featuredRepos` entry (`caseStudy`, plus an optional display `title`) instead of in a separate `caseStudies` map keyed by repo name. The content and fields are as decided above; nesting just means a misspelt repo name can't silently drop a case study.
 - Components read the new content through `getExperience()`, `getHighlights()`, `getInterests()` and `getProjectInfo(repoName)` in `web/src/lib/api.ts`. `getProjectInfo` matches names case-insensitively and adds the base path to `preview` and `diagram`.
 - `getProfile()` no longer returns the new fields, so the hero and about sections get only what they show.
+
+## Update (2026-12-24): non-job experience entries
+`ExperienceEntry.org`, `start` and `end` are now optional, and a `label` field was added (a short tag such as "Drop year"), so entries that aren't jobs need no invented organisation or dates. First use: "JEE Main & Advanced 2024" (label "Drop year"), with only the figures the owner gave: JEE Main 99.6 percentile (5.7k rank), JEE Advanced 8.1k rank.
+
+## Update (2026-12-24): JEE dates and shorter bullets
+- The JEE entry now has dates (2022–2024), given by the owner; the note above said it had none.
+- Experience bullets were shortened for the one-entry-at-a-time stage, rewording only what was already there (no new facts).
+
+## Update (2026-12-24, user request): Experience as five slides
+- `experience` is now the single list of Experience slides, in order: UG Research Assistant, Marketing Lead, Positions of Responsibility, Achievements, JEE Main & Advanced 2024. The separate `highlights` list and the `Highlight` type are removed; positions and achievements became slides with the same wording. The api never read either field.
+- New `shortTitle` (timeline label on narrow screens). A bullet can be `{ text, url }`, so the MotiveVerse and LeetCode links are kept.
+- `getHighlights()` is removed from `web/src/lib/api.ts`.
+
+## Update (2026-12-24, user request): every project has a drawer
+- All six featured projects open the case-study drawer, not only the four with a `caseStudy`. Without one, every section shows "Coming soon" (no text is written for Motiverse or Chatbots), the tags fall back to the repo's language, and the diagram slot stays reserved. `FeaturedRepo.caseStudy` is unchanged and still optional; only its doc comment changed.
+- Every project row has its own "GitHub ↗" link (new tab), which sits above the row's click area and does not open the drawer; the drawer keeps its "Code on GitHub" button.
+- `caseStudy.preview` (screenshot or GIF) also fills a media slot in the drawer (`<img>`, base path added, required `alt`, `loading="lazy"`). With no preview set, the drawer shows no media box at all; the hover preview still draws its text-style card.

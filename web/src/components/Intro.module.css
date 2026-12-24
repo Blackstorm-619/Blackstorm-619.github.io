@@ -18,12 +18,7 @@
   width: 100%;
   height: 100%;
   display: block;
-  touch-action: none; /* dragging nodes on touch screens shouldn't scroll or zoom */
-  cursor: grab;
-}
-
-.canvas:active {
-  cursor: grabbing;
+  touch-action: none; /* swiping and tapping on touch screens shouldn't scroll or zoom */
 }
 
 /* The text lets pointer events through to the canvas, so the whole screen is playable. */
