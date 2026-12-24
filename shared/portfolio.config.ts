@@ -117,6 +117,41 @@ const config: PortfolioConfig = {
           cover: '/interests/music/mishri.webp',
           spotifyUrl: 'https://open.spotify.com/track/6P1pBAEUoHwRMToeVoTPrg?si=7c0ad66b25a24ef2',
         },
+        {
+          title: 'For a Reason',
+          cover: '/interests/music/for-a-reason.webp',
+          spotifyUrl: 'https://open.spotify.com/track/0cYohCh24y1aMjJmcS9RBl?si=b2c44a4d75bf4699',
+        },
+        {
+          title: 'Paro',
+          cover: '/interests/music/paro.webp',
+          spotifyUrl: 'https://open.spotify.com/track/5ByLpy1feHoHXoM4IC4BvW?si=e3e688a9e45f473d',
+        },
+        {
+          title: 'Afsos',
+          cover: '/interests/music/afsos.webp',
+          spotifyUrl: 'https://open.spotify.com/track/4Qm7r3ImER8S2Ori1gLMAf?si=0ade4dc8ed9a4c69',
+        },
+        {
+          title: 'Maine Tere Hi Bharose',
+          cover: '/interests/music/maine-tere-hi-bharose.webp',
+          spotifyUrl: 'https://open.spotify.com/track/5TtvunSnujYjeu4v9zGqss?si=35c30b93d9a948d9',
+        },
+        {
+          title: 'Aashiyan',
+          cover: '/interests/music/aashiyan.webp',
+          spotifyUrl: 'https://open.spotify.com/track/7ttlemwytO21npSmLKqTBg?si=8a74da8902d741b2',
+        },
+        {
+          title: 'Happy Hour',
+          cover: '/interests/music/happy-hour.webp',
+          spotifyUrl: 'https://open.spotify.com/track/4W822PczAPFY1na9M61Yp3?si=ffb18cd37cfd415a',
+        },
+        {
+          title: 'Us Mod Se Shuroo Karen',
+          cover: '/interests/music/us-mod-se-shuroo-karen.webp',
+          spotifyUrl: 'https://open.spotify.com/track/6RrGFweUMfgRQ2xwnV1a8Y?si=2a74027533434602',
+        },
       ],
     },
     {

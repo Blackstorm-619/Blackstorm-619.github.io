@@ -1,7 +1,9 @@
+/* About: bio as shared .prose, skills as shared .tag-list pills (index.css). */
+
 .layout {
   display: grid;
   grid-template-columns: 3fr 2fr;
-  gap: 2.5rem;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
 @media (max-width: 760px) {
@@ -10,38 +12,25 @@
   }
 }
 
-.bio p {
-  margin: 0 0 1rem;
-  font-size: 1.05rem;
+/* The first paragraph reads as the lead line. */
+.bio p:first-child {
+  font-size: var(--text-lg);
+  color: var(--text-primary);
 }
 
 .skills {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--space-6);
 }
 
 .groupTitle {
-  font-size: 0.85rem;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.chips li {
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.9rem;
+  color: var(--text-secondary);
 }

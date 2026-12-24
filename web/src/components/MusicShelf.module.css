@@ -3,12 +3,21 @@
 
 .music {
   --cover: clamp(116px, 19vh, 168px);
-  --thumb: 3rem;
+  /* Thumbnails: 64px, or smaller so that all of them fit one row of the column (--count from the TSX).
+     The 2rem is deliberate slack: the outer thumbnails never touch the rails' rounded ends. */
+  --thumb-gap: 12px;
+  --thumb: min(64px, calc((100cqw - 2rem - (var(--count, 3) - 1) * var(--thumb-gap)) / var(--count, 3)));
+  --rail-pad: 18px; /* from the top of the tray to the thumbnails: clears the 10px top rail and the selected lift */
+  --rail: 10px; /* top rail thickness */
+  --rail-bottom: 13px; /* lower rail thickness */
+  --player-h: 80px; /* = PLAYER_HEIGHT in the TSX */
+  --gap: clamp(0.5rem, 1.6vh, 1rem);
+  container-type: inline-size; /* 100cqw above = the column's width */
   display: grid;
   justify-items: center;
-  gap: clamp(0.5rem, 1.6vh, 1rem);
-  /* One column; the player and the tray share its width. Spotify needs at least 280px. */
-  width: min(100%, 420px);
+  gap: var(--gap);
+  /* One column; the player and the tray share its width. Wide and short, like a strip: Spotify needs at least 280px. */
+  width: min(100%, 760px);
   min-width: min(280px, 100%);
   margin: 0 auto;
   overflow-x: clip; /* the record never adds a horizontal scrollbar */
@@ -24,7 +33,7 @@
   display: block;
   width: 100%;
   min-width: min(280px, 100%); /* Spotify's minimum, but never wider than a very narrow column */
-  height: 152px;
+  height: var(--player-h);
   border: 0;
   border-radius: 12px;
 }
@@ -38,7 +47,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: 152px;
+  height: var(--player-h);
   padding: 0 var(--space-4);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
@@ -47,8 +56,8 @@
 
 .placeholderDisc {
   flex: none;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
   border-radius: 50%;
   background:
     radial-gradient(circle, var(--accent) 0 11%, var(--bg-deep) 12% 14%, transparent 15%),
@@ -58,7 +67,7 @@
 
 .placeholderText {
   display: grid;
-  gap: var(--space-1);
+  gap: 0;
   min-width: 0;
 }
 
@@ -73,8 +82,8 @@
 
 .retry {
   justify-self: start;
-  margin-top: var(--space-1);
-  padding: 0.2rem 0.7rem;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0.7rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   background: none;
@@ -95,6 +104,7 @@
 /* The cover is centred; the record sticks out of its right side (.music clips any overflow). */
 .featured {
   position: relative;
+  z-index: 0; /* below the tray: its top rail crosses the bottom edge of the cover */
   width: var(--cover);
   height: var(--cover);
 }
@@ -243,11 +253,16 @@
 /* --- Two-rail crate --------------------------------------------------------------------------- */
 
 /* Slim matte rails above and below; the thumbnails sit packed between them. */
-/* Same width as the player; about 72px tall with its rails. */
+/*
+ * Same width as the player, 84px tall (with 64px thumbnails; it follows --thumb). The cover above sits on the top rail (the tray is pulled
+ * up over its bottom edge); the thumbnails hang between the rails and run on under the bottom one.
+ */
 .crate {
   position: relative;
+  z-index: 1;
   width: 100%;
-  padding: 0.75rem 1rem;
+  height: calc(var(--rail-pad) + var(--thumb) + 2px); /* 84px with 64px thumbnails */
+  margin-top: calc(-1 * (var(--gap) + 12px));
 }
 
 .crate::before,
@@ -256,7 +271,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 5px;
+  height: var(--rail);
   border-radius: var(--radius-pill);
   background: linear-gradient(to bottom, var(--pedestal-top), var(--bg-deep));
   box-shadow:
@@ -264,21 +279,28 @@
     0 4px 10px -4px var(--shadow-ink);
 }
 
+.crate::before,
+.crate::after {
+  z-index: 2; /* in front of the thumbnails */
+  pointer-events: none; /* clicks on the tucked part still reach the thumbnail */
+}
+
 .crate::before {
   top: 0;
 }
 
 .crate::after {
-  bottom: 0;
+  height: var(--rail-bottom);
+  top: calc(var(--rail-pad) + var(--thumb) * 0.74); /* lower edge of the thumbnails runs on under it */
 }
 
 .thumbs {
+  /* No stacking context here, so a focused thumbnail can rise above the rails (below). */
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+  justify-content: space-between; /* spread across the whole tray; --thumb-gap is the minimum */
+  gap: var(--thumb-gap);
   margin: 0;
-  padding: 0;
+  padding: var(--rail-pad) 1rem 0; /* the 2rem slack in --thumb */
   list-style: none;
 }
 
@@ -288,6 +310,11 @@
 
 .thumbSlot[data-active] {
   z-index: 1;
+}
+
+/* Keyboard focus: the whole thumbnail and its focus ring come out in front of the rails. */
+.thumbSlot:has(.thumb:focus-visible) {
+  z-index: 3;
 }
 
 .thumb {

@@ -1,6 +1,5 @@
 .intro {
-  margin: 0 0 1.25rem;
-  color: var(--muted);
+  margin: 0 0 var(--space-6); /* type: .prose in index.css */
 }
 
 .links {

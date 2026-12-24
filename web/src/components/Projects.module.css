@@ -55,7 +55,8 @@
 
 .index {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   color: var(--text-secondary);
 }
 
@@ -64,8 +65,8 @@
 }
 
 .title {
-  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); /* a step under --text-xl */
-  line-height: 1.25;
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); /* a step under --text-title */
+  line-height: var(--leading-tight);
 }
 
 /* The row's real control. Its ::after covers the whole <li>, so a click anywhere opens the drawer
@@ -100,8 +101,10 @@
 }
 
 .description {
+  max-width: var(--measure);
   margin: var(--space-1) 0 0;
   overflow: hidden;
+  font-size: var(--text-body);
   color: var(--text-secondary);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -122,11 +125,12 @@
 .tags li {
   position: relative;
   isolation: isolate;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.65rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
 }
 
@@ -147,8 +151,11 @@
   z-index: 2; /* above .stretch::after */
   margin: -0.5rem;
   padding: 0.5rem; /* larger tap target without moving the text */
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
   text-decoration: none;
   white-space: nowrap;

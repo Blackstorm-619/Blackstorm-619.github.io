@@ -67,7 +67,7 @@ export default function App() {
             <Contact links={profile.contact} />
           </Reveal>
         </main>
-        <footer className="container" style={{ padding: '2rem 1.25rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
+        <footer className="container site-footer">
           © {year} {profile.name}
         </footer>
       </div>

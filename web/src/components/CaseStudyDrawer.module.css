@@ -36,7 +36,10 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   padding: 0 var(--gutter) var(--space-16);
   border-left: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  /* Open dark canvas with the same soft cyan wash as the decks, not a grey box. */
+  background:
+    radial-gradient(40rem 26rem at 100% 0%, var(--accent-ambient), transparent 70%),
+    var(--bg-main);
   box-shadow: var(--shadow-float);
 }
 
@@ -50,14 +53,14 @@
   margin: 0 calc(-1 * var(--gutter)) var(--space-6);
   padding: var(--space-4) var(--gutter);
   border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-main);
 }
 
 .eyebrow {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -69,7 +72,10 @@
   background: none;
   color: var(--text-secondary);
   font: inherit;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -85,14 +91,14 @@
 }
 
 .title {
-  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
-  line-height: 1.1;
+  font-size: var(--text-title);
 }
 
 .description {
-  max-width: 60ch;
+  max-width: var(--measure);
   margin: var(--space-3) 0 0;
-  line-height: 1.65;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   color: var(--text-secondary);
 }
 
@@ -110,7 +116,8 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-label);
+  letter-spacing: 0.02em;
   color: var(--accent);
 }
 
@@ -150,15 +157,16 @@
 
 .sectionIndex {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   font-weight: 400;
   color: var(--accent);
 }
 
 .text {
-  max-width: 60ch;
+  max-width: var(--measure);
   margin: var(--space-3) 0 0;
-  line-height: 1.7;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   color: var(--text-secondary);
 }
 
@@ -169,8 +177,8 @@
   border: 1px dashed var(--border-subtle);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-secondary);
 }

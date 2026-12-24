@@ -48,7 +48,7 @@
   padding: 0;
   list-style: none;
   font-size: clamp(0.88rem, min(1.2vw, 2.3vh), 1.05rem);
-  line-height: 1.6;
+  line-height: var(--leading-body);
 }
 
 .points li {

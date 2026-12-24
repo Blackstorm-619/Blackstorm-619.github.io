@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { MusicItem } from '../../../shared/types.ts'
 import styles from './MusicShelf.module.css'
 
@@ -34,7 +34,7 @@ declare global {
 }
 
 const SPOTIFY_API_SRC = 'https://open.spotify.com/embed/iframe-api/v1'
-const PLAYER_HEIGHT = 152 // Spotify's compact embed height
+const PLAYER_HEIGHT = 80 // Spotify's slim embed: one short bar (its other layout is 152px tall)
 const LOAD_TIMEOUT_MS = 10_000
 
 let apiPromise: Promise<SpotifyIFrameApi> | null = null
@@ -84,7 +84,8 @@ interface Props {
 /**
  * Music (milestone 8, decisions/0022): one compact centred column (420px at most): the dark
  * Spotify player, the selected song's cover with a glossy record half out to its right and a
- * title + status label, and a tray of thumbnails between two rails, as wide as the player. Picking a thumbnail swaps the featured cover (the record slides back in and
+ * a tray of thumbnails between two rails (as wide as the player) that the cover sits on, and a
+ * title + status label. Picking a thumbnail swaps the featured cover (the record slides back in and
  * out again) and loads the track. The record spins only while Spotify reports playback (never
  * with reduced motion: CSS). Tracks without a link show a message in the player slot; songs
  * without a cover get a typographic sleeve.
@@ -185,7 +186,7 @@ export function MusicShelf({ items }: Props) {
   const hint = failed && activeUri ? "Couldn't load the Spotify player." : 'Spotify link coming soon.'
 
   return (
-    <div className={styles.music}>
+    <div className={styles.music} style={{ '--count': items.length } as CSSProperties}>
       <div className={styles.player}>
         {/* Always mounted, so screen readers announce changes (a failed load, a track without a link). */}
         <span className="sr-only" role="status">
@@ -227,14 +228,6 @@ export function MusicShelf({ items }: Props) {
           <Sleeve item={activeItem} />
         </div>
       </div>
-      {/* Which song is selected, and what the player is doing with it. */}
-      <p className={styles.nowLabel}>
-        <span className={styles.nowTitle}>{activeItem.title}</span>
-        <span className={styles.nowStatus} data-playing={isPlaying ? '' : undefined}>
-          {isPlaying ? 'Now playing' : started && showPlayer ? 'Paused' : 'Selected'}
-        </span>
-        {activeItem.note && <span className={styles.note}>{activeItem.note}</span>}
-      </p>
 
       {/* The crate: two slim rails with the thumbnails packed between them. */}
       <div className={styles.crate}>
@@ -257,6 +250,14 @@ export function MusicShelf({ items }: Props) {
           })}
         </ul>
       </div>
+      {/* Which song is selected, and what the player is doing with it. */}
+      <p className={styles.nowLabel}>
+        <span className={styles.nowTitle}>{activeItem.title}</span>
+        <span className={styles.nowStatus} data-playing={isPlaying ? '' : undefined}>
+          {isPlaying ? 'Now playing' : started && showPlayer ? 'Paused' : 'Selected'}
+        </span>
+        {activeItem.note && <span className={styles.note}>{activeItem.note}</span>}
+      </p>
     </div>
   )
 }

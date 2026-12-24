@@ -5,7 +5,7 @@ export function Contact({ links }: { links: ContactLink[] }) {
   return (
     <section id="contact" className="container section">
       <h2 className="section-title">Contact</h2>
-      <p className={styles.intro}>Want to talk about a project or an opportunity? Reach me here:</p>
+      <p className={`prose ${styles.intro}`}>Want to talk about a project or an opportunity? Reach me here:</p>
       <ul className={styles.links}>
         {links.map((link) => (
           <li key={link.url}>

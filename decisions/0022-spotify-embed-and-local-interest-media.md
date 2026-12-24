@@ -31,3 +31,12 @@ Milestone 8 turns Interests into an interactive showcase: a music player with a 
 - The Spotify player (152px) and the thumbnail tray are the same width: one centred column, `min(100%, 420px)`, at least 280px for Spotify. The "Spotify link coming soon" panel has the same size as the player.
 - A label under the cover shows the selected song's title and its status: "Now playing" (Spotify reports playback), "Paused" (played before, now paused) or "Selected".
 - Jerseys show only the colourway, cut and number: the sport icons were removed, along with the `sport` field. `JerseyKit.collar` is now `crew` or `v` (the tank always has its own scoop neck).
+
+## Update (2026-12-25, user request): tray and jersey proportions
+- The thumbnail tray is 80px tall with 64px thumbnails tucked under its bottom rail, and the featured cover sits on its top rail; the "Now playing" label moved below the tray. Still `min(100%, 420px)` wide like the player; dark theme and spin-only-while-playing unchanged.
+- Jersey numbers are about 23% smaller (`clamp(1.55rem, 3.9vw, 2.5rem)`), centred on the torso.
+- Later the same day: the shared column (player and tray) widened to `min(100%, 640px)`, so the player reads as a wide, short strip and the tray is wider. The player stays 152px tall: Spotify's embed has fixed layouts (152px with cover art and buttons, 80px minimal), and in-between heights clip it.
+- Later the same day: five more songs (8 in all), which fill the 640px tray at the full 64px thumbnail size. Covers converted like the first three (square 3000px originals scaled to 480×480 WebP, no cropping).
+- Later the same day: both tray rails doubled to 10px (`--rail`); the lower rail sits about 7px lower (at 74% of the thumbnail height instead of 69%), and the tray is 84px tall so the selected thumbnail still clears the thicker top rail.
+- Later the same day: the player switched to Spotify's 80px slim embed (the only height shorter than 152px; in-between heights clip) and the column widened to `min(100%, 760px)`, so the player is a long, low bar. The "link coming soon" panel follows at 80px. The lower rail is 13px thick (top rail stays 10px), and the thumbnails spread across the whole tray (`space-between`, 12px minimum gap).
+- Later the same day: two more songs (10 in all). At 760px the thumbnails shrink slightly to about 62px to keep one row.

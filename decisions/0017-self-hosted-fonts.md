@@ -23,3 +23,6 @@ The site uses system fonts only. The redesign needs a display font for headings,
 - Three new npm dependencies (fonts only, no code). Visitors download only the Latin variable files, tens of KB each; the exact total is measured in milestone 10.
 - With `swap`, text first shows in the fallback font, then switches. The fallback stacks are chosen to keep that shift small.
 - To change a font later: swap the package and its token. No component changes.
+
+## Update (2026-12-25, user request): shared editorial type tokens
+New `:root` tokens in `web/src/index.css`, so every section uses the type of Experience and Interests: `--text-title` (content titles, `clamp(1.35rem, 1.1rem + 1vw, 2.15rem)`), `--text-body` (body copy, `clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem)`), `--text-label` (0.75rem mono labels), `--tracking-tight` (-0.02em), `--tracking-label` (0.1em), `--leading-tight` (1.12), `--leading-body` (1.65, also the page default), `--measure` (60ch) and `--rule-width` (2.5rem). Fonts are unchanged: Space Grotesk for headings, Inter for body, JetBrains Mono for labels, tags, metadata and now buttons.

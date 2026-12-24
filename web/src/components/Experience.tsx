@@ -42,7 +42,7 @@ export function Experience({ experience }: Props) {
     <section id="experience" className={deck.section}>
       <div ref={scrollerRef} className={deck.scroller}>
         <div className={deck.viewport}>
-          <h2 className={`container ${deck.title}`}>Experience</h2>
+          <h2 className={`container section-title ${deck.title}`}>Experience</h2>
 
           <div className={`container ${deck.stage}`}>
             {experience.map((entry, index) => {

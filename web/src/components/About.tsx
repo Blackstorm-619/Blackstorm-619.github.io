@@ -8,7 +8,7 @@ export function About({ paragraphs, skills }: Props) {
     <section id="about" className="container section">
       <h2 className="section-title">About</h2>
       <div className={styles.layout}>
-        <div className={styles.bio}>
+        <div className={`prose ${styles.bio}`}>
           {paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}
@@ -17,7 +17,7 @@ export function About({ paragraphs, skills }: Props) {
           {skills.map((group) => (
             <div key={group.group}>
               <h3 className={styles.groupTitle}>{group.group}</h3>
-              <ul className={styles.chips}>
+              <ul className="tag-list">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

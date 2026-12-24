@@ -43,6 +43,16 @@
   --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   --text-display: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+  /* Shared editorial type (decisions/0017 update): every section uses these, matching Experience and Interests. */
+  --text-title: clamp(1.35rem, 1.1rem + 1vw, 2.15rem); /* content titles: roles, case studies, lead lines */
+  --text-body: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem); /* body copy and lists */
+  --text-label: 0.75rem; /* mono labels: section labels, eyebrows, tags, metadata, buttons */
+  --tracking-tight: -0.02em; /* Space Grotesk headings */
+  --tracking-label: 0.1em; /* uppercase mono labels */
+  --leading-tight: 1.12;
+  --leading-body: 1.65;
+  --measure: 60ch; /* reading width */
+  --rule-width: 2.5rem; /* the short cyan rule before labels */
 
   /* Space and shape */
   --space-1: 0.25rem;
@@ -69,7 +79,7 @@
   color-scheme: dark;
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: var(--leading-body);
   color: var(--text-primary);
   background: var(--bg-main);
   -webkit-font-smoothing: antialiased;
@@ -112,8 +122,9 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -144,13 +155,101 @@ main[tabindex='-1']:focus {
 }
 
 .section {
-  padding: 4.5rem 0;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(4rem, 10vh, 6rem) 0;
   scroll-margin-top: 5rem; /* clears the floating navbar */
 }
 
+/*
+ * The same wide, soft, static cyan wash as the Experience and Interests decks. Full-bleed (not
+ * clipped to the container) and sized with closest-side, so it fades out before any edge: no
+ * visible lines. <main> clips the sideways overflow of the 100vw layer.
+ */
+.section::before {
+  content: '';
+  position: absolute;
+  top: -8rem;
+  bottom: -8rem;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side at 30% 45%, var(--accent-ambient), transparent);
+}
+
+main {
+  overflow-x: clip; /* clip, not hidden: no scroll container, so the sticky decks keep working */
+}
+
+/*
+ * Section label (also the Experience and Interests deck titles, Deck.module.css): a short cyan
+ * rule and a small uppercase mono label. Content titles below it use --text-title.
+ */
 .section-title {
-  font-size: var(--text-2xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   margin-bottom: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title::before {
+  content: '';
+  flex: none;
+  width: var(--rule-width);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Body copy: shared size, leading, reading width and the secondary ink. */
+.prose {
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--text-secondary);
+}
+
+.prose p {
+  margin: 0 0 var(--space-4);
+}
+
+/* Mono metadata pills (tags, skills): open hairline, no filled box. */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.site-footer {
+  padding: var(--space-8) 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 /*
@@ -170,12 +269,15 @@ main[tabindex='-1']:focus {
   isolation: isolate;
   overflow: hidden;
   display: inline-block;
-  padding: 0.65rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
   font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transform: translate3d(var(--mx), calc(var(--my) + var(--lift)), 0);
@@ -244,7 +346,7 @@ main[tabindex='-1']:focus {
 }
 
 .button-secondary {
-  background: var(--bg-surface);
+  background: transparent; /* open: a hairline on the canvas, not a filled box */
   color: var(--text-primary);
 }
 

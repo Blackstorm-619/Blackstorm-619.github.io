@@ -49,7 +49,7 @@ export function Hero({ profile }: Props) {
         )}
       </div>
       {skills.length > 0 && (
-        <ul className={`${styles.skills} ${styles.line}`} style={line(4)} aria-label="Skills">
+        <ul className={`tag-list ${styles.skills} ${styles.line}`} style={line(4)} aria-label="Skills">
           {skills.map((skill) => (
             <li key={skill}>{skill}</li>
           ))}

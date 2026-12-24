@@ -89,7 +89,7 @@ export function Interests({ groups }: Props) {
     <section id="interests" className={deck.section}>
       <div ref={scrollerRef} className={deck.scroller}>
         <div className={deck.viewport}>
-          <h2 className={`container ${deck.title}`}>Interests</h2>
+          <h2 className={`container section-title ${deck.title}`}>Interests</h2>
 
           <div className={`container ${deck.stage}`}>
             {slides.map((slide, index) => (

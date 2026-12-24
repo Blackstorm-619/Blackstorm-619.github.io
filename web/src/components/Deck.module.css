@@ -43,8 +43,7 @@
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(1.1rem, min(2.2vw, 3.4vh), 1.6rem);
+  margin: 0; /* the shared section label: .section-title in index.css (added in the TSX) */
 }
 
 /* --- Stage: one slide at a time --------------------------------------------------------- */
