@@ -1,6 +1,6 @@
 # web: portfolio frontend
 
-Vite + React + TypeScript. Builds to static files in `dist/` (served by nginx in Phase 2).
+Vite + React + TypeScript. Builds to static files in `dist/`: served by nginx in Docker, and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Commands
 
@@ -9,8 +9,10 @@ npm install
 npm run dev          # dev server at http://localhost:5173
 npm run fetch-repos  # refresh src/data/repos.json from GitHub
 npm run build        # fetch-repos, then type-check, then build to dist/
+npm run build:pages  # the same for GitHub Pages: no API; VITE_BASE sets the base path (default /)
 npm run lint         # oxlint
 npm run preview      # serve dist/ locally
+node scripts/make-social-images.ts   # regenerate public/og.png and apple-touch-icon.png (needs Chrome or Edge)
 ```
 
 Set `GITHUB_TOKEN` in the environment for a higher GitHub API rate limit. It's optional.
@@ -21,4 +23,5 @@ Set `GITHUB_TOKEN` in the environment for a higher GitHub API rate limit. It's o
 - `scripts/fetch-repos.ts`: writes `src/data/repos.json`. On failure it keeps the existing file.
 - `src/lib/api.ts`: the only data-access module. Components must not import data directly.
 - `src/components/`: one component per section, each with a `.module.css`.
-- `src/index.css`: theme variables (light/dark) and shared classes.
+- `src/index.css`: dark-only design tokens (colour, type, spacing, motion) and shared classes.
+- `public/`: favicon, resume, interest media (`interests/`), the generated `og.png` and `apple-touch-icon.png`, and a self-contained `404.html`.

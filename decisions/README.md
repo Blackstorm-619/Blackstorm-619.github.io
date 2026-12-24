@@ -26,6 +26,7 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003; in part superseded by 0022) |
 | 0021 | [Contact: "Let's talk" with a Copy Email button](0021-contact-section-copy-email.md) | Accepted |
 | 0022 | [Spotify iFrame API for music, local files for interest media](0022-spotify-embed-and-local-interest-media.md) | Accepted |
+| 0023 | [Link previews, touch icon and a self-contained 404 page](0023-link-previews-and-404.md) | Accepted |
 
 ## Template
 

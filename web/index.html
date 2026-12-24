@@ -2,12 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050507" />
     <meta name="description" content="Annant Pathak: B.Tech student at IIT Hyderabad and aspiring software engineer. Projects in C++, Python and LLMs." />
     <title>Annant Pathak · Portfolio</title>
+
+    <!-- Link previews (decision 0023). Crawlers need absolute URLs: these point at the live site, not BASE_URL.
+         og.png and apple-touch-icon.png come from scripts/make-social-images.ts. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blackstorm-619.github.io/" />
+    <meta property="og:site_name" content="Annant Pathak" />
+    <meta property="og:title" content="Annant Pathak · Portfolio" />
+    <meta property="og:description" content="Annant Pathak: B.Tech student at IIT Hyderabad and aspiring software engineer. Projects in C++, Python and LLMs." />
+    <meta property="og:image" content="https://blackstorm-619.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Annant Pathak: aspiring software engineer building software from the ground up, from graph algorithms in C++ to transformer architectures and backend APIs in Python." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Annant Pathak · Portfolio" />
+    <meta name="twitter:description" content="Annant Pathak: B.Tech student at IIT Hyderabad and aspiring software engineer. Projects in C++, Python and LLMs." />
+    <meta name="twitter:image" content="https://blackstorm-619.github.io/og.png" />
+    <meta name="twitter:image:alt" content="Annant Pathak: aspiring software engineer building software from the ground up, from graph algorithms in C++ to transformer architectures and backend APIs in Python." />
   </head>
   <body>
     <div id="root"></div>
