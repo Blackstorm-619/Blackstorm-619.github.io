@@ -25,3 +25,10 @@ The GitHub Pages build has no API, so the contact form is hidden there (0015) an
 - The message form (name, email, message) is gone from every build: dev, Docker and Pages. `ContactForm.tsx`, its CSS and the `sendContact()` helper in `web/src/lib/api.ts` were deleted. This replaces the "contact form stays when `apiEnabled`" point above.
 - The Contact section will be only the "Let's talk" heading, the Copy Email button and the social links (milestone 9).
 - The api's `POST /api/contact` route, its storage and its tests are left in place for now (no frontend calls it). `ContactRequest` stays in `shared/types.ts` because the api uses it.
+
+## Update (2026-12-25): built (milestone 9)
+- Layout, open on the page canvas with no card: the cyan "Contact" label, a "Let's talk" heading (size: see the note below), the existing intro line, then the email row between two hairlines, then the other links.
+- Email row: the address as a mono `mailto:` link, sized with `clamp()` and `overflow-wrap: anywhere`; the Copy Email button beside it, and under it at 640px and below. No horizontal scroll at 375px.
+- Copy Email: "Copied!" for 2 s, or "Copy failed" for 3.5 s when the Clipboard API is missing or refuses; the timer is cleared on a new click and on unmount. The three labels share one grid cell, so the button's width never changes. A persistent `role="status"` (`aria-live="polite"`) element announces both results. The swap uses opacity and transform; reduced motion makes it instant.
+- LinkedIn, GitHub and LeetCode: the shared secondary buttons with a cyan ↗ and a screen-reader "(opens in a new tab)". Links come from `contact` in the config, in its order; the `mailto:` entry feeds the email row.
+- Later the same day (user request): scaled down to match the other sections. "Let's talk" uses `--text-title` instead of `--text-2xl`, the address is `clamp(0.95rem, 0.85rem + 0.6vw, 1.2rem)`, and the gaps are tighter (row padding `--space-4`, at most 40rem wide).
