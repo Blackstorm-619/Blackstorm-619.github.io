@@ -1,32 +1,69 @@
+/* Design tokens (decisions/0016, 0017, 0018). Dark only: change the look here, not in components. */
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --text: #1a1a1f;
-  --muted: #5c5c66;
-  --border: #e4e4ea;
-  --accent: #4f46e5;
-  --accent-contrast: #ffffff;
+  /* Colour */
+  --bg-main: #050507;
+  --bg-surface: #111318;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #22d3ee;
+  --accent-glow: rgba(34, 211, 238, 0.35); /* restrained: active states, hover borders, sheen, primary CTA */
+  --accent-sheen: rgba(34, 211, 238, 0.1); /* fills: button sweep, card glow */
+  --overlay-light: rgba(255, 255, 255, 0.22); /* sweep over the cyan primary button */
+  --text-primary: #f4f4f5;
+  --text-secondary: #9ca3af;
+  --on-accent: #050507; /* text on cyan; white on cyan fails contrast */
+  --danger: #f87171;
+  --shadow-float: 0 8px 32px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04); /* floating surfaces */
+
+  /* Old names, kept as aliases while components are rebuilt; removed in milestone 10. */
+  --bg: var(--bg-main);
+  --surface: var(--bg-surface);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --border: var(--border-subtle);
+  --accent-contrast: var(--on-accent);
+
+  /* Type */
+  --font-display: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-display: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+
+  /* Space and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 8px;
   --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
   --max-width: 1080px;
 
-  color-scheme: light dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
+  /* Motion (used from milestone 3; no linear easing for UI) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f0f14;
-    --surface: #17171f;
-    --text: #ececf1;
-    --muted: #a0a0ad;
-    --border: #2a2a36;
-    --accent: #818cf8;
-    --accent-contrast: #0f0f14;
-  }
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 *,
@@ -37,6 +74,7 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
 }
 
 html {
@@ -49,6 +87,11 @@ html {
   }
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 a {
   color: var(--accent);
 }
@@ -56,8 +99,31 @@ a {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   margin: 0;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+/* One visible focus style for keyboard users; mouse clicks don't show it.
+   No border-radius here: the outline already follows each element's own radius. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* <main> is focused from script after the intro closes; a ring around the whole page isn't useful.
+   Scoped to main so roving-tabindex widgets (tabindex="-1" items) keep their focus ring. */
+main[tabindex='-1']:focus {
+  outline: none;
 }
 
 .container {
@@ -68,35 +134,182 @@ h3 {
 
 .section {
   padding: 4.5rem 0;
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 5rem; /* clears the floating navbar */
 }
 
 .section-title {
-  font-size: 1.75rem;
-  margin-bottom: 2rem;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-8);
 }
 
+/*
+ * Buttons (decisions/0018). Everything moves through transform, opacity or clip-path:
+ * - magnetic pull: --mx/--my, set by installPointerEffects() in lib/motion.ts (mouse only)
+ * - lift on hover: --lift
+ * - fill sweep: ::before, revealed left to right with clip-path
+ * - hover ring: ::after, faded in with opacity (instead of animating border-color)
+ */
 .button {
+  --mx: 0px;
+  --my: 0px;
+  --lift: 0px;
+  --sweep: var(--accent-sheen);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-block;
   padding: 0.65rem 1.25rem;
-  border-radius: 999px;
-  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.15s;
+  cursor: pointer;
+  transform: translate3d(var(--mx), calc(var(--my) + var(--lift)), 0);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
-.button:hover {
-  opacity: 0.85;
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.button::before {
+  z-index: -1;
+  background: var(--sweep);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+
+.button::after {
+  box-shadow: inset 0 0 0 1px var(--accent-glow);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: translate3d(var(--mx), calc(var(--my) + 1px), 0) scale(0.97);
+  transition-duration: var(--dur-fast);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Keyboard focus gets the same fill as hover, on every device. */
+.button:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) {
+    --lift: -2px;
+  }
+
+  .button:hover:not(:disabled)::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .button:hover:not(:disabled)::after {
+    opacity: 1;
+  }
 }
 
 .button-primary {
+  --sweep: var(--overlay-light);
   background: var(--accent);
-  color: var(--accent-contrast);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 24px -6px var(--accent-glow);
 }
 
 .button-secondary {
-  color: var(--accent);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Cursor-tracked glow for dark cards. Add the class; installPointerEffects() sets --glow-x/--glow-y. */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--accent-sheen),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glow-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx). Hidden only when scripts run (the js class, set in main.tsx). */
+.js [data-reveal] {
+  --reveal-shift: 24px;
+  --reveal-duration: var(--dur-slow);
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-shift), 0);
+  transition:
+    opacity var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* Later reveals (after scrolling away and back): smaller, quicker, from the side it left by. */
+.js [data-reveal][data-reveal-again] {
+  --reveal-shift: 10px;
+  --reveal-duration: var(--dur-base);
+}
+
+.js [data-reveal][data-reveal-from='above'] {
+  --reveal-shift: -10px;
+}
+
+.js [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: final states at once, no movement. Fills and glows still appear, without animation. */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before,
+  .button::after,
+  .glow-card::before,
+  .js [data-reveal] {
+    transition: none;
+  }
+
+  .button,
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Text for screen readers only (visually hidden, still in the accessibility tree). */

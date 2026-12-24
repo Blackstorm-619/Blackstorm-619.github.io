@@ -1,7 +1,7 @@
 # 0001: Frontend is Vite + React + TypeScript
 
 - Date: 2026-12-22
-- Status: Accepted
+- Status: Accepted. Superseded in part by 0016 (light/dark themes replaced by dark only).
 
 ## Context
 The site needs to build to static files that nginx can serve. Later it will call a backend API.

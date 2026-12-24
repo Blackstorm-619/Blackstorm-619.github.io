@@ -1,29 +1,127 @@
+/* Hero (milestone 5). The whole section sits in a Reveal; its lines also stagger in (see .line). */
+
 .hero {
-  padding-top: 6rem;
-  padding-bottom: 4rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(100svh, 52rem);
+  padding-top: 7rem; /* clears the floating navbar */
+  padding-bottom: var(--space-16);
+}
+
+/* Static decoration: a faint grid fading out from a soft cyan glow. Nothing here animates. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 24rem at 15% 35%, var(--accent-sheen), transparent 70%),
+    linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0 / 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
 }
 
 .eyebrow {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--accent);
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .name {
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
-  letter-spacing: -0.02em;
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.dot {
+  color: var(--accent);
 }
 
 .tagline {
-  max-width: 38rem;
-  margin: 1rem 0 2rem;
-  font-size: 1.2rem;
-  color: var(--muted);
+  max-width: 40rem;
+  margin: var(--space-6) 0 var(--space-8);
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-3);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/*
+ * Stagger, following the Reveal wrapper (data-revealed / data-reveal-again / data-reveal-from):
+ * lines come in one after another (--line × 70 ms; 40 ms and shorter on later reveals),
+ * and all hide together quickly when the section leaves.
+ */
+.line {
+  --line-shift: 12px;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+:global(.js) [data-reveal][data-revealed] .line {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(var(--line, 0) * 70ms),
+    transform var(--dur-slow) var(--ease-out) calc(var(--line, 0) * 70ms);
+}
+
+:global(.js) [data-reveal][data-reveal-again][data-revealed] .line {
+  transition:
+    opacity var(--dur-base) var(--ease-out) calc(var(--line, 0) * 40ms),
+    transform var(--dur-base) var(--ease-out) calc(var(--line, 0) * 40ms);
+}
+
+:global(.js) [data-reveal][data-reveal-again] .line {
+  --line-shift: 6px;
+}
+
+:global(.js) [data-reveal][data-reveal-from='above'] .line {
+  --line-shift: -6px;
+}
+
+:global(.js) [data-reveal]:not([data-revealed]) .line {
+  opacity: 0;
+  transform: translate3d(0, var(--line-shift), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  :global(.js) [data-reveal][data-revealed] .line,
+  :global(.js) [data-reveal][data-reveal-again][data-revealed] .line {
+    transition: none;
+  }
+
+  :global(.js) [data-reveal]:not([data-revealed]) .line {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -22,9 +22,94 @@ const config: PortfolioConfig = {
   ],
 
   skills: [
-    { group: 'Languages', items: ['C++', 'Python'] },
-    { group: 'ML', items: ['PyTorch', 'scikit-learn'] },
-    { group: 'Backend & tools', items: ['FastAPI', 'Flask', 'SQLite', 'Docker', 'Git', 'Linux'] },
+    { group: 'Languages', items: ['C++', 'Python', 'C', 'SQL'] },
+    { group: 'ML & data', items: ['PyTorch', 'scikit-learn', 'Pandas', 'NumPy'] },
+    { group: 'Backend', items: ['FastAPI', 'Flask', 'Crow', 'SQLite'] },
+    { group: 'Tools & libraries', items: ['Docker', 'Git', 'Linux', 'SFML'] },
+  ],
+
+  // From the resume. Shown as expandable rows in the Experience section.
+  experience: [
+    {
+      role: 'UG Research Assistant (ML)',
+      org: 'Chemistry Department, IIT Hyderabad',
+      start: 'Aug 2025',
+      end: 'Dec 2025',
+      highlights: [
+        'Built datasets for chemical structures such as MOFs and COFs for computational modeling tasks.',
+        'Applied data preprocessing, regression modeling and visualization using Python (Pandas, NumPy, Seaborn, scikit-learn).',
+      ],
+    },
+    {
+      role: 'Marketing Lead',
+      org: 'Tayog',
+      start: 'Jun 2025',
+      end: 'Dec 2025',
+      highlights: [
+        'Drove user acquisition from 100–200 to 1000+ signups over 3 months across 15+ colleges.',
+        'Achieved Top 5 in a startup pitch competition, validating product-market fit.',
+        'Recruited and managed 5–15 cross-functional ambassadors across IITs, NITs and IISERs, with a distributed outreach model for simultaneous multi-campus activation.',
+      ],
+    },
+  ],
+
+  // From the resume. Shown as a compact strip below the experience rows.
+  highlights: [
+    {
+      kind: 'achievement',
+      title: 'MotiveVerse AI Hackathon, 2nd place',
+      detail: 'LLM-powered video query system using Claude (AWS Bedrock) for video metadata extraction.',
+      url: 'https://github.com/Blackstorm-619/Motiverse_video_query',
+    },
+    {
+      kind: 'achievement',
+      title: '300+ DSA problems solved',
+      detail: 'On platforms including LeetCode and GeeksforGeeks.',
+      url: 'https://leetcode.com/u/Blackstorm__007/',
+    },
+    { kind: 'position', title: 'Web Dev Head', detail: 'Alumni Cell' },
+    { kind: 'position', title: 'Head', detail: 'Blockspace, the Blockchain Club' },
+    { kind: 'position', title: 'Core member', detail: 'Blockspace, the Blockchain Club' },
+    { kind: 'position', title: 'Coordinator', detail: 'OCS, the Career Cell' },
+    { kind: 'position', title: 'Coordinator', detail: 'Cultural Council' },
+  ],
+
+  // Text only, no posters (decisions/0020). Add `note: '...'` to any item for a one-line comment.
+  interests: [
+    { group: 'Music', items: [{ title: 'Water Fountain' }, { title: 'Thanks a Lot' }, { title: 'Mishri' }] },
+    {
+      group: 'Movies',
+      items: [
+        { title: 'Avengers: Infinity War' },
+        { title: 'The Amazing Spider-Man' },
+        { title: 'The Pursuit of Happyness' },
+        { title: 'The Chronicles of Narnia' },
+        { title: '12th Fail' },
+      ],
+    },
+    {
+      group: 'Anime',
+      items: [
+        { title: 'Attack on Titan (AOT)' },
+        { title: 'Naruto' },
+        { title: 'The Seven Deadly Sins' },
+        { title: 'Vinland Saga' },
+        { title: 'Dragon Ball Z (DBZ)' },
+      ],
+    },
+    {
+      group: 'Games',
+      items: [{ title: 'FIFA' }, { title: 'Clash Royale' }, { title: 'GTA V' }, { title: "Assassin's Creed Odyssey" }],
+    },
+    {
+      group: 'Sports Personalities',
+      items: [
+        { title: 'Virat Kohli' },
+        { title: 'Cristiano Ronaldo' },
+        { title: 'Kobe Bryant' },
+        { title: 'AB de Villiers (ABD)' },
+      ],
+    },
   ],
 
   contact: [
@@ -35,19 +120,65 @@ const config: PortfolioConfig = {
   ],
 
   // Shown in this order. The first three match the "Featured Projects" in the profile README.
+  //
+  // caseStudy (decisions/0020): text from the resume; a missing section shows "Coming soon".
+  // preview / diagram: files in web/public/, as site-root paths. To make a diagram, write
+  // web/diagrams/<name>.mmd and run, in web/:
+  //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent
+  // then set diagram: { src: '/diagrams/<name>.svg', alt: '...' }.
   featuredRepos: [
     {
       name: 'LLM_from_scratch_solo',
+      title: 'LLM From Scratch',
       description:
         'A GPT-style language model built from first principles in Python and PyTorch: tokenization, multi-head self-attention, transformer blocks and a full pretraining loop.',
+      caseStudy: {
+        hook: 'A GPT-2 style decoder-only transformer built from scratch in PyTorch, covering the complete ML pipeline.',
+        architecture:
+          'Reusable PyTorch modules (MultiHeadAttention, TransformerBlock, GPTModel) with proper abstractions, implementing tokenization, causal multi-head self-attention and feedforward networks.',
+        outcome:
+          'Trained on a custom text corpus with a full pretraining loop (loss computation, optimization, gradient updates), then fine-tuned on instruction-following tasks, with sampling-based text generation.',
+        stack: ['Python', 'PyTorch'],
+      },
     },
-    { name: 'feedrank' },
-    { name: 'pathfinding-visualizer' },
+    {
+      name: 'feedrank',
+      title: 'FeedRank',
+      caseStudy: {
+        hook: 'A production-grade social feed ranking system built with C++, SQLite and the Crow REST framework.',
+        hardPart:
+          'Ranking the feed fast: a Max Heap-based ranking algorithm runs in O(n log k) time instead of O(n log n) for a full sort.',
+        architecture:
+          'A Crow REST API over a normalized SQLite schema, using prepared statements to prevent SQL injection, containerized with Docker multi-stage builds for efficient cloud deployment.',
+        tradeOff: 'Like and comment counts are deliberately denormalized to optimize reads.',
+        outcome: 'The heap-based ranking improved system throughput by 10×.',
+        stack: ['C++', 'Crow', 'SQLite', 'Docker'],
+      },
+    },
+    {
+      name: 'pathfinding-visualizer',
+      title: 'Pathfinding Visualizer',
+      caseStudy: {
+        hook: 'An interactive C++ and SFML visualizer that compares Dijkstra, BFS, DFS and A* step by step in real time.',
+        architecture:
+          'Customizable grid sizes and adjustable animation speed, plus a maze manager with interactive obstacle placement, save and load of maze templates to files, and dynamic path rendering.',
+        stack: ['C++', 'SFML'],
+      },
+    },
     { name: 'Motiverse_video_query' },
     {
       name: 'flask-ecommerce-app',
+      title: 'E-Commerce Platform',
       description:
         'Full-stack e-commerce app in Flask: accounts, product pages, cart, checkout and reviews, with SQLAlchemy and SQLite.',
+      caseStudy: {
+        hook: 'A full-stack e-commerce platform with user authentication, cart management, order history and profile pages.',
+        hardPart:
+          'Secure payments: the Razorpay payment gateway, with client-side checkout and server-side payment verification through webhook and API routes.',
+        architecture:
+          'Flask, SQLAlchemy and SQLite, with CSRF-protected forms via Flask-WTF, and a custom dark-themed responsive UI in Bootstrap 4 with an Amazon-style dual purchase flow.',
+        stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Razorpay', 'Bootstrap'],
+      },
     },
     { name: 'Chatbots-', description: 'A collection of chatbot projects in Python.' },
   ],

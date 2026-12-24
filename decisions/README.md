@@ -4,7 +4,7 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 
 | #    | Decision                                                                 | Status   |
 |------|--------------------------------------------------------------------------|----------|
-| 0001 | [Frontend: Vite + React + TypeScript](0001-frontend-vite-react-ts.md)    | Accepted |
+| 0001 | [Frontend: Vite + React + TypeScript](0001-frontend-vite-react-ts.md)    | Accepted (light/dark superseded by 0016) |
 | 0002 | [GitHub data fetched at build time](0002-github-data-at-build-time.md)   | Accepted |
 | 0003 | [Hand-picked repo list in config](0003-hand-picked-repo-list.md)         | Accepted |
 | 0004 | [Docker + nginx + ngrok via Compose](0004-docker-nginx-ngrok-compose.md) | Accepted |
@@ -19,6 +19,12 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0013 | [Public site on GitHub Pages, deployed from this repo](0013-github-pages-static-deploy.md) | Accepted (Phase 5) |
 | 0014 | [PostgreSQL: postgres.js, SQL migrations, password as a Compose secret](0014-postgres-driver-migrations-secrets.md) | Accepted |
 | 0015 | [GitHub Pages build: Vite mode, base path, workflow](0015-pages-build-mode-and-workflow.md) | Accepted |
+| 0016 | [Dark-only theme and design tokens](0016-dark-only-theme-and-design-tokens.md) | Accepted (supersedes part of 0001) |
+| 0017 | [Fonts: Space Grotesk, Inter, JetBrains Mono, self-hosted](0017-self-hosted-fonts.md) | Accepted |
+| 0018 | [Motion: CSS, Web Animations API, `useInView` (no GSAP)](0018-motion-architecture.md) | Accepted |
+| 0019 | [Interactive intro screen on canvas, once per visit](0019-interactive-intro-screen.md) | Accepted |
+| 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003) |
+| 0021 | [Contact: "Let's talk" with a Copy Email button](0021-contact-section-copy-email.md) | Accepted |
 
 ## Template
 

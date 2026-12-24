@@ -1,0 +1,38 @@
+# 0020: Content model for the redesign: experience, case studies, interests
+
+- Date: 2026-12-24
+- Status: Accepted. Extends 0003 (featured repos stay in the config).
+
+## Context
+The redesign adds sections the config can't describe yet: work experience, a highlights strip, case studies for projects, and interests. CLAUDE.md requires site content to live in `shared/portfolio.config.ts`, typed in `shared/types.ts`, and components to get it through `web/src/lib/api.ts`. The user's rule is no invented content: only what's in the repo or the resume, or what the user wrote.
+
+## Decision
+New fields in `PortfolioConfig` (all optional, so the api's use of the config is unaffected):
+- **`experience`:** list of `{ role, org, start, end, highlights[] }`. Filled with the two resume roles: UG Research Assistant (ML), Chemistry Department, IIT Hyderabad, Aug 2025 to Dec 2025; Marketing Lead, Tayog, Jun 2025 to Dec 2025. Bullets copied from the resume.
+- **`highlights`:** a short list for the strip below the timeline: MotiveVerse AI Hackathon 2nd place, 300+ DSA problems solved, and the positions of responsibility. Text from the resume.
+- **`caseStudies`:** looked up by repo `name`, for FeedRank, Pathfinding Visualizer, LLM From Scratch and E-Commerce. Fields:
+  - `hook`, `hardPart`, `architecture`, `tradeOff`, `outcome`: text, each optional. Filled only from the resume bullets, including their metrics ("O(n log k)", "10×"). A missing field shows a visible **"Coming soon"** placeholder in the drawer.
+  - `stack`: tags for the row and the preview card.
+  - `preview`: optional `{ src, alt }`, a root-relative path to a screenshot or GIF in `web/public/`, prefixed with `BASE_URL` like `resumeUrl`. Without one, the row shows a generated text preview (stack tags, a terminal-style metric card).
+  - `diagram`: optional `{ src, alt }`, an SVG in `web/public/diagrams/`. Without one, the drawer shows an empty, labelled diagram slot.
+- **Repos without a case study** (Motiverse, Chatbots) stay as simple rows that link to GitHub.
+- **`interests`:** five groups (Music, Movies, Anime, Games, Sports personalities) of `{ title, note? }`, filled with the user's exact lists. `note` is an optional one-line comment for later. Text only, no posters or other copyrighted images.
+- **`skills`:** add C and SQL (Languages), Pandas and NumPy (ML), Crow and SFML (Backend & tools), from the resume.
+
+**Diagrams:** the user writes Mermaid sources as `web/diagrams/<name>.mmd` (committed) and renders them once to `web/public/diagrams/<name>.svg` with the Mermaid CLI (`npx @mermaid-js/mermaid-cli -i … -o …`). The site embeds the SVG as an image; Mermaid itself is never loaded in the browser.
+
+## Alternatives rejected
+- **Content inside components:** breaks the CLAUDE.md convention and makes edits harder.
+- **A separate JSON or Markdown content folder:** another format and loader for little gain over the typed config.
+- **Hiding unwritten case-study sections:** the user chose visible "Coming soon" placeholders.
+- **Rendering Mermaid in the browser:** 600 KB+ of JavaScript for static pictures.
+
+## Consequences
+- The config file grows. It stays the single place to edit content.
+- Rendering a diagram is a manual step (`npx`), documented in the config's comments.
+- Resume metrics appear on the site as the user's own claims. If the resume changes, the config must be updated by hand.
+
+## Implementation note (2026-12-24, milestone 2)
+- Case studies are stored on their `featuredRepos` entry (`caseStudy`, plus an optional display `title`) instead of in a separate `caseStudies` map keyed by repo name. The content and fields are as decided above; nesting just means a misspelt repo name can't silently drop a case study.
+- Components read the new content through `getExperience()`, `getHighlights()`, `getInterests()` and `getProjectInfo(repoName)` in `web/src/lib/api.ts`. `getProjectInfo` matches names case-insensitively and adds the base path to `preview` and `diagram`.
+- `getProfile()` no longer returns the new fields, so the hero and about sections get only what they show.

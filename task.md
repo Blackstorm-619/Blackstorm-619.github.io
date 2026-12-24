@@ -81,3 +81,23 @@ Legend: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked (reason 
 - [x] Pages source: "GitHub Actions"
 - [x] Pushed to `origin/main` (2026-12-23). First workflow run succeeded, and https://blackstorm-619.github.io/ serves the site, `/resume.pdf` and the favicon (all 200), with no `/api` calls in the bundle.
 - [ ] **User:** look over the live site in a browser
+
+## Phase 6: Redesign ([0016](decisions/0016-dark-only-theme-and-design-tokens.md), [0017](decisions/0017-self-hosted-fonts.md), [0018](decisions/0018-motion-architecture.md), [0019](decisions/0019-interactive-intro-screen.md), [0020](decisions/0020-content-model-for-redesign.md), [0021](decisions/0021-contact-section-copy-email.md))
+Dark, motion-interactive frontend; the brief is `claude demo/redesign_prompt.md`. One milestone at a time: Claude lists the files first and waits for the user's go-ahead, then gives a preview command. No commit or push without asking.
+
+- [x] Audit, questions and answers, decision records 0016–0021 (2026-12-24)
+- [x] Code-reviewer agent: config path fixed, motion rules added
+- [x] **1. Design tokens and fonts** (2026-12-24): dark-only `:root` tokens (old names kept as aliases), `--on-accent` and `--danger`, self-hosted variable fonts imported in `main.tsx`, button and focus styles, `color-scheme`/`theme-color` meta tags. Lint, type-check and `build:pages` pass; font and favicon URLs follow `VITE_BASE` (checked with `/test/`). Latin font files: Inter 48 KB, JetBrains Mono 40 KB, Space Grotesk 22 KB. Review fix: no `border-radius` in the global `:focus-visible` rule.
+- [x] **2. Content model** (2026-12-24): `experience` (2 roles), `highlights` (2 achievements, 5 positions), `interests` (5 groups), `caseStudy` and `title` on 4 featured repos, skills regrouped (C, SQL, Pandas, NumPy, Crow, SFML added) in `shared/types.ts` and `shared/portfolio.config.ts`; getters in `lib/api.ts`. Only the About skills list changes visibly. Web lint, type-check and `build:pages` pass; api typecheck and 20/20 tests pass.
+- [x] **3. Motion building blocks** (2026-12-24): `lib/motion.ts` (`installPointerEffects()`: magnetic `.button`s and `.glow-card` glow), `useInView`, `usePrefersReducedMotion`, `Reveal` around each section, fill-sweep and hover-ring buttons, `js` class in `main.tsx`. Lint, type-check and `build:pages` pass. The card glow is first used in milestones 6 and 7.
+- [x] **4. Interactive intro** (2026-12-24): canvas nodes (hover pushes, drag and fling, tap for a ripple), closes only with the Enter button or Enter/Escape, `sessionStorage` flag, `?intro=1` to replay, skipped with reduced motion, page `inert` and scroll-locked while open, paused while the tab is hidden. Lint, type-check and `build:pages` pass.
+- [x] Tweaks (2026-12-24): softer intro physics (pointer force 0.6 → 0.33, ripple 7 → 3.8, damping 0.985 → 0.975, max speed 14 → 8); reveals replay on re-entry, smaller and direction-aware ([0018](decisions/0018-motion-architecture.md) note)
+- [x] **5. Hero and floating pill navbar** (2026-12-24): fixed glass pill (`Header.tsx`), `useActiveSection` (band at 40–45% of the viewport), sliding `clip-path` highlight that previews on mouse hover, initials on narrow screens; nav items passed from `App.tsx`. Hero: full-height layout, mono eyebrow, display name, staggered lines, first 8 skills as chips, static grid backdrop. Lint, type-check and `build:pages` pass.
+- [ ] **6. Experience:** 2 expandable roles with a detail panel, Highlights strip below
+- [ ] **7. Projects:** row index with a floating preview; case-study drawer for FeedRank, Pathfinding, LLM From Scratch, E-Commerce ("Coming soon" for empty sections, diagram slot); Motiverse and Chatbots as simple rows
+- [ ] **8. Interests:** tabs with a sliding indicator, 5 groups, staggered cards, optional notes
+- [ ] **9. Contact:** "Let's talk", Copy Email with "Copied!", 3 links; form only when `apiEnabled`
+- [ ] **10. Polish:** mobile and touch fallbacks, keyboard, contrast, bundle and font size; remove the old token aliases
+- [ ] **11. Build check:** `build:pages` with base `/` and `/test/`, Docker build; update CLAUDE.md (still says light/dark)
+- [ ] **User:** replace `web/public/resume.pdf` with a version without the phone number
+- [ ] **User:** add case-study text for the "Coming soon" sections, previews and `.mmd` diagrams when ready

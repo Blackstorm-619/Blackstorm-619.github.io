@@ -1,27 +1,66 @@
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { About } from './components/About.tsx'
 import { Contact } from './components/Contact.tsx'
-import { Header } from './components/Header.tsx'
+import { Header, type NavSection } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
+import { Intro } from './components/Intro.tsx'
 import { Projects } from './components/Projects.tsx'
+import { Reveal } from './components/Reveal.tsx'
 import { getProfile } from './lib/api.ts'
+import { shouldShowIntro } from './lib/intro.ts'
+import { installPointerEffects } from './lib/motion.ts'
 
 const year = new Date().getFullYear()
 
+// Navbar links, in page order. Add Experience and Interests here when those sections exist.
+const sections: NavSection[] = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+]
+
 export default function App() {
   const profile = getProfile()
+  // Decided once per page load: ?intro=1, reduced motion and the once-per-visit flag (decisions/0019).
+  const [introOpen, setIntroOpen] = useState(shouldShowIntro)
+  const mainRef = useRef<HTMLElement>(null)
+
+  // Remove `inert` first (flushSync), then move focus from the vanished Enter button to the page.
+  const closeIntro = () => {
+    flushSync(() => setIntroOpen(false))
+    mainRef.current?.focus({ preventScroll: true })
+  }
+
+  // Magnetic buttons and card glow, for the whole page (lib/motion.ts). Returns its cleanup.
+  useEffect(() => installPointerEffects(), [])
 
   return (
     <>
-      <Header name={profile.name} />
-      <main>
-        <Hero profile={profile} />
-        <Projects />
-        <About paragraphs={profile.about} skills={profile.skills} />
-        <Contact links={profile.contact} />
-      </main>
-      <footer className="container" style={{ padding: '2rem 1.25rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
-        © {year} {profile.name}
-      </footer>
+      {/* Outside the Reveal wrappers: fixed-position elements must not sit inside a transform. */}
+      {introOpen && <Intro name={profile.name} title={profile.title} onDone={closeIntro} />}
+      {/* The page can't be focused or read by screen readers while the intro is open. */}
+      <div inert={introOpen}>
+        <Header name={profile.name} sections={sections} />
+        <main ref={mainRef} tabIndex={-1}>
+          {/* Held until the intro closes, so the hero's fade-up is the entrance. */}
+          <Reveal active={!introOpen}>
+            <Hero profile={profile} />
+          </Reveal>
+          <Reveal>
+            <Projects />
+          </Reveal>
+          <Reveal>
+            <About paragraphs={profile.about} skills={profile.skills} />
+          </Reveal>
+          <Reveal>
+            <Contact links={profile.contact} />
+          </Reveal>
+        </main>
+        <footer className="container" style={{ padding: '2rem 1.25rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
+          © {year} {profile.name}
+        </footer>
+      </div>
     </>
   )
 }

@@ -1,6 +1,17 @@
 // The only place components get data from (decisions/0002, 0012).
 
-import type { ApiError, ContactRequest, PortfolioConfig, Repo, ReposResponse } from '../../../shared/types.ts'
+import type {
+  ApiError,
+  CaseStudy,
+  ContactRequest,
+  ExperienceEntry,
+  Highlight,
+  InterestGroup,
+  MediaRef,
+  PortfolioConfig,
+  Repo,
+  ReposResponse,
+} from '../../../shared/types.ts'
 import config from '../../../shared/portfolio.config.ts'
 import snapshot from '../data/repos.json'
 
@@ -33,9 +44,51 @@ export async function getRepos(signal?: AbortSignal): Promise<Repo[]> {
  * Site profile. Synchronous on purpose: it's static content from shared/portfolio.config.ts,
  * bundled into the page, and isn't served by the API (decisions/0012).
  */
-export function getProfile(): Omit<PortfolioConfig, 'featuredRepos'> {
-  const { featuredRepos: _unused, ...profile } = config
+export function getProfile(): Omit<PortfolioConfig, 'featuredRepos' | 'experience' | 'highlights' | 'interests'> {
+  const { featuredRepos: _repos, experience: _experience, highlights: _highlights, interests: _interests, ...profile } =
+    config
   return { ...profile, resumeUrl: profile.resumeUrl && sitePath(profile.resumeUrl) }
+}
+
+// The getters below are synchronous for the same reason as getProfile(): bundled config (decisions/0020).
+
+export function getExperience(): ExperienceEntry[] {
+  return config.experience ?? []
+}
+
+export function getHighlights(): Highlight[] {
+  return config.highlights ?? []
+}
+
+export function getInterests(): InterestGroup[] {
+  return config.interests ?? []
+}
+
+/** What the config adds to a GitHub repo: display title and case study. */
+export interface ProjectInfo {
+  title: string
+  caseStudy?: CaseStudy
+}
+
+/** "LLM_from_scratch_solo" -> "LLM from scratch solo", "Chatbots-" -> "Chatbots" */
+function repoDisplayName(name: string) {
+  return name.replace(/[_-]+/g, ' ').trim()
+}
+
+const withSitePath = (media?: MediaRef): MediaRef | undefined => media && { ...media, src: sitePath(media.src) }
+
+/**
+ * Title and case study for a repo from getRepos(), matched by name (case-insensitively, as GitHub
+ * does). Preview and diagram paths get the deploy's base path, like resumeUrl.
+ */
+export function getProjectInfo(repoName: string): ProjectInfo {
+  const entry = config.featuredRepos.find((r) => r.name.toLowerCase() === repoName.toLowerCase())
+  const caseStudy = entry?.caseStudy && {
+    ...entry.caseStudy,
+    preview: withSitePath(entry.caseStudy.preview),
+    diagram: withSitePath(entry.caseStudy.diagram),
+  }
+  return { title: entry?.title ?? repoDisplayName(repoName), caseStudy }
 }
 
 /**
