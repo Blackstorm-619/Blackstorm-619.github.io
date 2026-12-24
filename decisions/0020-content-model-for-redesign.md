@@ -1,7 +1,7 @@
 # 0020: Content model for the redesign: experience, case studies, interests
 
 - Date: 2026-12-24
-- Status: Accepted. Extends 0003 (featured repos stay in the config).
+- Status: Accepted. Extends 0003 (featured repos stay in the config). Superseded in part by 0022 (interests may have media).
 
 ## Context
 The redesign adds sections the config can't describe yet: work experience, a highlights strip, case studies for projects, and interests. CLAUDE.md requires site content to live in `shared/portfolio.config.ts`, typed in `shared/types.ts`, and components to get it through `web/src/lib/api.ts`. The user's rule is no invented content: only what's in the repo or the resume, or what the user wrote.
@@ -53,3 +53,9 @@ New fields in `PortfolioConfig` (all optional, so the api's use of the config is
 - All six featured projects open the case-study drawer, not only the four with a `caseStudy`. Without one, every section shows "Coming soon" (no text is written for Motiverse or Chatbots), the tags fall back to the repo's language, and the diagram slot stays reserved. `FeaturedRepo.caseStudy` is unchanged and still optional; only its doc comment changed.
 - Every project row has its own "GitHub ↗" link (new tab), which sits above the row's click area and does not open the drawer; the drawer keeps its "Code on GitHub" button.
 - `caseStudy.preview` (screenshot or GIF) also fills a media slot in the drawer (`<img>`, base path added, required `alt`, `loading="lazy"`). With no preview set, the drawer shows no media box at all; the hover preview still draws its text-style card.
+
+## Update (2026-12-24, milestone 8): interest groups carry a layout and media
+- `InterestGroup` is now a union picked by `layout`: `music` (items: `title`, `note?`, `spotifyUrl?`, `cover?`), `posters` (`title`, `note?`, `poster?`) and `figurines` (`title`, `nickname?`, `number?`, `sport?`, `note?`, `avatar?`). Media paths are site-root paths; `getInterests()` adds the base path. See 0022.
+- The Interests content is the owner's exact lists. Anime titles are now written without the abbreviations ("Attack on Titan", "Dragon Ball Z"), and "AB de Villiers" without "(ABD)", as given. The figurine nicknames and numbers (King Kohli #18, CR7 #7, Black Mamba #24, Mr. 360 #17) come from the owner.
+- The earlier tab-and-card design (never committed) was replaced before review.
+- Update (2026-12-24): `FigurineItem` no longer has `sport` (the jersey icons were removed) and gained an optional `jersey` kit; see 0022's updates for the current shape.

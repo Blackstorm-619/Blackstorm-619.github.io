@@ -1,0 +1,292 @@
+/* Figurine shelf (milestone 8). Hover/focus motion is transform and opacity only; none with reduced motion. */
+
+.shelf {
+  --figure-height: clamp(7rem, min(22vw, 26vh), 15rem); /* fits the deck's one-screen slide */
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+}
+
+/* The shelf ledge the pedestals stand on (behind them, at pedestal height). */
+.shelf::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--figure-height) + 0.6rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-subtle) 15% 85%, transparent);
+}
+
+@media (max-width: 640px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf::before {
+    display: none;
+  }
+}
+
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  border-radius: var(--radius);
+  cursor: default;
+}
+
+.figure:focus-visible {
+  outline-offset: 4px;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate; /* keeps the pedestal glow (z-index: -1) inside, behind the pedestal */
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+/* Lift (on hover/focus) and bobble (while hovered) are on separate wrappers so they combine. */
+.lift {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: var(--figure-height);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.bob {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  transform-origin: 50% 100%;
+  will-change: transform; /* own layer: the bobble doesn't repaint the drop-shadowed figure */
+}
+
+/* Transparent figurine, never cropped. */
+.avatar {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px var(--shadow-soft));
+}
+
+/* Pedestal: a dark disc seen at an angle, with a cyan rim glow that brightens on hover/focus. */
+.pedestal {
+  position: relative;
+  width: 72%;
+  height: 1.1rem;
+  margin-top: -0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, var(--pedestal-top), var(--bg-deep) 70%);
+  box-shadow:
+    inset 0 1px 0 var(--border-subtle),
+    0 6px 12px -4px var(--shadow-ink);
+}
+
+.pedestal::after {
+  content: '';
+  position: absolute;
+  inset: -0.4rem -12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--accent-glow), transparent 70%);
+  opacity: 0.35;
+  transition: opacity var(--dur-base) var(--ease-out);
+  z-index: -1;
+}
+
+/* --- Placeholder standee ----------------------------------------------------------------- */
+
+.standee {
+  position: relative;
+  height: 88%;
+  aspect-ratio: 120 / 140;
+}
+
+.jersey {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 14px var(--shadow-soft));
+}
+
+.jerseyContent {
+  position: absolute;
+  inset: 30% 25% 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.jerseyOutline {
+  stroke: var(--border-subtle);
+}
+
+/* Kit colours come from the config (custom properties set on .standee); defaults: a plain dark jersey. */
+.kitTop {
+  stop-color: var(--kit-body, var(--bg-raised));
+}
+
+.kitBottom {
+  stop-color: color-mix(in srgb, var(--kit-body, var(--bg-raised)) 72%, var(--bg-deep));
+}
+
+.kitShoulders {
+  fill: var(--kit-shoulders, var(--bg-raised));
+}
+
+.kitTrim {
+  stroke: var(--kit-trim, var(--accent));
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--kit-number, var(--text-primary));
+  text-shadow: 0 2px 6px var(--shadow-soft);
+}
+
+/* Light outline around the number (e.g. purple on gold). */
+.standee[data-outline] .number {
+  -webkit-text-stroke: 1.5px var(--kit-outline);
+  paint-order: stroke fill;
+}
+
+/* --- Caption -------------------------------------------------------------------------------- */
+
+.caption {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nickname {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary); /* switches to cyan instantly: color isn't a composited property */
+}
+
+.note {
+  max-width: 22ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* --- Hover and focus ------------------------------------------------------------------------ */
+
+@keyframes bobble {
+  0%,
+  100% {
+    transform: perspective(600px) rotateZ(0deg) rotateY(0deg);
+  }
+  30% {
+    transform: perspective(600px) rotateZ(-2.5deg) rotateY(8deg);
+  }
+  70% {
+    transform: perspective(600px) rotateZ(2deg) rotateY(-6deg);
+  }
+}
+
+/* Keyboard focus: one bobble. A mouse click doesn't trigger it (:focus-visible), so a clicked
+   figure doesn't stay raised; touch screens use plain :focus below, since a tap is their hover. */
+.figure:focus-visible .lift {
+  transform: translate3d(0, -12px, 0);
+}
+
+.figure:focus-visible .bob {
+  animation: bobble 1.4s var(--ease-in-out) 1;
+}
+
+.figure:focus-visible .pedestal::after {
+  opacity: 1;
+}
+
+.figure:focus-visible .nickname {
+  color: var(--accent);
+}
+
+@media (hover: none) {
+  .figure:focus .lift {
+    transform: translate3d(0, -12px, 0);
+  }
+
+  .figure:focus .bob {
+    animation: bobble 1.4s var(--ease-in-out) 1;
+  }
+
+  .figure:focus .pedestal::after {
+    opacity: 1;
+  }
+
+  .figure:focus .nickname {
+    color: var(--accent);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .figure:hover .lift {
+    transform: translate3d(0, -12px, 0);
+  }
+
+  .figure:hover .bob {
+    animation: bobble 1.4s var(--ease-in-out) 1; /* one cycle, so a lingering hover ends upright (leaving mid-wobble still resets it at once) */
+  }
+
+  .figure:hover .pedestal::after {
+    opacity: 1;
+  }
+
+  .figure:hover .nickname {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .pedestal::after {
+    transition: none;
+  }
+
+  .figure:hover .lift,
+  .figure:focus .lift,
+  .figure:focus-visible .lift {
+    transform: none;
+  }
+
+  .figure:hover .bob,
+  .figure:focus .bob,
+  .figure:focus-visible .bob {
+    animation: none;
+  }
+}
+
+.slot {
+  min-width: 0;
+}

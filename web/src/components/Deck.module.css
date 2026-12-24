@@ -1,0 +1,194 @@
+/*
+ * Full-screen slide deck (decisions/0018 notes), shared by Experience and Interests: a 100dvh
+ * stage with one open slide at a time and a horizontal timeline along the bottom. lib/deck.ts
+ * sets data-mode on .scroller: "pinned" (sticky, scroll-driven fades) or "static" (reduced
+ * motion: one screen, slides swap on click). Sizes scale with clamp() so nothing clips on short
+ * windows. Each deck adds its own class to .slide for width and content.
+ */
+
+.section {
+  position: relative;
+  scroll-margin-top: 0; /* the stage reserves room for the navbar itself */
+}
+
+.scroller {
+  position: relative;
+}
+
+.viewport {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 2vh, 1.5rem);
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(4.25rem, 11vh, 6.5rem) 0 clamp(0.75rem, 3vh, 2rem); /* top: floating navbar */
+  overflow: hidden;
+}
+
+.scroller[data-mode='pinned'] .viewport {
+  position: sticky;
+  top: 0;
+}
+
+/* Soft, wide, static cyan atmosphere behind the stage. */
+.viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(50rem 32rem at 30% 45%, var(--accent-ambient), transparent 70%);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.1rem, min(2.2vw, 3.4vh), 1.6rem);
+}
+
+/* --- Stage: one slide at a time --------------------------------------------------------- */
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  overflow-x: clip; /* the sideways drift never makes a horizontal scrollbar */
+}
+
+.slide {
+  grid-area: 1 / 1;
+  align-self: center;
+  max-height: 100%;
+  /* Last resort on very small screens: the slide scrolls inside itself rather than clip. */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  will-change: opacity, transform;
+}
+
+/* Only the active slide shows. Before the script runs, that's the first one. */
+.scroller:not([data-mode]) .slide + .slide,
+.scroller[data-mode='static'] .slide:not([data-active]) {
+  opacity: 0;
+}
+
+.scroller[data-mode] .slide:not([data-active]) {
+  pointer-events: none;
+}
+
+/* --- Bottom timeline ---------------------------------------------------------------------- */
+
+.timeline {
+  width: 100%;
+}
+
+.rail {
+  position: relative;
+}
+
+/* From the first node's centre to the last one's. */
+.line {
+  position: absolute;
+  top: 4px;
+  left: calc(100% / (2 * var(--count)));
+  right: calc(100% / (2 * var(--count)));
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.35rem, 1.2vh, 0.6rem);
+  width: 100%;
+  padding: 0 0.25rem 0.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.node[aria-current] {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 50%;
+  background: var(--bg-main);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.node[aria-current] .dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform: scale(1.35);
+}
+
+/* One line each, never wrapping: full titles on wide screens, short ones on narrow. */
+.nodeLabel,
+.nodeShort {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(0.7rem, min(1.1vw, 1.9vh), 0.85rem);
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nodeShort {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nodeLabel {
+    display: none;
+  }
+
+  .nodeShort {
+    display: block;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .node:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .dot {
+    transition: none;
+  }
+}

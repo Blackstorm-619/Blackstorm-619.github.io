@@ -5,27 +5,29 @@ import { Contact } from './components/Contact.tsx'
 import { Experience } from './components/Experience.tsx'
 import { Header, type NavSection } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
+import { Interests } from './components/Interests.tsx'
 import { Intro } from './components/Intro.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Reveal } from './components/Reveal.tsx'
-import { getExperience, getProfile } from './lib/api.ts'
+import { getExperience, getInterests, getProfile } from './lib/api.ts'
 import { shouldShowIntro } from './lib/intro.ts'
 import { installPointerEffects } from './lib/motion.ts'
 
 const year = new Date().getFullYear()
 
 // Navbar links, in page order (Hero → Experience → Projects → About → Interests → Contact).
-// Add Interests here when that section exists.
 const sections: NavSection[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
+  { id: 'interests', label: 'Interests' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export default function App() {
   const profile = getProfile()
   const experience = getExperience()
+  const interests = getInterests()
   // Decided once per page load: ?intro=1, reduced motion and the once-per-visit flag (decisions/0019).
   const [introOpen, setIntroOpen] = useState(shouldShowIntro)
   const mainRef = useRef<HTMLElement>(null)
@@ -59,6 +61,8 @@ export default function App() {
           <Reveal>
             <About paragraphs={profile.about} skills={profile.skills} />
           </Reveal>
+          {/* Not in a Reveal either: a full-screen pinned deck like Experience. */}
+          <Interests groups={interests} />
           <Reveal>
             <Contact links={profile.contact} />
           </Reveal>

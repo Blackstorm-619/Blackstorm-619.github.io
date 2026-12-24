@@ -11,3 +11,5 @@ api/data/
 secrets/
 # Database dumps contain contact messages (personal data)
 backups/
+# Raw source images for Interests; the resized WebP files live in web/public/interests/
+shared/raw_posters/

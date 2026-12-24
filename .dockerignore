@@ -11,3 +11,5 @@ api/test
 # Secrets and database dumps must never end up in an image.
 secrets
 backups
+# Raw source images (about 50 MB); the site uses the resized copies in web/public/interests/
+shared/raw_posters

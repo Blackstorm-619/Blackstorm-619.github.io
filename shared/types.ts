@@ -76,10 +76,66 @@ export interface ExperienceEntry {
   highlights: ExperiencePoint[]
 }
 
-export interface InterestGroup {
-  /** Tab label, e.g. "Music". */
-  group: string
-  items: { title: string; /** Optional one-line comment. */ note?: string }[]
+/**
+ * Interests (decisions/0020, 0022). Each group picks how it is shown with `layout`. Every media
+ * field is optional: without it a styled placeholder is drawn. Image paths are site-root paths
+ * to files in web/public/ ("/interests/..."); the base path is added when read (sitePath).
+ */
+export type InterestGroup =
+  | { group: string; layout: 'music'; items: MusicItem[] }
+  | { group: string; layout: 'posters'; items: PosterItem[] }
+  | { group: string; layout: 'figurines'; items: FigurineItem[] }
+
+/** A track on the vinyl shelf. */
+export interface MusicItem {
+  title: string
+  /** Optional one-line comment. */
+  note?: string
+  /** Track link from Spotify's Share menu, e.g. https://open.spotify.com/track/<id>. Loads it in the player. */
+  spotifyUrl?: string
+  /** Album art (square), e.g. "/interests/music/water-fountain.webp". Shown uncropped. */
+  cover?: string
+}
+
+/** A film, series or game in a looping poster frame. */
+export interface PosterItem {
+  title: string
+  note?: string
+  /** Poster (2:3), e.g. "/interests/movies/12th-fail.webp". Without one, a typographic poster is drawn. */
+  poster?: string
+}
+
+/**
+ * A stylised kit for the figurine placeholder: a cut and colours only, never logos or wordmarks.
+ * Colours are CSS colours (data, like GitHub's language colours).
+ */
+export interface JerseyKit {
+  /** tee: short sleeves (cricket, football); tank: sleeveless basketball top. */
+  cut: 'tee' | 'tank'
+  /** Tee neckline: round crew (default) or V-neck. The tank always has its own scoop neck. */
+  collar?: 'crew' | 'v'
+  body: string
+  /** Sleeves and shoulders (raglan), if different from the body. */
+  shoulders?: string
+  /** Collar, cuffs, armholes and side stripes. */
+  trim: string
+  /** Number colour, and an optional outline around it. */
+  number: string
+  numberOutline?: string
+}
+
+/** A sports personality on the figurine shelf. */
+export interface FigurineItem {
+  title: string
+  /** e.g. "King Kohli". */
+  nickname?: string
+  /** Jersey number, shown on the placeholder jersey, e.g. "18". */
+  number?: string
+  /** Colours and cut of the placeholder jersey (no logos or crests). Without it, a plain dark jersey. */
+  jersey?: JerseyKit
+  note?: string
+  /** Transparent PNG or WebP, e.g. "/interests/sports/virat-kohli.webp". Shown uncropped. */
+  avatar?: string
 }
 
 export interface PortfolioConfig {

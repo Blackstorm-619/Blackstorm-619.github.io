@@ -1,0 +1,338 @@
+/* Music (milestone 8): player, featured cover with a record to its right, two-rail thumbnail shelf.
+   Only transform and opacity animate; reduced motion: no spin, instant swaps. */
+
+.music {
+  --cover: clamp(116px, 19vh, 168px);
+  --thumb: 3rem;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.5rem, 1.6vh, 1rem);
+  /* One column; the player and the tray share its width. Spotify needs at least 280px. */
+  width: min(100%, 420px);
+  min-width: min(280px, 100%);
+  margin: 0 auto;
+  overflow-x: clip; /* the record never adds a horizontal scrollbar */
+}
+
+/* --- Player ----------------------------------------------------------------------------------- */
+
+.player {
+  width: 100%;
+}
+
+.embed iframe {
+  display: block;
+  width: 100%;
+  min-width: min(280px, 100%); /* Spotify's minimum, but never wider than a very narrow column */
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.embed[hidden] {
+  display: none;
+}
+
+/* Shown instead of the player while the selected track has no Spotify link. Same size as the player. */
+.placeholder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 152px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--bg-surface), var(--bg-main));
+}
+
+.placeholderDisc {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--accent) 0 11%, var(--bg-deep) 12% 14%, transparent 15%),
+    repeating-radial-gradient(circle, var(--vinyl-groove) 0 2px, var(--bg-deep) 2px 4px);
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+
+.placeholderText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.placeholderTitle {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.retry {
+  justify-self: start;
+  margin-top: var(--space-1);
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.placeholderHint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* --- Featured cover and record ------------------------------------------------------------- */
+
+/* The cover is centred; the record sticks out of its right side (.music clips any overflow). */
+.featured {
+  position: relative;
+  width: var(--cover);
+  height: var(--cover);
+}
+
+.featuredCover {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-deep);
+  box-shadow:
+    0 22px 40px -18px var(--shadow-ink),
+    0 0 0 1px var(--border-subtle);
+  animation: cover-in var(--dur-slow) var(--ease-out) both;
+}
+
+/* The record: behind the cover, slid half out to the right. */
+.disc {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  width: 92%;
+  height: 92%;
+  transform: translate3d(54%, 0, 0);
+  animation: disc-out var(--dur-slow) var(--ease-out) 120ms both;
+}
+
+@keyframes cover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes disc-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Glossy vinyl: label, sheen (so the spin shows), fine grooves. */
+.vinyl {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg-main) 0 2.5%, var(--accent) 3% 16%, var(--bg-deep) 16.5% 18%, transparent 18.5%),
+    conic-gradient(
+      from 30deg,
+      transparent 0 8%,
+      var(--overlay-light) 12%,
+      transparent 18% 55%,
+      var(--border-subtle) 60%,
+      transparent 66%
+    ),
+    repeating-radial-gradient(circle, var(--vinyl-groove) 0 1.2px, var(--bg-deep) 1.2px 2.6px);
+  box-shadow:
+    0 14px 30px -12px var(--shadow-ink),
+    0 0 0 1px var(--border-subtle);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.featured[data-playing] .vinyl {
+  animation: spin 1.8s linear infinite;
+}
+
+/* Typographic sleeve until a cover is added. */
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* uncropped */
+}
+
+.sleeveArt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.9rem;
+  background:
+    radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%),
+    repeating-radial-gradient(circle at 75% 25%, transparent 0 6px, var(--highlight-faint) 6px 7px),
+    linear-gradient(150deg, var(--bg-raised), var(--bg-main));
+}
+
+.sleeveTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.sleeveArt[data-small] {
+  padding: 0.35rem;
+}
+
+.sleeveArt[data-small] .sleeveTitle {
+  font-size: 0.6rem;
+}
+
+.nowLabel {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  text-align: center;
+}
+
+.nowTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.nowStatus {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.nowStatus[data-playing] {
+  color: var(--accent);
+}
+
+.note {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* --- Two-rail crate --------------------------------------------------------------------------- */
+
+/* Slim matte rails above and below; the thumbnails sit packed between them. */
+/* Same width as the player; about 72px tall with its rails. */
+.crate {
+  position: relative;
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.crate::before,
+.crate::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to bottom, var(--pedestal-top), var(--bg-deep));
+  box-shadow:
+    inset 0 1px 0 var(--border-subtle),
+    0 4px 10px -4px var(--shadow-ink);
+}
+
+.crate::before {
+  top: 0;
+}
+
+.crate::after {
+  bottom: 0;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbSlot {
+  position: relative;
+}
+
+.thumbSlot[data-active] {
+  z-index: 1;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: var(--thumb);
+  height: var(--thumb);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg-deep);
+  box-shadow:
+    -6px 0 12px -6px var(--shadow-ink),
+    0 0 0 1px var(--border-subtle);
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.thumb:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Selected: pops up, with a crisp cyan ring. */
+.thumb[aria-pressed='true'] {
+  transform: translate3d(0, -5px, 0); /* stays between the rails */
+  box-shadow:
+    0 10px 18px -8px var(--shadow-ink),
+    0 0 0 2px var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .thumb[aria-pressed='false']:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredCover,
+  .disc,
+  .featured[data-playing] .vinyl {
+    animation: none;
+  }
+
+  .thumb {
+    transition: none;
+  }
+}

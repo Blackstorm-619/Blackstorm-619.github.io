@@ -23,8 +23,9 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0017 | [Fonts: Space Grotesk, Inter, JetBrains Mono, self-hosted](0017-self-hosted-fonts.md) | Accepted |
 | 0018 | [Motion: CSS, Web Animations API, `useInView` (no GSAP)](0018-motion-architecture.md) | Accepted |
 | 0019 | [Interactive intro screen on canvas, once per visit](0019-interactive-intro-screen.md) | Accepted |
-| 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003) |
+| 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003; in part superseded by 0022) |
 | 0021 | [Contact: "Let's talk" with a Copy Email button](0021-contact-section-copy-email.md) | Accepted |
+| 0022 | [Spotify iFrame API for music, local files for interest media](0022-spotify-embed-and-local-interest-media.md) | Accepted |
 
 ## Template
 

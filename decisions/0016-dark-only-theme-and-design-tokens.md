@@ -27,3 +27,6 @@ The redesign (Phase 6) is a motion-heavy, dark developer portfolio. The current 
 - One palette to design and check for contrast. Calculated WCAG ratios: `--text-primary` on `--bg-main` 18.5:1; `--text-secondary` on `--bg-main` 8.0:1 and on `--bg-surface` 7.3:1; `--accent` on `--bg-main` 11.3:1. All pass AA (4.5:1) for body text.
 - Dark text is needed on cyan buttons: `--bg-main` on `--accent` is 11.3:1, white on `--accent` only 1.8:1.
 - Visitors who prefer a light theme don't get one. Revisit if that comes up.
+
+## Update (2026-12-24, milestone 8): material tokens for the Interests shelves
+New `:root` tokens in `web/src/index.css`, so the shelves follow palette changes instead of carrying literal shades: `--bg-deep` (recessed frames, vinyl), `--bg-raised` (sleeves, posters, jerseys), `--vinyl-groove`, `--pedestal-top`, `--pin`, `--highlight-faint` (faint white sheen), `--shadow-ink` and `--shadow-soft` (black shadows). The Interests modules use only tokens; the cyan washes are `color-mix()` of `--accent`.

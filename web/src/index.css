@@ -3,6 +3,16 @@
   /* Colour */
   --bg-main: #050507;
   --bg-surface: #111318;
+  /* Material shades for the Interests shelves (milestone 8): recessed frames and vinyl, raised
+     sleeves, posters and jerseys, the pedestal top and the frame pins. */
+  --bg-deep: #0a0b0f;
+  --bg-raised: #1b1f27;
+  --vinyl-groove: #14161b;
+  --pedestal-top: #2a2e37;
+  --pin: #3a3f4a;
+  --highlight-faint: rgba(255, 255, 255, 0.03); /* barely-there sheen and bevels */
+  --shadow-ink: rgba(0, 0, 0, 0.9); /* deep contact shadows */
+  --shadow-soft: rgba(0, 0, 0, 0.6); /* drop shadows under figures */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --accent: #22d3ee;
   --accent-glow: rgba(34, 211, 238, 0.35); /* restrained: active states, hover borders, sheen, primary CTA */

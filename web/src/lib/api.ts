@@ -53,8 +53,19 @@ export function getExperience(): ExperienceEntry[] {
   return config.experience ?? []
 }
 
+/** Interest groups, with image paths given the deploy's base path (like resumeUrl). */
 export function getInterests(): InterestGroup[] {
-  return config.interests ?? []
+  const path = (src?: string) => src && sitePath(src)
+  return (config.interests ?? []).map((group): InterestGroup => {
+    switch (group.layout) {
+      case 'music':
+        return { ...group, items: group.items.map((item) => ({ ...item, cover: path(item.cover) })) }
+      case 'posters':
+        return { ...group, items: group.items.map((item) => ({ ...item, poster: path(item.poster) })) }
+      case 'figurines':
+        return { ...group, items: group.items.map((item) => ({ ...item, avatar: path(item.avatar) })) }
+    }
+  })
 }
 
 /** What the config adds to a GitHub repo: display title and case study. */

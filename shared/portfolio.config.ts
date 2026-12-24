@@ -90,40 +90,110 @@ const config: PortfolioConfig = {
     },
   ],
 
-  // Text only, no posters (decisions/0020). Add `note: '...'` to any item for a one-line comment.
+  // Interests (decisions/0020, 0022). Every media field is optional; until it's set, a styled
+  // placeholder is drawn. Put image files in web/public/ and write their site-root path:
+  //   cover:   web/public/interests/music/<name>.webp   -> cover: '/interests/music/<name>.webp'   (square)
+  //   poster:  web/public/interests/<group>/<name>.webp -> poster: '/interests/movies/<name>.webp' (2:3)
+  //   avatar:  web/public/interests/sports/<name>.webp  -> avatar: '/interests/sports/<name>.webp' (transparent)
+  // spotifyUrl: a track link from Spotify's Share menu (https://open.spotify.com/track/...).
+  // Add `note: '...'` to any item for a one-line comment.
   interests: [
-    { group: 'Music', items: [{ title: 'Water Fountain' }, { title: 'Thanks a Lot' }, { title: 'Mishri' }] },
+    {
+      group: 'Music',
+      layout: 'music',
+      items: [
+        {
+          title: 'Water Fountain',
+          cover: '/interests/music/water-fountain.webp',
+          spotifyUrl: 'https://open.spotify.com/track/4IhKLu7Vk3j2TLmnFPl6To?si=682d0a9da0734a93',
+        },
+        {
+          title: 'Thanks a Lot',
+          cover: '/interests/music/thanks-a-lot.webp',
+          spotifyUrl: 'https://open.spotify.com/track/3xppgNwnZPlAPttrWLzr1s?si=e1638f28287a4920',
+        },
+        {
+          title: 'Mishri',
+          cover: '/interests/music/mishri.webp',
+          spotifyUrl: 'https://open.spotify.com/track/6P1pBAEUoHwRMToeVoTPrg?si=7c0ad66b25a24ef2',
+        },
+      ],
+    },
     {
       group: 'Movies',
+      layout: 'posters',
       items: [
-        { title: 'Avengers: Infinity War' },
-        { title: 'The Amazing Spider-Man' },
-        { title: 'The Pursuit of Happyness' },
-        { title: 'The Chronicles of Narnia' },
-        { title: '12th Fail' },
+        { title: 'Avengers: Infinity War', poster: '/interests/movies/avengers-infinity-war.webp' },
+        { title: 'The Amazing Spider-Man', poster: '/interests/movies/the-amazing-spider-man.webp' },
+        { title: 'The Pursuit of Happyness', poster: '/interests/movies/the-pursuit-of-happyness.webp' },
+        { title: 'The Chronicles of Narnia', poster: '/interests/movies/the-chronicles-of-narnia.webp' },
+        { title: '12th Fail', poster: '/interests/movies/12th-fail.webp' },
       ],
     },
     {
       group: 'Anime',
+      layout: 'posters',
       items: [
-        { title: 'Attack on Titan (AOT)' },
-        { title: 'Naruto' },
-        { title: 'The Seven Deadly Sins' },
-        { title: 'Vinland Saga' },
-        { title: 'Dragon Ball Z (DBZ)' },
+        { title: 'Attack on Titan', poster: '/interests/anime/attack-on-titan.webp' },
+        { title: 'Naruto', poster: '/interests/anime/naruto.webp' },
+        { title: 'The Seven Deadly Sins', poster: '/interests/anime/the-seven-deadly-sins.webp' },
+        { title: 'Vinland Saga', poster: '/interests/anime/vinland-saga.webp' },
+        { title: 'Dragon Ball Z', poster: '/interests/anime/dragon-ball-z.webp' },
+        { title: 'Black Clover', poster: '/interests/anime/black-clover.webp' },
       ],
     },
     {
       group: 'Games',
-      items: [{ title: 'FIFA' }, { title: 'Clash Royale' }, { title: 'GTA V' }, { title: "Assassin's Creed Odyssey" }],
+      layout: 'posters',
+      items: [
+        { title: 'FIFA', poster: '/interests/games/fifa.webp' },
+        { title: 'Clash Royale', poster: '/interests/games/clash-royale.webp' },
+        { title: 'GTA V', poster: '/interests/games/gta-v.webp' },
+        { title: "Assassin's Creed Odyssey", poster: '/interests/games/assassins-creed-odyssey.webp' },
+      ],
     },
     {
       group: 'Sports Personalities',
+      layout: 'figurines',
       items: [
-        { title: 'Virat Kohli' },
-        { title: 'Cristiano Ronaldo' },
-        { title: 'Kobe Bryant' },
-        { title: 'AB de Villiers (ABD)' },
+        // jersey: a stylised kit for the placeholder (colours and cut only, no logos). Replaced by `avatar` when set.
+        {
+          title: 'Virat Kohli',
+          nickname: 'King Kohli',
+          number: '18',
+          jersey: { cut: 'tee', collar: 'crew', body: '#1f4fd8', trim: '#ff9933', number: '#ffffff' },
+        },
+        {
+          title: 'Cristiano Ronaldo',
+          nickname: 'CR7',
+          number: '7',
+          jersey: { cut: 'tee', collar: 'v', body: '#b3121f', trim: '#0f7a44', number: '#f6c945' },
+        },
+        {
+          title: 'Kobe Bryant',
+          nickname: 'Black Mamba',
+          number: '24',
+          jersey: {
+            cut: 'tank',
+            body: '#fdb927',
+            trim: '#552583',
+            number: '#552583',
+            numberOutline: '#ffffff',
+          },
+        },
+        {
+          title: 'AB de Villiers',
+          nickname: 'Mr. 360',
+          number: '17',
+          jersey: {
+            cut: 'tee',
+            collar: 'crew',
+            body: '#d4161f',
+            shoulders: '#111111',
+            trim: '#c9a227',
+            number: '#d9b44a',
+          },
+        },
       ],
     },
   ],
