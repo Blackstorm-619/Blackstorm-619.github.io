@@ -244,9 +244,9 @@ const config: PortfolioConfig = {
   //
   // caseStudy (decisions/0020, 0024): text from the project READMEs; a missing section shows "Coming soon".
   // preview: a 16:10 WebP in web/public/projects/ (1280x800, quality 82), cropped from the README's screenshots.
-  // diagram: a file in web/public/, as a site-root path. To make one, write
-  // web/diagrams/<name>.mmd and run, in web/:
-  //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent
+  // demo: an animated WebP in web/public/projects/, converted from the README's demo GIF; the drawer plays it.
+  // diagram: the README's architecture flowchart, copied to web/diagrams/<name>.mmd and rendered, in web/, with
+  //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent -c diagrams/mermaid.config.json
   // then set diagram: { src: '/diagrams/<name>.svg', alt: '...' }.
   featuredRepos: [
     {
@@ -268,6 +268,14 @@ const config: PortfolioConfig = {
         preview: {
           src: '/projects/motiverse-video-query.webp',
           alt: 'Dashcam search for "Vehicle loses traction in desert with clear weather": the query pipeline shows the raw filter, a vehicle-control correction, and the final filter.',
+        },
+        demo: {
+          src: '/projects/motiverse-video-query-demo.webp',
+          alt: 'Demo: an exclusion query, then a query where a correction rule fires.',
+        },
+        diagram: {
+          src: '/diagrams/motiverse-video-query.svg',
+          alt: 'Architecture: the web UI and the CLI send queries into the pipeline. A QueryParser uses Claude on Amazon Bedrock or an offline keyword parser; its filter goes through schema validation, five domain corrections, then filtering over the dataset (sample TSV, local TSV or S3).',
         },
       },
     },
@@ -291,6 +299,10 @@ const config: PortfolioConfig = {
           src: '/projects/gpt2-from-scratch.webp',
           alt: 'The Playground: GPT-2 124M continues "Every effort moves you", with greedy and sampled output side by side and the logit lens open on one token.',
         },
+        diagram: {
+          src: '/diagrams/gpt2-from-scratch.svg',
+          alt: 'Architecture: the chapter notebooks, the scripts and the FastAPI server all import the llm/ package. The scripts write checkpoints and the API loads them; the React + Vite web app talks to the API over /api with server-sent events.',
+        },
       },
     },
     {
@@ -311,6 +323,10 @@ const config: PortfolioConfig = {
           src: '/projects/feedrank.webp',
           alt: 'The FeedRank feed in the dark theme: user avatars, post and score stats, the ranking formula, and the top-ranked post.',
         },
+        diagram: {
+          src: '/diagrams/feedrank.svg',
+          alt: 'Architecture: the React SPA calls nginx, which serves the static assets and proxies /api to the C++17 Crow API. Behind it sit validation, the FeedManager (bounded min-heap top-k) and a mutex-guarded database layer over SQLite in WAL mode on a named volume.',
+        },
       },
     },
     {
@@ -328,6 +344,14 @@ const config: PortfolioConfig = {
         preview: {
           src: '/projects/pathfinding-visualizer.webp',
           alt: 'The Compare view: Dijkstra, A*, BFS and DFS solve the same 51×31 maze side by side, each with its cells visited, path length and time.',
+        },
+        demo: {
+          src: '/projects/pathfinding-visualizer-demo.webp',
+          alt: 'A* solving a generated 81×49 maze in the Visualizer, then Dijkstra, A*, BFS and DFS racing side by side in the Compare view.',
+        },
+        diagram: {
+          src: '/diagrams/pathfinding-visualizer.svg',
+          alt: 'Architecture: the Vite + React web app calls pathd (cpp-httplib server and JSON API) over HTTP. pathd and the SFML 3 desktop app both use the pathcore static library (grid, search, maze generator) and load maze files; ctest covers pathcore and the API.',
         },
       },
     },
@@ -348,6 +372,10 @@ const config: PortfolioConfig = {
         preview: {
           src: '/projects/ap-market.webp',
           alt: 'The AP Market shop floor, "Desk gear, one of each": a bought desk lamp hangs on "Your line" above the grid of items for sale.',
+        },
+        diagram: {
+          src: '/diagrams/ap-market.svg',
+          alt: 'Architecture: the React SPA calls the Flask JSON API, and the Jinja pages post forms to the HTML routes. Both use the shared cart and checkout rules, which write to the SQLAlchemy database and call the Razorpay or mock payment gateway; the browser opens the Razorpay Checkout widget.',
         },
       },
     },

@@ -1,0 +1,12 @@
+flowchart TD
+    UI["Web UI<br/>Vite + React + TypeScript"] -->|"POST /api/query"| API["FastAPI<br/>validation and structured errors"]
+    CLI["CLI<br/>video-query"] --> PIPE
+    API --> PIPE["Query pipeline"]
+    PIPE --> PARSER{"QueryParser"}
+    PARSER -->|"QUERY_PARSER=bedrock"| BEDROCK["Claude on Amazon Bedrock"]
+    PARSER -->|"QUERY_PARSER=stub"| STUB["Offline keyword parser"]
+    BEDROCK --> VALIDATE["Filter schema validation"]
+    STUB --> VALIDATE
+    VALIDATE --> CORRECT["Domain corrections<br/>5 rules"]
+    CORRECT --> FILTER["Filtering<br/>substring and color + type matching"]
+    FILTER --> DATA[("Dataset<br/>sample TSV, local TSV or S3")]

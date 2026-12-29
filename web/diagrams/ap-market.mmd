@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Browser
+        SPA["React + TypeScript SPA<br/>(frontend/, Vite)"]
+        Jinja["Jinja pages<br/>(server-rendered)"]
+    end
+
+    subgraph Flask["Flask app — market.create_app()"]
+        API["api blueprint<br/>/api/v1 (JSON)"]
+        Main["main blueprint<br/>HTML routes"]
+        Rules["cart.py · checkout.py<br/>shared business rules"]
+        Pay["payments.py<br/>RazorpayGateway or MockGateway"]
+    end
+
+    DB[("SQLAlchemy database<br/>SQLite / Postgres")]
+    RZP["Razorpay<br/>Orders + Checkout"]
+
+    SPA -- "fetch + session cookie + X-CSRFToken" --> API
+    Jinja -- "forms + CSRF token" --> Main
+    API --> Rules
+    Main --> Rules
+    Rules --> DB
+    Rules --> Pay
+    Pay -- "create order (razorpay mode)" --> RZP
+    SPA -. "Checkout widget" .-> RZP

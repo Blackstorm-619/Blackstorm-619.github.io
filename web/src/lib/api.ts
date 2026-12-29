@@ -83,13 +83,14 @@ const withSitePath = (media?: MediaRef): MediaRef | undefined => media && { ...m
 
 /**
  * Title and case study for a repo from getRepos(), matched by name (case-insensitively, as GitHub
- * does). Preview and diagram paths get the deploy's base path, like resumeUrl.
+ * does). Preview, demo and diagram paths get the deploy's base path, like resumeUrl.
  */
 export function getProjectInfo(repoName: string): ProjectInfo {
   const entry = config.featuredRepos.find((r) => r.name.toLowerCase() === repoName.toLowerCase())
   const caseStudy = entry?.caseStudy && {
     ...entry.caseStudy,
     preview: withSitePath(entry.caseStudy.preview),
+    demo: withSitePath(entry.caseStudy.demo),
     diagram: withSitePath(entry.caseStudy.diagram),
   }
   return { title: entry?.title ?? repoDisplayName(repoName), caseStudy }

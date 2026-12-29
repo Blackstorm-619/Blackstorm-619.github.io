@@ -42,7 +42,10 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
 
   const { caseStudy } = info
   const stack = caseStudy?.stack ?? (repo.language ? [repo.language] : [])
-  const media = caseStudy?.preview
+  // The animated demo if there is one, else the still screenshot.
+  const media = caseStudy?.demo ?? caseStudy?.preview
+  // With a demo and a still, reduced-motion visitors get the still (the <picture> source below).
+  const still = caseStudy?.demo ? caseStudy.preview : undefined
 
   // Open on mount: modal, scroll lock, entrance animation.
   useEffect(() => {
@@ -138,10 +141,13 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
           )}
         </div>
 
-        {/* Screenshot or GIF (caseStudy.preview, base path already added). No empty frame without one. */}
+        {/* Demo or screenshot (caseStudy.demo / preview, base path already added). No empty frame without one. */}
         {media && (
           <figure className={styles.media}>
-            <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+            <picture>
+              {still && <source media="(prefers-reduced-motion: reduce)" srcSet={still.src} />}
+              <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+            </picture>
           </figure>
         )}
 

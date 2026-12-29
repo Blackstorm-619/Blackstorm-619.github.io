@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph browser["Browser"]
+        web["<b>web/</b><br/>Vite + React + TypeScript<br/>canvas + requestAnimationFrame replay"]
+    end
+
+    subgraph pathd["pathd (C++17)"]
+        http["<b>Server</b><br/>cpp-httplib routes, CORS,<br/>2 MB limit, JSON errors"]
+        api["<b>Api</b><br/>nlohmann/json parsing<br/>and validation"]
+        http --> api
+    end
+
+    core["<b>pathcore</b><br/>static library, no SFML<br/>Grid · Search · MazeGenerator"]
+    desktop["<b>PathfindingVisualizer</b><br/>SFML 3 desktop app"]
+    mazes[("mazes/*.txt")]
+    tests["<b>ctest</b><br/>pathcore_tests · pathd_tests"]
+
+    web -- "HTTP + JSON /api/*<br/>(Vite proxy or VITE_API_URL)" --> http
+    api --> core
+    desktop --> core
+    api -. "loads presets" .-> mazes
+    desktop -. "L / S keys" .-> mazes
+    tests -.-> core
+    tests -.-> api

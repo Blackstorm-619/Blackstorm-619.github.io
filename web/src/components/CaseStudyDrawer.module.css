@@ -188,10 +188,14 @@
   margin: var(--space-6) 0 0;
 }
 
+/* Natural size (the SVGs carry their width and height), shrunk only if wider than the drawer, so
+   tall top-to-bottom diagrams aren't blown up past their text size. */
 .diagram img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  margin-inline: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
   background: var(--bg-main);

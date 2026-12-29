@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph learn["Learning record"]
+        NB["01–07 chapter notebooks"]
+    end
+    pkg["<b>llm/</b> package (typed, tested)<br/>model + KV cache · generation · introspection<br/>tokenizer · weights · training · fine-tuning"]
+    subgraph run["Entry points"]
+        S["scripts/<br/>download, train, generate, smoke"]
+        A["api/ (FastAPI)<br/>REST + streaming"]
+    end
+    W["web/ (React + Vite)<br/>Playground · Instruct · Spam"]
+    CK[("checkpoints/<br/>GPT-2 weights,<br/>fine-tuned models")]
+
+    NB -- "imports" --> pkg
+    S --> pkg
+    A --> pkg
+    S -- "writes" --> CK
+    A -- "loads" --> CK
+    W -- "/api, server-sent events" --> A
