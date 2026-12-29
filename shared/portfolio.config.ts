@@ -240,68 +240,117 @@ const config: PortfolioConfig = {
     { label: 'LeetCode', url: 'https://leetcode.com/u/Blackstorm__007/' },
   ],
 
-  // Shown in this order. The first three match the "Featured Projects" in the profile README.
+  // Shown in this order. The first four match the "Featured Projects" in the profile README.
   //
-  // caseStudy (decisions/0020): text from the resume; a missing section shows "Coming soon".
-  // preview / diagram: files in web/public/, as site-root paths. To make a diagram, write
+  // caseStudy (decisions/0020, 0024): text from the project READMEs; a missing section shows "Coming soon".
+  // preview: a 16:10 WebP in web/public/projects/ (1280x800, quality 82), cropped from the README's screenshots.
+  // diagram: a file in web/public/, as a site-root path. To make one, write
   // web/diagrams/<name>.mmd and run, in web/:
   //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent
   // then set diagram: { src: '/diagrams/<name>.svg', alt: '...' }.
   featuredRepos: [
     {
-      name: 'LLM_from_scratch_solo',
-      title: 'LLM From Scratch',
+      name: 'Motiverse_video_query',
+      title: 'Motiverse Video Query',
       description:
-        'A GPT-style language model built from first principles in Python and PyTorch: tokenization, multi-head self-attention, transformer blocks and a full pretraining loop.',
+        'Natural-language search over dashcam video metadata. 2nd place, MotiveVerse AI Hackathon 2025.',
       caseStudy: {
-        hook: 'A GPT-2 style decoder-only transformer built from scratch in PyTorch, covering the complete ML pipeline.',
+        hook: 'Search dashcam footage in plain English: Claude turns the query into filters, domain rules fix its mistakes, and the UI shows every step.',
+        hardPart:
+          'The model alone made systematic mistakes. Five domain correction rules fix them: vehicle model aliasing, mapping loss of traction to the right field, traffic signal reclassification, negation handling, and moving a hit vehicle to objects_hit.',
         architecture:
-          'Reusable PyTorch modules (MultiHeadAttention, TransformerBlock, GPTModel) with proper abstractions, implementing tokenization, causal multi-head self-attention and feedforward networks.',
+          'Claude on Amazon Bedrock turns each query into a JSON metadata filter. The filter is checked against a schema, corrected, then applied with substring and colour + vehicle-type matching. A FastAPI backend and a Vite + React UI show every step, and an offline parser runs it without AWS.',
+        tradeOff:
+          'Prompt engineering beat embeddings for this task. Only allowlisted columns reach the model: no driver names, GPS coordinates, timestamps or IDs.',
         outcome:
-          'Trained on a custom text corpus with a full pretraining loop (loss computation, optimization, gradient updates), then fine-tuned on instruction-following tasks, with sampling-based text generation.',
-        stack: ['Python', 'PyTorch'],
+          '83.2/90 on the hidden test set, up from about 75/90 for Claude alone. The hackathon notebook later became a tested package with 90 backend tests, fixing six bugs along the way.',
+        stack: ['Python', 'FastAPI', 'AWS Bedrock', 'React', 'TypeScript'],
+        preview: {
+          src: '/projects/motiverse-video-query.webp',
+          alt: 'Dashcam search for "Vehicle loses traction in desert with clear weather": the query pipeline shows the raw filter, a vehicle-control correction, and the final filter.',
+        },
+      },
+    },
+    {
+      name: 'LLM_from_scratch_solo',
+      title: 'GPT-2 from Scratch',
+      description:
+        'GPT-2 built from first principles in PyTorch, served through FastAPI and a React app that lets you look inside the model while it writes.',
+      caseStudy: {
+        hook: "GPT-2 built from the ground up in PyTorch, following Sebastian Raschka's Build a Large Language Model (From Scratch).",
+        hardPart:
+          'Making generation fast and easy to inspect. A KV cache speeds generation up about 3× on CPU. Each token streams to the browser with its top-5 alternatives, so the app can show probabilities without extra requests.',
+        architecture:
+          'The model code lives in a typed, tested llm/ package: model with KV cache, tokenizer, weight loading, generation, fine-tuning and introspection. The notebooks, scripts and a FastAPI server all use it. The server streams tokens (server-sent events) to a React app with three tabs: Playground, Instruct and Spam Detector.',
+        tradeOff:
+          'The API is built for one person exploring locally. It runs one generation at a time per model, and extra requests wait, then get a 503.',
+        outcome:
+          "The fine-tuned models match the book: 95.67% spam test accuracy and a 50.27 instruction judge score (the book reports about 50). The book's section 5.5 example matches token for token.",
+        stack: ['Python', 'PyTorch', 'FastAPI', 'React', 'TypeScript'],
+        preview: {
+          src: '/projects/gpt2-from-scratch.webp',
+          alt: 'The Playground: GPT-2 124M continues "Every effort moves you", with greedy and sampled output side by side and the logit lens open on one token.',
+        },
       },
     },
     {
       name: 'feedrank',
       title: 'FeedRank',
       caseStudy: {
-        hook: 'A production-grade social feed ranking system built with C++, SQLite and the Crow REST framework.',
+        hook: 'A social feed whose ranking engine is written in C++17. Its React frontend shows ranks moving live as people like and comment.',
         hardPart:
-          'Ranking the feed fast: a Max Heap-based ranking algorithm runs in O(n log k) time instead of O(n log n) for a full sort.',
+          'Ranking quickly and consistently. Posts are scored by engagement with time decay, and a bounded min-heap picks the top k in O(n log k) instead of an O(n log n) sort. Each request reads the clock once, and ties always break the same way.',
         architecture:
-          'A Crow REST API over a normalized SQLite schema, using prepared statements to prevent SQL injection, containerized with Docker multi-stage builds for efficient cloud deployment.',
-        tradeOff: 'Like and comment counts are deliberately denormalized to optimize reads.',
-        outcome: 'The heap-based ranking improved system throughput by 10×.',
-        stack: ['C++', 'Crow', 'SQLite', 'Docker'],
+          'A Crow REST API on SQLite (WAL mode) with transactional writes, behind nginx, which serves a React 19 + TypeScript app with animated rank changes. Docker Compose builds both images in stages and runs the unit tests during the build.',
+        tradeOff:
+          "A single SQLite connection behind a mutex keeps writes safe and simple, but it caps write throughput. That works on one server, but it won't scale out across several.",
+        outcome:
+          '35 doctest cases with 1,700+ assertions, including randomized checks against std::sort and an 8-thread concurrent-likes test. The suite runs clean under ASan, UBSan and TSan, plus 44 end-to-end smoke checks.',
+        stack: ['C++17', 'Crow', 'SQLite', 'React', 'TypeScript', 'Docker'],
+        preview: {
+          src: '/projects/feedrank.webp',
+          alt: 'The FeedRank feed in the dark theme: user avatars, post and score stats, the ranking formula, and the top-ranked post.',
+        },
       },
     },
     {
       name: 'pathfinding-visualizer',
       title: 'Pathfinding Visualizer',
+      description:
+        'Dijkstra, A*, BFS and DFS on an editable grid, from one C++17 core shared by a native SFML desktop app and a React web app.',
       caseStudy: {
-        hook: 'An interactive C++ and SFML visualizer that compares Dijkstra, BFS, DFS and A* step by step in real time.',
+        hook: 'Dijkstra, A*, BFS and DFS on an editable grid, from one C++17 core shared by a native SFML desktop app and a React web app.',
         architecture:
-          'Customizable grid sizes and adjustable animation speed, plus a maze manager with interactive obstacle placement, save and load of maze templates to files, and dynamic path rendering.',
-        stack: ['C++', 'SFML'],
+          'pathcore is a C++ library with no SFML dependency. It holds the grid, the four searches, maze file I/O and a seeded maze generator. Two programs use it: the SFML 3 desktop app, and pathd, a JSON HTTP server behind a Vite + React frontend that replays each search on a canvas.',
+        outcome:
+          'A Compare view races all four algorithms on the same maze, with a bar chart of cells visited and path length. Tested with 47 doctest cases, an end-to-end smoke script and GitHub Actions CI that treats warnings as errors.',
+        stack: ['C++17', 'SFML', 'React', 'TypeScript', 'Vite'],
+        preview: {
+          src: '/projects/pathfinding-visualizer.webp',
+          alt: 'The Compare view: Dijkstra, A*, BFS and DFS solve the same 51×31 maze side by side, each with its cells visited, path length and time.',
+        },
       },
     },
-    { name: 'Motiverse_video_query' },
     {
       name: 'flask-ecommerce-app',
-      title: 'E-Commerce Platform',
+      title: 'AP Market',
       description:
-        'Full-stack e-commerce app in Flask: accounts, product pages, cart, checkout and reviews, with SQLAlchemy and SQLite.',
+        'A Flask shop where every item exists once, with Razorpay checkout and two frontends (React + TypeScript, and Jinja) over one database.',
       caseStudy: {
-        hook: 'A full-stack e-commerce platform with user authentication, cart management, order history and profile pages.',
+        hook: 'A small shop where every item exists exactly once: buy a print and it hangs on your line until you relist it.',
         hardPart:
-          'Secure payments: the Razorpay payment gateway, with client-side checkout and server-side payment verification through webhook and API routes.',
+          "Payments that can't charge twice or sell an item twice. The server sets the amount, checks Razorpay's HMAC signature, and verification can safely run twice. Each purchase is a single conditional UPDATE, so two buyers or a double click can't both win.",
         architecture:
-          'Flask, SQLAlchemy and SQLite, with CSRF-protected forms via Flask-WTF, and a custom dark-themed responsive UI in Bootstrap 4 with an Amazon-style dual purchase flow.',
-        stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Razorpay', 'Bootstrap'],
+          'Flask with a JSON API and server-rendered Jinja pages. Both use the same cart and checkout rules. It uses SQLAlchemy with Flask-Migrate, and either the Razorpay gateway or a mock one. The React app calls the API with a session cookie and a CSRF token.',
+        tradeOff:
+          'If someone else buys an item between payment and verification, the refund is flagged in the log and handled by hand, not automatically.',
+        stack: ['Python', 'Flask', 'SQLAlchemy', 'Razorpay', 'React', 'TypeScript'],
+        preview: {
+          src: '/projects/ap-market.webp',
+          alt: 'The AP Market shop floor, "Desk gear, one of each": a bought desk lamp hangs on "Your line" above the grid of items for sale.',
+        },
       },
     },
-    { name: 'Chatbots-', description: 'A collection of chatbot projects in Python.' },
   ],
 }
 

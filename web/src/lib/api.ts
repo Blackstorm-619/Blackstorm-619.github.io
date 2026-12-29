@@ -74,7 +74,7 @@ export interface ProjectInfo {
   caseStudy?: CaseStudy
 }
 
-/** "LLM_from_scratch_solo" -> "LLM from scratch solo", "Chatbots-" -> "Chatbots" */
+/** "LLM_from_scratch_solo" -> "LLM from scratch solo", "flask-ecommerce-app" -> "flask ecommerce app" */
 function repoDisplayName(name: string) {
   return name.replace(/[_-]+/g, ' ').trim()
 }

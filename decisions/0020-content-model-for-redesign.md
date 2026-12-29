@@ -1,7 +1,7 @@
 # 0020: Content model for the redesign: experience, case studies, interests
 
 - Date: 2026-12-24
-- Status: Accepted. Extends 0003 (featured repos stay in the config). Superseded in part by 0022 (interests may have media).
+- Status: Accepted. Extends 0003 (featured repos stay in the config). Superseded in part by 0022 (interests may have media) and 0024 (case-study text from the READMEs; Chatbots removed).
 
 ## Context
 The redesign adds sections the config can't describe yet: work experience, a highlights strip, case studies for projects, and interests. CLAUDE.md requires site content to live in `shared/portfolio.config.ts`, typed in `shared/types.ts`, and components to get it through `web/src/lib/api.ts`. The user's rule is no invented content: only what's in the repo or the resume, or what the user wrote.
