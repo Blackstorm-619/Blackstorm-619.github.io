@@ -59,6 +59,9 @@ export function Header({ name, sections }: Props) {
         <a href="#top" className={styles.brand}>
           {name}
         </a>
+        <div className={styles.theme}>
+          <ThemeControl />
+        </div>
         <button
           ref={menuButtonRef}
           type="button"
@@ -83,9 +86,6 @@ export function Header({ name, sections }: Props) {
             </li>
           ))}
         </ul>
-        <div className={styles.theme}>
-          <ThemeControl />
-        </div>
       </nav>
     </header>
   )

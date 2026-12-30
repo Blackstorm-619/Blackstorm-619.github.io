@@ -84,7 +84,7 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
     const scrim = scrimRef.current
     const finish = () => onCloseRef.current()
     if (!panel || !scrim || prefersReducedMotion()) return finish()
-    const out = { duration: duration.slow, easing: easing.inOut, fill: 'forwards' } as const
+    const out = { duration: duration.slow, easing: easing.out, fill: 'forwards' } as const
     Promise.all([
       panel.animate([{ transform: 'none' }, { transform: 'translate3d(100%, 0, 0)' }], out).finished,
       scrim.animate([{ opacity: 1 }, { opacity: 0 }], out).finished,
@@ -96,7 +96,7 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
   function copyLink() {
     const url = projectLink(window.location.origin, import.meta.env.BASE_URL, info.slug)
     navigator.clipboard
-      .writeText(url)
+      ?.writeText(url)
       .then(() => {
         setCopied(true)
         window.clearTimeout(copiedTimer.current)
@@ -184,7 +184,7 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
               {/* diagram.src has the base path and no extension: the SVG matching the theme is picked here. */}
               {diagram && (
                 <div className={styles.diagram}>
-                  <FigurePlate scrollable media={{ ...diagram, src: `${diagram.src}-${mode}.svg` }} />
+                  <FigurePlate scrollable labelledBy={`case-${key}`} media={{ ...diagram, src: `${diagram.src}-${mode}.svg` }} />
                 </div>
               )}
             </section>

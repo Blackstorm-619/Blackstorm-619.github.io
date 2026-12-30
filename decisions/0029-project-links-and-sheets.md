@@ -25,4 +25,4 @@ The drafting redesign (spec sections 7 and 9.2) wants each featured project to h
 
 ## Consequences
 - The PDFs can go stale if someone edits the config and forgets to re-run the script.
-- Chrome embeds the preview WebP as raw pixels, so a sheet is several hundred KB even though the WebP is under 70 KB.
+- Chrome embeds a WebP preview as raw pixels. The script therefore re-encodes the previews as JPEG in the page, and the sheets come to 258 to 314 KB.

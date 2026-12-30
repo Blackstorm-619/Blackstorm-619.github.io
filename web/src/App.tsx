@@ -11,6 +11,7 @@ import { PathfindingDemo } from './components/PathfindingDemo.tsx'
 import { Projects } from './components/Projects.tsx'
 import { getExperience, getInterests, getProfile } from './lib/api.ts'
 import { shouldShowIntro } from './lib/intro.ts'
+import { prefersReducedMotion } from './lib/motion.ts'
 
 const year = new Date().getFullYear()
 
@@ -56,7 +57,7 @@ export default function App() {
           <span>
             © {year} {profile.name}
           </span>
-          <a href="?intro=1">Play the intro</a>
+          {!prefersReducedMotion() && <a href="?intro=1">Play the intro</a>}
         </footer>
       </div>
     </>

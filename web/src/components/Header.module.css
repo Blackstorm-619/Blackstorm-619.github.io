@@ -58,8 +58,9 @@
   border-bottom-color: var(--ink);
 }
 
-.link:hover {
-  color: var(--ink);
+/* Before the links in the DOM (so Name, Theme, Menu is the order on small screens); last on the bar here. */
+.theme {
+  order: 1;
 }
 
 .menuButton {
@@ -74,9 +75,19 @@
   cursor: pointer;
 }
 
+@media (hover: hover) {
+  .link:hover {
+    color: var(--ink);
+  }
+}
+
 @media (max-width: 720px) {
   .bar {
     gap: var(--space-3);
+  }
+
+  .theme {
+    order: 0;
   }
 
   .menuButton {

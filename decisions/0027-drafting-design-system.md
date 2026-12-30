@@ -20,5 +20,5 @@ The dark-only cyan look (0016) and its three-font stack (0017) are being replace
 
 ## Consequences
 - Components can read the theme through tokens alone, with no per-theme code.
-- Until the aliases are removed, some old components show uppercase mono-style rules and cyan-era layout in the new colours.
+- Until the aliases are removed, some old components show uppercase mono-style rules and cyan-era layout in the new colours. (Update 2026-12-30: the legacy aliases were removed in Task 5; every component now uses the new tokens only.)
 - The inline script repeats the small preference logic in plain JS; keep it in step with `theme.ts`.

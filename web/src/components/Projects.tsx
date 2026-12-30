@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { Repo } from '../../../shared/types.ts'
 import { getInitialRepos, getProjectInfo, getProjectSlugs, getRepos } from '../lib/api.ts'
@@ -87,6 +87,16 @@ export function Projects() {
   useEffect(() => {
     if (!previewVisible) return
     const onScroll = () => {
+      // Keyboard focus scrolls the row into view: keep its plate, following the row.
+      const focused = document.activeElement
+      const row = focused?.matches(':focus-visible') ? focused.closest<HTMLElement>('[data-repo]') : null
+      if (row) {
+        const rect = row.getBoundingClientRect()
+        tracking.current.x = rect.left + rect.width / 2
+        tracking.current.y = rect.top + rect.height / 2
+        placePreview()
+        return
+      }
       tracking.current.visible = false
       setPreviewVisible(false)
     }
@@ -114,6 +124,18 @@ export function Projects() {
     tracking.current.y = event.clientY
     tracking.current.visible = true
     placePreview() // same repo as last time: the layout effect won't rerun, so move it now
+    setPreviewName(name)
+    setPreviewVisible(true)
+  }
+
+  // Keyboard focus on a row's button or link shows its plate too (pointer devices only, spec 7.3).
+  const onRowFocus = (name: string) => (event: FocusEvent<HTMLElement>) => {
+    if (!event.target.matches(':focus-visible') || !canFloat()) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    tracking.current.x = rect.left + rect.width / 2
+    tracking.current.y = rect.top + rect.height / 2
+    tracking.current.visible = true
+    placePreview()
     setPreviewName(name)
     setPreviewVisible(true)
   }
@@ -174,7 +196,7 @@ export function Projects() {
             const info = getProjectInfo(repo.name)
             const stack = info.caseStudy?.stack ?? (repo.language ? [repo.language] : [])
             return (
-              <li key={repo.name} className={styles.item} data-repo={repo.name} onPointerEnter={onRowEnter(repo.name)}>
+              <li key={repo.name} className={styles.item} data-repo={repo.name} onPointerEnter={onRowEnter(repo.name)} onFocus={onRowFocus(repo.name)} onBlur={hidePreview}>
                 <div className={styles.row}>
                   <div className={styles.main}>
                     <h3 className={styles.title}>

@@ -2,7 +2,7 @@
 .plate {
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ink-muted);
   border-radius: var(--radius-plate);
   background: var(--surface);
 }

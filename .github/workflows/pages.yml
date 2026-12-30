@@ -49,6 +49,8 @@ jobs:
 
       - run: npm test
 
+      - run: npm run check:contrast
+
       # <user>.github.io repos are served at the root; any other repo at /<repo>/.
       - name: Work out the base path
         id: base
