@@ -59,19 +59,6 @@ export function Header({ name, sections }: Props) {
         <a href="#top" className={styles.brand}>
           {name}
         </a>
-        <div className={styles.theme}>
-          <ThemeControl />
-        </div>
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={menuOpen}
-          aria-controls="site-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          Menu
-        </button>
         <ul id="site-menu" className={styles.links} data-open={menuOpen ? '' : undefined}>
           {sections.map((section) => (
             <li key={section.id}>
@@ -86,6 +73,19 @@ export function Header({ name, sections }: Props) {
             </li>
           ))}
         </ul>
+        <div className={styles.theme}>
+          <ThemeControl />
+        </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          Menu
+        </button>
       </nav>
     </header>
   )

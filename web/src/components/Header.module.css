@@ -58,11 +58,6 @@
   border-bottom-color: var(--ink);
 }
 
-/* Before the links in the DOM (so Name, Theme, Menu is the order on small screens); last on the bar here. */
-.theme {
-  order: 1;
-}
-
 .menuButton {
   display: none;
   padding: 0.45rem 0.8rem;
@@ -84,10 +79,6 @@
 @media (max-width: 720px) {
   .bar {
     gap: var(--space-3);
-  }
-
-  .theme {
-    order: 0;
   }
 
   .menuButton {

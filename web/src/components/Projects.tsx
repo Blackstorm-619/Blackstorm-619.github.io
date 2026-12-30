@@ -91,18 +91,20 @@ export function Projects() {
       const focused = document.activeElement
       const row = focused?.matches(':focus-visible') ? focused.closest<HTMLElement>('[data-repo]') : null
       if (row) {
-        const rect = row.getBoundingClientRect()
-        tracking.current.x = rect.left + rect.width / 2
-        tracking.current.y = rect.top + rect.height / 2
-        placePreview()
-        return
+        if (row.dataset.repo === previewName) {
+          const rect = row.getBoundingClientRect()
+          tracking.current.x = rect.left + rect.width / 2
+          tracking.current.y = rect.top + rect.height / 2
+          placePreview()
+          return
+        }
       }
       tracking.current.visible = false
       setPreviewVisible(false)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [previewVisible])
+  }, [previewVisible, previewName])
 
   /** Writes the preview's position: right of the cursor, or left of it near the right edge. */
   function placePreview() {
