@@ -60,7 +60,7 @@
   --ink-muted: #a3b5ca;
   --rule: #2b425b;
   --grid: #16293d;
-  --pencil: #ff8466;
+  --pencil: #f26060;
   --on-pencil: #0e1c2c;
 
   --bg-deep: #091523;
@@ -192,7 +192,8 @@ main {
   justify-content: space-between;
   gap: var(--space-2) var(--space-6);
   padding: var(--space-8) 1.25rem;
-  border-top: 1px solid var(--rule);
+  /* Top hairline as wide as the content column (inside the .container's 1.25rem side padding), like the sections' rules. */
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2.5rem) 1px no-repeat;
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }

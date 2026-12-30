@@ -7,7 +7,6 @@ import { Header, type NavSection } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
 import { Interests } from './components/Interests.tsx'
 import { Intro } from './components/Intro.tsx'
-import { PathfindingDemo } from './components/PathfindingDemo.tsx'
 import { Projects } from './components/Projects.tsx'
 import { getExperience, getInterests, getProfile } from './lib/api.ts'
 import { shouldShowIntro } from './lib/intro.ts'
@@ -15,7 +14,7 @@ import { prefersReducedMotion } from './lib/motion.ts'
 
 const year = new Date().getFullYear()
 
-// Header links, in page order (Hero, then these). The "try" section is not a link (spec 7).
+// Header links, in page order (Hero, then these).
 const sections: NavSection[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
@@ -47,7 +46,6 @@ export default function App() {
         <main ref={mainRef} tabIndex={-1}>
           <Hero profile={profile} />
           <Projects />
-          <PathfindingDemo />
           <Experience experience={experience} />
           <About paragraphs={profile.about} skills={profile.skills} />
           <Interests groups={interests} />

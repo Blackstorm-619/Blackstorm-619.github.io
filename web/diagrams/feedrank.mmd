@@ -3,22 +3,22 @@ flowchart TB
         UI["React 19 + TS SPA<br/>FLIP rank animations"]
     end
     subgraph web["web container (nginx)"]
-        Static["static assets<br/>SPA fallback"]
         Proxy["/api/* → strip prefix"]
+        Static["static assets<br/>SPA fallback"]
     end
     subgraph api["feedrank container (C++17)"]
         Crow["Crow HTTP<br/>RequestLogger + CORS"]
-        Val["validation"]
         Feed["FeedManager<br/>bounded min-heap top-k"]
+        Val["validation"]
         DB["Database<br/>mutex + transactions"]
     end
     SQLite[("SQLite (WAL)<br/>named volume")]
 
-    UI -->|GET /| Static
     UI -->|fetch /api/...| Proxy
-    Proxy --> Crow
-    Crow --> Val
+    UI -->|GET /| Static
+    Proxy --> api
     Crow --> Feed
+    Crow --> Val
     Crow --> DB
     Feed --> DB
     DB --> SQLite

@@ -1,7 +1,7 @@
 # 0028: Live pathcore demo in WebAssembly
 
 - Date: 2026-12-30
-- Status: Accepted
+- Status: Superseded by [0030](0030-remove-live-demo.md)
 
 ## Context
 The drafting redesign (spec 7.5 and 8) adds a "Try the pathfinding core" section after Projects: the

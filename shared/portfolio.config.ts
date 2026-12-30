@@ -266,8 +266,7 @@ const config: PortfolioConfig = {
       slug: 'motiverse-video-query',
       result: "2nd place at MotiveVerse AI Hackathon 2025, 83.2/90",
       title: 'Motiverse Video Query',
-      description:
-        'Natural-language search over dashcam video metadata. 2nd place, MotiveVerse AI Hackathon 2025.',
+      description: 'Natural-language search over dashcam video metadata.',
       caseStudy: {
         hook: 'Search dashcam footage in plain English: Claude turns the query into filters, domain rules fix its mistakes, and the UI shows every step.',
         hardPart:

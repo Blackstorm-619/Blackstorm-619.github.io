@@ -31,8 +31,9 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0025 | [Drawer gallery and demo videos](0025-drawer-gallery-and-demo-videos.md) | Accepted (extends 0020, 0024) |
 | 0026 | [Hide empty case-study sections](0026-hide-empty-case-study-sections.md) | Accepted (supersedes 0020 in part) |
 | 0027 | [Drafting design system (light and dark, Archivo, red pencil)](0027-drafting-design-system.md) | Accepted (supersedes 0016, 0017; 0018 and 0020 in part) |
-| 0028 | [Live pathcore demo in WebAssembly](0028-live-pathcore-demo.md) | Accepted |
+| 0028 | [Live pathcore demo in WebAssembly](0028-live-pathcore-demo.md) | Superseded by 0030 |
 | 0029 | [Project links and project sheets (PDF)](0029-project-links-and-sheets.md) | Accepted |
+| 0030 | [Remove the live pathcore demo](0030-remove-live-demo.md) | Accepted (supersedes 0028) |
 
 ## Template
 

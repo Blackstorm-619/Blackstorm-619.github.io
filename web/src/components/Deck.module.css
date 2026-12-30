@@ -48,6 +48,15 @@
   overflow-x: clip; /* the sideways drift never makes a horizontal scrollbar */
 }
 
+/*
+ * The stage is a .container (two classes here, so this wins over the global rule): its side padding is 0.5rem less
+ * than the container's 1.25rem, so the slide's 0.5rem padding (room for focus outlines) sits in the gutter and the
+ * slide's content lines up with the section heading.
+ */
+.viewport > .stage {
+  padding-inline: calc(1.25rem - 0.5rem);
+}
+
 .slide {
   grid-area: 1 / 1;
   align-self: center;
@@ -145,22 +154,32 @@
   transform: scale(1.35);
 }
 
-/* One line each, never wrapping: full titles on wide screens, short ones on narrow. */
+/* Full titles on wide screens on one line; short ones on narrow screens, wrapping between words (never cut off). */
 .nodeLabel,
 .nodeShort {
   max-width: 100%;
-  overflow: hidden;
   font-size: var(--text-sm);
   font-weight: 500;
+}
+
+.nodeLabel {
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .nodeShort {
   display: none;
+  text-align: center;
+  overflow-wrap: normal;
+  white-space: normal;
 }
 
 @media (max-width: 760px) {
+  .node {
+    padding-inline: 0.125rem;
+  }
+
   .nodeLabel {
     display: none;
   }

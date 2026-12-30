@@ -11,9 +11,6 @@ import type {
 } from '../../../shared/types.ts'
 import config from '../../../shared/portfolio.config.ts'
 import snapshot from '../data/repos.json'
-import firstMazes from '../../public/wasm/first-maze.json'
-import type { Orientation } from './mazeSizes.ts'
-import type { Maze } from './pathcore.ts'
 
 /**
  * False in the static build for GitHub Pages (`npm run build:pages`, Vite mode "pages",
@@ -82,15 +79,6 @@ export function getInterests(): InterestGroup[] {
 /** Slugs of the featured projects, for #slug links. */
 export function getProjectSlugs(): string[] {
   return config.featuredRepos.map((r) => r.slug)
-}
-
-/**
- * The live demo's pre-rendered first frame (public/wasm/first-maze.json, made by
- * scripts/make-first-maze.ts), bundled so it draws before the WebAssembly module loads.
- */
-export function getFirstMaze(orientation: Orientation): Maze & { seed: number } {
-  const frame = firstMazes[orientation]
-  return { ...frame, walls: Uint8Array.from(frame.walls) }
 }
 
 /** What the config adds to a GitHub repo: display title and case study. */

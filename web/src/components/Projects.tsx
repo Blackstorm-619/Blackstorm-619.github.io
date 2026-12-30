@@ -216,16 +216,27 @@ export function Projects() {
                     {repo.description && <p className={styles.description}>{repo.description}</p>}
                     {stack.length > 0 && <p className={styles.stack}>{stack.join(', ')}</p>}
                   </div>
-                  {/* Sits above the row-wide button (z-index), so it opens GitHub, not the drawer. */}
-                  <a
-                    className={styles.action}
-                    href={repo.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    GitHub<span className="sr-only">: {info.title} code (opens in a new tab)</span>
-                  </a>
+                  <div className={styles.actions}>
+                    {/* Opens the same drawer as the title: a visible cue that rows have details. */}
+                    <button
+                      type="button"
+                      className={styles.action}
+                      aria-haspopup="dialog"
+                      onClick={() => openDrawer(repo)}
+                    >
+                      Details<span className="sr-only"> about {info.title}</span>
+                    </button>
+                    {/* Sits above the row-wide button (z-index), so it opens GitHub, not the drawer. */}
+                    <a
+                      className={styles.action}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      GitHub<span className="sr-only">: {info.title} code (opens in a new tab)</span>
+                    </a>
+                  </div>
                 </div>
               </li>
             )

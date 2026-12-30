@@ -13,8 +13,8 @@
   }
 }
 
-/* The first paragraph reads as the lead line. */
-.bio p:first-child {
+/* Every bio paragraph in primary ink (one colour for the whole bio). */
+.bio p {
   color: var(--ink);
 }
 

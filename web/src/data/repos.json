@@ -1,7 +1,7 @@
 [
   {
     "name": "Motiverse_video_query",
-    "description": "Natural-language search over dashcam video metadata. 2nd place, MotiveVerse AI Hackathon 2025.",
+    "description": "Natural-language search over dashcam video metadata.",
     "language": "Python",
     "stars": 0,
     "topics": [],

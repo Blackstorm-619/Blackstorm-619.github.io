@@ -14,7 +14,7 @@ const SECTIONS: {
   key: keyof Pick<CaseStudy, 'hook' | 'hardPart' | 'architecture' | 'tradeOff' | 'outcome'>
   title: string
 }[] = [
-  { key: 'hook', title: 'Hook' },
+  { key: 'hook', title: 'Overview' },
   { key: 'hardPart', title: 'The hard part' },
   { key: 'architecture', title: 'Architecture' },
   { key: 'tradeOff', title: 'Trade-off' },

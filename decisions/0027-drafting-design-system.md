@@ -22,3 +22,4 @@ The dark-only cyan look (0016) and its three-font stack (0017) are being replace
 - Components can read the theme through tokens alone, with no per-theme code.
 - Until the aliases are removed, some old components show uppercase mono-style rules and cyan-era layout in the new colours. (Update 2026-12-30: the legacy aliases were removed in Task 5; every component now uses the new tokens only.)
 - The inline script repeats the small preference logic in plain JS; keep it in step with `theme.ts`.
+- Update 2026-12-30 (owner review): the dark `--pencil` is now `#f26060` (was `#ff8466`), a deeper, less pink red that matches light mode's brand red. Dark pencil on paper / surface 5.42 / 4.84, on-pencil on pencil 5.42; every pair still passes 4.5:1. `public/404.html` repeats the token and was updated too.

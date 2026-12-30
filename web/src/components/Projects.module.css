@@ -30,8 +30,9 @@
 
 .title {
   margin: 0;
-  font-size: var(--text-heading);
+  font-size: var(--text-body); /* below the section's h2 (--text-heading): bold and condensed carry it */
   font-stretch: 75%;
+  font-weight: 750;
   line-height: var(--leading-tight);
 }
 
@@ -104,12 +105,23 @@
   color: var(--ink-muted);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-6);
+}
+
 .action {
   position: relative;
   z-index: 2; /* above .stretch::after */
   padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: var(--text-body);
   color: var(--ink);
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   white-space: nowrap;

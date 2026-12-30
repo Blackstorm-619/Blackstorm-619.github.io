@@ -125,7 +125,7 @@ export function withJpegImages(html: string, quality = 0.82): string {
 
 const SITE_ORIGIN = 'https://blackstorm-619.github.io'
 const SECTIONS = [
-  ['hook', 'Hook'],
+  ['hook', 'Overview'],
   ['hardPart', 'The hard part'],
   ['architecture', 'Architecture'],
   ['tradeOff', 'Trade-off'],

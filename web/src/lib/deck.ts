@@ -4,9 +4,12 @@ import { REDUCED_MOTION_QUERY } from './motion.ts'
 /** Scroll distance per slide, as a share of the viewport height. */
 const SEGMENT_VH = 0.8
 /** Distance from a slide's own point (in slides) where it is fully shown, and where it's gone. */
-const FULL_UNTIL = 0.2
+const FULL_UNTIL = 0.3
 const GONE_AT = 0.45 // < 0.5: two slides are never visible at once (a short gap between them)
-const SHIFT_PX = 32 // sideways drift while fading, along the timeline
+/** Sideways drift while fading, along the timeline: less on narrow screens, where the slide fills the width. */
+const SHIFT_PX = 32
+const SHIFT_PX_NARROW = 12
+const NARROW_MAX_WIDTH = 640 // px, viewport width below which SHIFT_PX_NARROW is used
 
 /** Distance from the top of the document, ignoring CSS transforms. */
 function documentTop(element: HTMLElement): number {
@@ -52,6 +55,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
   let top = 0 // scroller's document offset
   let segment = 0 // px of scrolling per slide
   let active = -1
+  let shift = SHIFT_PX // px, set on measure (viewport width), not per frame
 
   /** Marks one slide active: only it is visible to screen readers and reachable by Tab. */
   const setActive = (index: number) => {
@@ -87,7 +91,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
       entry.style.opacity = (1 - fade).toFixed(3)
       // Already passed: drifts out to the left. Still to come: waits on the right and settles in.
       // Scrolling back reverses it, since it follows the position only.
-      const x = offset > 0 ? -fade * SHIFT_PX : fade * SHIFT_PX
+      const x = offset > 0 ? -fade * shift : fade * shift
       entry.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`
     })
     setActive(Math.round(position))
@@ -100,6 +104,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
   let topStale = true
   const writeHeight = () => {
     segment = Math.round(window.innerHeight * SEGMENT_VH)
+    shift = window.innerWidth < NARROW_MAX_WIDTH ? SHIFT_PX_NARROW : SHIFT_PX
     const height = `${window.innerHeight + segment * last}px`
     if (scroller.style.height !== height) scroller.style.height = height
     topStale = true

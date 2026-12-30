@@ -76,6 +76,8 @@ Measured contrast (WCAG 2.x), all ≥ 4.5:1 for text:
 | pencil on paper / surface | 5.8 / 5.3 | 7.2 / 6.4 |
 | on-pencil on pencil | 6.5 | 7.2 |
 
+> **Note 2026-12-30 (owner review):** the dark `--pencil` changed from `#FF8466` to `#F26060`, a deeper, less pink red closer to light mode's `#B3261E`. Dark contrast is now pencil on paper / surface 5.42 / 4.84, on-pencil on pencil 5.42 (`npm run check:contrast`). The tables above are kept as first specified.
+
 Interactive control boundaries (segmented controls, buttons, inputs) use `--ink-muted` (≥ 3:1, WCAG 1.4.11), not `--rule`. The Interests materials (vinyl, sleeve, pedestal, frame pins, shadows) get light and dark values under the same token names they use today; the jerseys keep their own kit colours.
 
 ### 5.2 Type
@@ -197,6 +199,8 @@ The structure stays (native `<dialog>`, portal, focus trap, slide from the right
 - **Diagrams:** the architecture diagram in a plate, using the variant that matches the current theme (§9.1).
 
 ### 7.5 Try the pathfinding core (live demo)
+
+> **Removed 2026-12-30 at the owner's request (decision 0030).** This section and §8 are kept for the record only.
 A section directly after Projects: `h2` "Try the pathfinding core", one line ("Pathfinding Visualizer's C++ core, compiled to WebAssembly and running in your browser."), then a `--surface` panel:
 
 ```
