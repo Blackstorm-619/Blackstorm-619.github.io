@@ -43,3 +43,10 @@ This replaces the grabbing and dragging parts of the two notes above (implementa
 
 ## Update (2026-12-25, user request): hint line
 - The line under the name now reads "Carpe diem" in every case, replacing "Move or tap to play with the nodes." (and "Welcome." under reduced motion). It still describes the dialog for screen readers (`aria-describedby`).
+
+## Update (2026-12-30, drafting redesign): opt-in
+This replaces "Shown once per visit" and the skip rules above. See the drafting redesign spec, section 7.10.
+- **The intro no longer opens on a first visit.** It opens only with `?intro=1`, and the footer has a "Play the intro" link to it.
+- **The `sessionStorage` flag is gone** (`markIntroSeen` and the `portfolio:intro-seen` key were removed). `shouldShowIntro(search, reduced)` is true only for `?intro=1` without reduced motion, and the check is tested in `web/test/intro.test.ts`.
+- **Reduced motion now skips it entirely**, including with `?intro=1` (the still-frame variant is removed).
+- **Colours come from the theme tokens:** nodes `--ink-muted`, links `--rule`, ripples `--pencil`, read when the intro opens.

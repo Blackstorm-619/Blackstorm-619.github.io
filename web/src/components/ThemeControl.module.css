@@ -1,0 +1,83 @@
+/* Segmented theme control (spec 6, 7.1): native radios, 4px corners, boundary in --ink-muted. */
+
+.group {
+  display: inline-flex;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.7rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.option + .option {
+  border-left: 1px solid var(--ink-muted);
+}
+
+.option:has(:checked) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The radio is the focus target; it's drawn as a ring on the segment. */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--pencil);
+  outline-offset: -2px;
+}
+
+.icon {
+  display: none;
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:not(:has(:checked)):hover {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 720px) {
+  .icon {
+    display: block;
+  }
+
+  .option {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}

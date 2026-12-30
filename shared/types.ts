@@ -146,6 +146,8 @@ export interface PortfolioConfig {
   name: string
   title: string
   tagline: string
+  /** The hero's two supporting lines (approved copy). Without it the hero shows `title` and `tagline`. */
+  heroLines?: string[]
   /** Link to a resume (PDF or page). The hero shows a Resume button when set. */
   resumeUrl?: string
   about: string[]

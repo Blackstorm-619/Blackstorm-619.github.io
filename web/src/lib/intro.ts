@@ -2,27 +2,14 @@
 // only components (React fast refresh).
 import { prefersReducedMotion } from './motion.ts'
 
-const SEEN_KEY = 'portfolio:intro-seen'
-
 /**
- * Show the intro? `?intro=1` always shows it (ignores the once-per-visit flag), for testing.
- * Otherwise it's skipped with reduced motion and after it was entered once in this tab.
+ * Show the intro? Only when the address has `?intro=1` (the footer's "Play the intro" link) and
+ * motion isn't reduced. The defaults are read at call time, so this module is safe to import in tests.
  */
-export function shouldShowIntro(): boolean {
-  if (typeof window === 'undefined') return false
-  if (new URLSearchParams(window.location.search).get('intro') === '1') return true
-  if (prefersReducedMotion()) return false
-  try {
-    return sessionStorage.getItem(SEEN_KEY) !== '1'
-  } catch {
-    return true // storage blocked: show it; the Enter button still works
-  }
-}
-
-export function markIntroSeen(): void {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1')
-  } catch {
-    // storage blocked: the intro shows again next time, which is harmless
-  }
+export function shouldShowIntro(
+  search: string = typeof location === 'undefined' ? '' : location.search,
+  reduced: boolean = prefersReducedMotion(),
+): boolean {
+  if (reduced) return false
+  return new URLSearchParams(search).get('intro') === '1'
 }

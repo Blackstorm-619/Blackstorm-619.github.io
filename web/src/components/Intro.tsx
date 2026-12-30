@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { markIntroSeen } from '../lib/intro.ts'
 import { duration, easing, prefersReducedMotion } from '../lib/motion.ts'
 import styles from './Intro.module.css'
 
@@ -46,7 +45,12 @@ interface Ripple {
 function runSimulation(canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
-  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee'
+  // Colours come from the theme tokens, read once when the intro opens (spec 7.10).
+  const tokens = getComputedStyle(document.documentElement)
+  const token = (name: string, fallback: string) => tokens.getPropertyValue(name).trim() || fallback
+  const nodeColour = token('--ink-muted', '#4a5a6e')
+  const linkColour = token('--rule', '#c5cfda')
+  const rippleColour = token('--pencil', '#b3261e')
   // Reduced motion (only reachable with ?intro=1): one still frame, no animation loop.
   const still = prefersReducedMotion()
 
@@ -129,8 +133,8 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
 
   const draw = () => {
     ctx.clearRect(0, 0, width, height)
-    ctx.strokeStyle = accent
-    ctx.fillStyle = accent
+    ctx.strokeStyle = linkColour
+    ctx.fillStyle = nodeColour
     ctx.lineWidth = 1
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
@@ -138,7 +142,7 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
         const b = nodes[j]
         const dist = Math.hypot(a.x - b.x, a.y - b.y)
         if (dist < LINK_DISTANCE) {
-          ctx.globalAlpha = (1 - dist / LINK_DISTANCE) * 0.35
+          ctx.globalAlpha = 1 - dist / LINK_DISTANCE
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
@@ -147,11 +151,13 @@ function runSimulation(canvas: HTMLCanvasElement): () => void {
       }
     }
     ctx.globalAlpha = 0.85
+    ctx.fillStyle = nodeColour
     for (const node of nodes) {
       ctx.beginPath()
       ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2)
       ctx.fill()
     }
+    ctx.strokeStyle = rippleColour
     for (const ripple of ripples) {
       // Higher combos: brighter, thicker, and extra inner rings (one at combo 3, two at combo 5).
       const level = ripple.combo - 1
@@ -307,7 +313,6 @@ export function Intro({ name, title, onDone }: Props) {
   function close() {
     if (closingRef.current) return
     closingRef.current = true
-    markIntroSeen()
     const overlay = overlayRef.current
     if (!overlay || prefersReducedMotion() || typeof overlay.animate !== 'function') {
       onDoneRef.current()

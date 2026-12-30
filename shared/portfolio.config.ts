@@ -12,7 +12,13 @@ const config: PortfolioConfig = {
   tagline:
     'Aspiring software engineer. I build software from the ground up, from graph algorithms in C++ to transformer architectures and backend APIs in Python.',
 
-  // Shown as a "Resume" button in the hero when set.
+  // The hero's two supporting lines (approved 2026-12-30); `title` and `tagline` are the fallback.
+  heroLines: [
+    'Pre-final year B.Tech student at IIT Hyderabad, open to SWE internships.',
+    'I build from the ground up: C++ engines, transformers, backend APIs.',
+  ],
+
+  // Shown as the "Download résumé" button in the hero when set.
   resumeUrl: '/resume.pdf', // file lives in web/public/resume.pdf
 
   about: [

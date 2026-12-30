@@ -54,7 +54,7 @@ export function Experience({ experience }: Props) {
                   ref={(el) => {
                     entryRefs.current[index] = el
                   }}
-                  className={`${deck.slide} ${styles.entry} glow-card`}
+                  className={`${deck.slide} ${styles.entry}`}
                   aria-label={entry.role}
                 >
                   <p className={styles.eyebrow}>
