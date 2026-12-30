@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildSheetHtml, countPdfPages } from '../scripts/make-project-sheets.ts'
+import { buildSheetHtml, countPdfPages, withJpegImages } from '../scripts/make-project-sheets.ts'
 import type { SheetProject } from '../scripts/make-project-sheets.ts'
 
 const project: SheetProject = {
@@ -55,4 +55,11 @@ test('diagram can be forced onto page 2', () => {
 test('countPdfPages counts Page objects, not Pages', () => {
   const pdf = Buffer.from('<< /Type /Pages /Count 2 >> << /Type /Page >> << /Type /Page /Parent 1 0 R >>')
   assert.equal(countPdfPages(pdf), 2)
+})
+
+test('withJpegImages adds the re-encoding script inside the body', () => {
+  const html = withJpegImages(buildSheetHtml(project, assets))
+  assert.ok(html.includes("toDataURL('image/jpeg', 0.82)"))
+  assert.ok(html.indexOf('<script>') < html.indexOf('</body>'))
+  assert.equal(html.match(/<\/body>/g)?.length, 1)
 })

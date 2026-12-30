@@ -97,6 +97,30 @@ export function buildSheetHtml(
 </body></html>`
 }
 
+/**
+ * Adds a script that re-encodes WebP images to JPEG in the page before printing: Chrome stores WebP pixels raw in
+ * a PDF (hundreds of KB), but keeps JPEG as-is. Only the in-memory page changes; the committed WebP files don't.
+ */
+export function withJpegImages(html: string, quality = 0.82): string {
+  const script = `<script>
+  addEventListener('load', async () => {
+    for (const img of document.querySelectorAll('img[src^="data:image/webp"]')) {
+      await img.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = img.naturalWidth
+      canvas.height = img.naturalHeight
+      const ctx = canvas.getContext('2d')
+      ctx.fillStyle = '#fff'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(img, 0, 0)
+      img.src = canvas.toDataURL('image/jpeg', ${quality})
+      await img.decode()
+    }
+  })
+</script>`
+  return html.replace('</body>', `${script}</body>`)
+}
+
 // ---- CLI ----
 
 const SITE_ORIGIN = 'https://blackstorm-619.github.io'
@@ -168,8 +192,8 @@ async function main() {
       if (study?.diagram) assets.diagram = dataUrl(join(publicDir, `${study.diagram.src}-light.svg`), 'image/svg+xml')
 
       const outFile = join(outDir, `${entry.slug}.pdf`)
-      let pages = render(browser, work, buildSheetHtml(project, assets), outFile)
-      if (pages > 1 && assets.diagram) pages = render(browser, work, buildSheetHtml(project, assets, { diagramOnPage2: true }), outFile)
+      let pages = render(browser, work, withJpegImages(buildSheetHtml(project, assets)), outFile)
+      if (pages > 1 && assets.diagram) pages = render(browser, work, withJpegImages(buildSheetHtml(project, assets, { diagramOnPage2: true })), outFile)
       const kb = Math.round(statSync(outFile).size / 1024)
       console.log(`wrote ${outFile} (${kb} KB, ${pages} page${pages === 1 ? '' : 's'})${pages > 2 || kb > 600 ? '  <-- CHECK' : ''}`)
     }
