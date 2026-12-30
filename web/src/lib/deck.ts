@@ -93,13 +93,31 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
     setActive(Math.round(position))
   }
 
-  const measure = () => {
-    if (!pinned) return
+  // The height depends only on the viewport height and the slide count, so it is written at once
+  // (no layout read). The document offset is a layout read: it waits for the next frame, after every
+  // deck has written its height, so decks never interleave write, read, write, read.
+  let measureFrame = 0
+  let topStale = true
+  const writeHeight = () => {
     segment = Math.round(window.innerHeight * SEGMENT_VH)
     const height = `${window.innerHeight + segment * last}px`
     if (scroller.style.height !== height) scroller.style.height = height
+    topStale = true
+  }
+  const readTop = () => {
     top = documentTop(scroller)
+    topStale = false
     update()
+  }
+  /** Re-measures in the next frame: at most one measure per frame, however many triggers fire. */
+  const scheduleMeasure = () => {
+    if (!pinned) return
+    writeHeight()
+    if (measureFrame) return
+    measureFrame = requestAnimationFrame(() => {
+      measureFrame = 0
+      if (pinned) readTop()
+    })
   }
 
   const onScroll = () => {
@@ -110,6 +128,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
   const goTo = (index: number) => {
     const target = Math.min(Math.max(index, 0), last)
     if (pinned) {
+      if (topStale) readTop() // clicked before the first frame measured it
       window.scrollTo({ top: top + segment * target, behavior: 'smooth' })
     } else {
       setActive(target)
@@ -129,6 +148,8 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
   const clearMotion = () => {
     cancelAnimationFrame(frame)
     frame = 0
+    cancelAnimationFrame(measureFrame)
+    measureFrame = 0
     scroller.style.removeProperty('height')
     for (const entry of entries) {
       entry.style.removeProperty('opacity')
@@ -140,7 +161,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
     pinned = !reducedQuery.matches && entries.length > 1
     scroller.dataset.mode = pinned ? 'pinned' : 'static'
     if (pinned) {
-      measure()
+      scheduleMeasure()
     } else {
       clearMotion()
       const keep = Math.max(active, 0)
@@ -151,9 +172,9 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
   }
 
   // Re-measure when the viewport or the page above changes size (fonts, images, sections).
-  const resizeObserver = new ResizeObserver(measure)
+  const resizeObserver = new ResizeObserver(scheduleMeasure)
   resizeObserver.observe(document.body)
-  window.addEventListener('resize', measure)
+  window.addEventListener('resize', scheduleMeasure)
   window.addEventListener('scroll', onScroll, { passive: true })
   reducedQuery.addEventListener('change', apply)
   nodes.forEach((node, i) => node.addEventListener('click', clickHandlers[i]))
@@ -162,7 +183,7 @@ export function runStage({ scroller, entries, nodes, nav, fill, onActive }: Stag
 
   return () => {
     resizeObserver.disconnect()
-    window.removeEventListener('resize', measure)
+    window.removeEventListener('resize', scheduleMeasure)
     window.removeEventListener('scroll', onScroll)
     reducedQuery.removeEventListener('change', apply)
     nodes.forEach((node, i) => node.removeEventListener('click', clickHandlers[i]))
