@@ -1,0 +1,14 @@
+pathcore.mjs and pathcore.wasm: the pathcore C++ library compiled to WebAssembly.
+Built by web/scripts/build-wasm.sh (decisions/0028). Do not edit by hand.
+
+Repository:  https://github.com/Blackstorm-619/pathfinding-visualizer.git
+Commit:      b899f1ba8fc5aec6666200b9ffb02ed0a92303d7 (core/src/*.cpp, unmodified)
+Bindings:    web/wasm/pathcore_bindings.cpp
+Toolchain:   emscripten/emsdk:7.0.5 (Docker)
+Flags:       -std=c++17 -O3 -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,node -sALLOW_MEMORY_GROWTH -sFILESYSTEM=0
+Built:       2026-12-30
+
+Sizes (bytes, uncompressed):
+  pathcore.mjs   7913
+  pathcore.wasm  28187
+  total          36100
