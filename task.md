@@ -104,4 +104,15 @@ Dark, motion-interactive frontend; the brief is `claude demo/redesign_prompt.md`
 - [x] **11. Build check:** `build:pages` with base `/` and `/test/`, Docker build; update CLAUDE.md (still says light/dark) (2026-12-25): both bases render with all 30 local URLs prefixed and 200 (JS, CSS, favicon, touch icon, resume, 10 covers, 15 posters); Docker web + api images build; api 20/20 tests. Docs: CLAUDE.md, web/README.md and a new top-level README.md
   - [x] Launch hygiene ([0023](decisions/0023-link-previews-and-404.md)): Open Graph + Twitter tags, generated `og.png` (1200×630) and `apple-touch-icon.png` (180×180) via `web/scripts/make-social-images.ts`, self-contained `public/404.html`
 - [x] **User:** replaced `web/public/resume.pdf` with a version without the phone number (`51b924a`)
-- [ ] **User:** add case-study text for the "Coming soon" sections, previews and `.mmd` diagrams when ready
+- [x] **User:** add case-study text for the "Coming soon" sections, previews and `.mmd` diagrams when ready: done from the upgraded repos' READMEs, see Phase 7
+
+## Phase 7: Project content refresh ([0024](decisions/0024-project-content-from-readmes.md), [0025](decisions/0025-drawer-gallery-and-demo-videos.md), [0026](decisions/0026-hide-empty-case-study-sections.md))
+After the user upgraded the five featured repos on GitHub (pushed 2026-12-26 to 27).
+
+- [x] **Content from the READMEs** (2026-12-30, `53f5f8f`): case studies rewritten from each repo's README, in the profile README's order (Motiverse Video Query, GPT-2 from Scratch, FeedRank, Pathfinding Visualizer, AP Market); Motiverse got a full case study; claims the READMEs no longer back were dropped (FeedRank "production-grade" and "10×", Bootstrap 4); `Chatbots-` removed from the config and the snapshot. One 16:10 WebP preview per project in `web/public/projects/`.
+- [x] **Architecture diagrams** (2026-12-30, `6f6fee7`): each README's flowchart in `web/diagrams/*.mmd`, rendered with a site-coloured theme (`mermaid.config.json`) to `public/diagrams/*.svg`; FeedRank, Pathfinding and AP Market drawn top-to-bottom to fit the drawer; shown at natural size.
+- [x] **Gallery and demo videos** (2026-12-30, `ff9f420`): `MediaGallery` in the drawer (large item + thumbnail strip); 9 more screenshots; demos as MP4 (Motiverse, Pathfinding, FeedRank, 170–300 KB each), muted and looping, no autoplay under reduced motion; the animated WebPs removed.
+- [x] **Hide empty sections** (2026-12-30, `ab913ab`): no more "Coming soon"; sections without text are hidden and numbered without gaps.
+- [x] Each step checked: lint, build and `build:pages` pass; drawers checked in the browser; deploy succeeded and live media return 200.
+- [ ] **User:** add the case-study text the READMEs don't cover: Pathfinding's `hardPart` and `tradeOff`, AP Market's `outcome` (hidden until set)
+- [ ] Optional: dark-theme replacements for FeedRank's light screenshots and video if the repo gets them
