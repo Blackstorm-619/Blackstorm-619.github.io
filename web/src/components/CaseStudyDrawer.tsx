@@ -6,7 +6,7 @@ import { duration, easing, prefersReducedMotion } from '../lib/motion.ts'
 import styles from './CaseStudyDrawer.module.css'
 import { MediaGallery } from './MediaGallery.tsx'
 
-/** Case-study sections in reading order (decisions/0020). Missing text shows "Coming soon". */
+/** Case-study sections in reading order (decisions/0020). Sections without content are hidden (0026). */
 const SECTIONS: {
   key: keyof Pick<CaseStudy, 'hook' | 'hardPart' | 'architecture' | 'tradeOff' | 'outcome'>
   title: string
@@ -20,7 +20,7 @@ const SECTIONS: {
 
 interface Props {
   repo: Repo
-  /** Any featured project: without a case study, every section shows "Coming soon". */
+  /** Any featured project: without a case study, the drawer shows only the header, links and stack. */
   info: ProjectInfo
   /** Called after the drawer has closed (and its exit animation finished). */
   onClose: () => void
@@ -43,6 +43,8 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
 
   const { caseStudy } = info
   const stack = caseStudy?.stack ?? (repo.language ? [repo.language] : [])
+  // Only sections with text (or Architecture with just a diagram), numbered without gaps (0026).
+  const sections = SECTIONS.filter(({ key }) => caseStudy?.[key] || (key === 'architecture' && caseStudy?.diagram))
 
   // Open on mount: modal, scroll lock, entrance animation.
   useEffect(() => {
@@ -141,8 +143,9 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
         {/* Demo video, screenshot and gallery (base path already added). No empty frame without any. */}
         <MediaGallery caseStudy={caseStudy} />
 
-        {SECTIONS.map(({ key, title }, index) => {
+        {sections.map(({ key, title }, index) => {
           const text = caseStudy?.[key]
+          const diagram = key === 'architecture' ? caseStudy?.diagram : undefined
           return (
             <section key={key} className={styles.section} aria-labelledby={`case-${key}`}>
               <h3 id={`case-${key}`} className={styles.sectionTitle}>
@@ -151,15 +154,11 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
                 </span>
                 {title}
               </h3>
-              {text ? <p className={styles.text}>{text}</p> : <p className={styles.soon}>Coming soon</p>}
+              {text && <p className={styles.text}>{text}</p>}
 
-              {key === 'architecture' && (
+              {diagram && (
                 <figure className={styles.diagram}>
-                  {caseStudy?.diagram ? (
-                    <img src={caseStudy.diagram.src} alt={caseStudy.diagram.alt} loading="lazy" decoding="async" />
-                  ) : (
-                    <figcaption className={styles.diagramEmpty}>Architecture diagram: coming soon</figcaption>
-                  )}
+                  <img src={diagram.src} alt={diagram.alt} loading="lazy" decoding="async" />
                 </figure>
               )}
             </section>

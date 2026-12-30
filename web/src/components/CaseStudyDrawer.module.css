@@ -154,20 +154,7 @@
   color: var(--text-secondary);
 }
 
-.soon {
-  display: inline-block;
-  margin: var(--space-3) 0 0;
-  padding: 0.15rem 0.6rem;
-  border: 1px dashed var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-/* Reserved slot for the architecture diagram (an SVG rendered from web/diagrams/*.mmd). */
+/* Architecture diagram (an SVG rendered from web/diagrams/*.mmd); not rendered without one. */
 .diagram {
   margin: var(--space-6) 0 0;
 }
@@ -185,13 +172,3 @@
   background: var(--bg-main);
 }
 
-.diagramEmpty {
-  display: grid;
-  place-items: center;
-  min-height: 10rem;
-  border: 1px dashed var(--border-subtle);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}

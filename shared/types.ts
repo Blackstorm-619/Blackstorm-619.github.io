@@ -22,7 +22,7 @@ export interface MediaRef {
 
 /**
  * Case study shown in a project's drawer (decisions/0020). Every text section is optional:
- * a missing one shows "Coming soon". Only facts the owner wrote (resume, README) go here.
+ * a missing one is hidden in the drawer (0026). Only facts the owner wrote (resume, README) go here.
  */
 export interface CaseStudy {
   hook?: string
@@ -52,7 +52,7 @@ export interface FeaturedRepo {
   description?: string
   /** Display name, e.g. "FeedRank". Defaults to the repo name with _ and - as spaces. */
   title?: string
-  /** Shown in the project's drawer. Every project has a drawer; without this, its sections say "Coming soon". */
+  /** Shown in the project's drawer. Every project has a drawer; without this, it has no case-study sections. */
   caseStudy?: CaseStudy
 }
 

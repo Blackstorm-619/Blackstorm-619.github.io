@@ -242,7 +242,7 @@ const config: PortfolioConfig = {
 
   // Shown in this order. The first four match the "Featured Projects" in the profile README.
   //
-  // caseStudy (decisions/0020, 0024): text from the project READMEs; a missing section shows "Coming soon".
+  // caseStudy (decisions/0020, 0024): text from the project READMEs; a missing section is hidden (0026).
   // preview: a 16:10 WebP in web/public/projects/ (1280x800, quality 82), cropped from the README's screenshots.
   // demo: an MP4 in web/public/projects/ (H.264, about 960px wide, no audio), from the README's demo GIF or video.
   // gallery: more 16:10 WebP screenshots for the drawer's thumbnail strip, cropped like `preview` (decisions/0025).
