@@ -2,17 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import type { ContactLink } from '../../../shared/types.ts'
 import styles from './Contact.module.css'
 
-// Milestone 9 (decision 0021): "Let's talk", the email address with a Copy Email button, then the other links.
+// The email as a large link with a Copy email button, then the other links as plain text links.
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
-const RESET_MS: Record<Exclude<CopyState, 'idle'>, number> = { copied: 2000, failed: 3500 }
-
-const STATUS: Record<CopyState, string> = {
-  idle: '',
-  copied: 'Email address copied.',
-  failed: "Couldn't copy the email address. Use the email link instead.",
-}
+const RESET_MS: Record<Exclude<CopyState, 'idle'>, number> = { copied: 2000, failed: 4000 }
 
 export function Contact({ links }: { links: ContactLink[] }) {
   const emailLink = links.find((link) => /^mailto:/i.test(link.url))
@@ -21,10 +15,7 @@ export function Contact({ links }: { links: ContactLink[] }) {
 
   return (
     <section id="contact" className="container section" aria-labelledby="contact-title">
-      <p className={`section-title ${styles.label}`}>Contact</p>
-      <h2 id="contact-title" className={styles.heading}>
-        Let's talk
-      </h2>
+      <h2 id="contact-title">Contact</h2>
       <p className={`prose ${styles.intro}`}>Want to talk about a project or an opportunity? Reach me here:</p>
 
       {email && (
@@ -40,11 +31,8 @@ export function Contact({ links }: { links: ContactLink[] }) {
         <ul className={styles.links}>
           {otherLinks.map((link) => (
             <li key={link.url}>
-              <a className="button button-secondary" href={link.url} target="_blank" rel="noreferrer">
+              <a href={link.url} target="_blank" rel="noreferrer">
                 {link.label}
-                <span className={styles.arrow} aria-hidden="true">
-                  ↗
-                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
@@ -74,13 +62,13 @@ function CopyEmailButton({ email }: { email: string }) {
   async function copy() {
     let next: CopyState = 'failed'
     try {
-      // Needs a secure context (Pages, ngrok and localhost are); otherwise clipboard is undefined.
-      if (navigator.clipboard) {
+      // navigator.clipboard is undefined outside secure contexts; writeText rejects without permission or focus.
+      if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(email)
         next = 'copied'
       }
     } catch {
-      // Permission denied or the document isn't focused: report it, the mailto link still works.
+      // Fall through to 'failed': the address stays visible and selectable.
     }
     window.clearTimeout(resetTimer.current)
     setState(next)
@@ -89,18 +77,13 @@ function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className={`button button-secondary ${styles.copy}`} data-state={state} onClick={copy}>
-        <span className="sr-only">Copy email address</span>
-        {/* All three labels share one grid cell, so the button keeps the width of the longest. */}
-        <span className={styles.copyLabels} aria-hidden="true">
-          <span data-label="idle">Copy Email</span>
-          <span data-label="copied">Copied!</span>
-          <span data-label="failed">Copy failed</span>
-        </span>
+      <button type="button" className="button button-secondary" onClick={copy}>
+        Copy email
       </button>
-      {/* Always in the DOM so screen readers pick up each change. */}
-      <span className="sr-only" role="status" aria-live="polite">
-        {STATUS[state]}
+      {/* Always mounted, so screen readers pick up each change. Visible text only for the outcome. */}
+      <span className={styles.status} role="status" aria-live="polite">
+        {state === 'copied' && 'Copied'}
+        {state === 'failed' && 'Copy failed — select the address'}
       </span>
     </>
   )

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
 import type { PosterItem } from '../../../shared/types.ts'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.ts'
 import styles from './PosterLoops.module.css'
@@ -61,7 +61,7 @@ function Frame({ group, items, animate }: Group & { animate: boolean }) {
     <ul className={styles.list} aria-hidden={copy || undefined}>
       {items.map((item, index) => (
         <li key={`${item.title}-${index}`} className={styles.item}>
-          <Poster item={item} group={group} index={index} />
+          <Poster item={item} />
         </li>
       ))}
     </ul>
@@ -229,7 +229,7 @@ function runLoop(frameWindow: HTMLElement, track: HTMLElement): () => void {
   }
 }
 
-function Poster({ item, group, index }: { item: PosterItem; group: string; index: number }) {
+function Poster({ item }: { item: PosterItem }) {
   if (item.poster) {
     return (
       <figure className={styles.poster}>
@@ -241,13 +241,9 @@ function Poster({ item, group, index }: { item: PosterItem; group: string; index
       </figure>
     )
   }
-  // Typographic poster until an image is added. The tint varies a little from poster to poster.
+  // Typographic poster until an image is added.
   return (
-    <div className={`${styles.poster} ${styles.typePoster}`} style={{ '--tint': index % 3 } as CSSProperties}>
-      <span className={styles.badge}>{group}</span>
-      <span className={styles.number} aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
+    <div className={`${styles.poster} ${styles.typePoster}`}>
       <span className={styles.typeTitle}>{item.title}</span>
       {item.note && <span className={styles.note}>{item.note}</span>}
     </div>

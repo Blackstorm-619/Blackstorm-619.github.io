@@ -19,7 +19,7 @@
   right: 0;
   top: calc(var(--figure-height) + 0.6rem);
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--border-subtle) 15% 85%, transparent);
+  background: var(--rule);
 }
 
 @media (max-width: 640px) {
@@ -37,7 +37,7 @@
   justify-items: center;
   gap: var(--space-3);
   margin: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
   cursor: default;
 }
 
@@ -47,8 +47,7 @@
 
 .stage {
   position: relative;
-  isolation: isolate; /* keeps the pedestal glow (z-index: -1) inside, behind the pedestal */
-  display: grid;
+    display: grid;
   justify-items: center;
   width: 100%;
 }
@@ -83,7 +82,7 @@
   filter: drop-shadow(0 10px 14px var(--shadow-soft));
 }
 
-/* Pedestal: a dark disc seen at an angle, with a cyan rim glow that brightens on hover/focus. */
+/* Pedestal: a dark disc seen at an angle. */
 .pedestal {
   position: relative;
   width: 72%;
@@ -92,19 +91,8 @@
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 35%, var(--pedestal-top), var(--bg-deep) 70%);
   box-shadow:
-    inset 0 1px 0 var(--border-subtle),
+    inset 0 1px 0 var(--rule),
     0 6px 12px -4px var(--shadow-ink);
-}
-
-.pedestal::after {
-  content: '';
-  position: absolute;
-  inset: -0.4rem -12%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, var(--accent-glow), transparent 70%);
-  opacity: 0.35;
-  transition: opacity var(--dur-base) var(--ease-out);
-  z-index: -1;
 }
 
 /* --- Placeholder standee ----------------------------------------------------------------- */
@@ -133,7 +121,7 @@
 }
 
 .jerseyOutline {
-  stroke: var(--border-subtle);
+  stroke: var(--rule);
 }
 
 /* Kit colours come from the config (custom properties set on .standee); defaults: a plain dark jersey. */
@@ -150,16 +138,16 @@
 }
 
 .kitTrim {
-  stroke: var(--kit-trim, var(--accent));
+  stroke: var(--kit-trim, var(--pencil));
 }
 
 .number {
-  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(1.55rem, 3.9vw, 2.5rem); /* about 23% under the first version, centred on the torso */
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--kit-number, var(--text-primary));
+  color: var(--kit-number, #e8eef5); /* default jersey is dark in both modes */
   text-shadow: 0 2px 6px var(--shadow-soft);
 }
 
@@ -179,24 +167,21 @@
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: var(--text-base);
+  font-size: var(--text-body);
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .nickname {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary); /* switches to cyan instantly: color isn't a composited property */
+  font-size: var(--text-sm);
+  color: var(--ink-muted); /* switches to pencil instantly: color isn't a composited property */
 }
 
 .note {
   max-width: 22ch;
   font-size: var(--text-sm);
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: var(--ink-muted);
 }
 
 /* --- Hover and focus ------------------------------------------------------------------------ */
@@ -221,15 +206,12 @@
 }
 
 .figure:focus-visible .bob {
-  animation: bobble 1.4s var(--ease-in-out) 1;
+  animation: bobble 1.4s var(--ease-out) 1;
 }
 
-.figure:focus-visible .pedestal::after {
-  opacity: 1;
-}
 
 .figure:focus-visible .nickname {
-  color: var(--accent);
+  color: var(--pencil);
 }
 
 @media (hover: none) {
@@ -238,15 +220,12 @@
   }
 
   .figure:focus .bob {
-    animation: bobble 1.4s var(--ease-in-out) 1;
+    animation: bobble 1.4s var(--ease-out) 1;
   }
 
-  .figure:focus .pedestal::after {
-    opacity: 1;
-  }
 
   .figure:focus .nickname {
-    color: var(--accent);
+    color: var(--pencil);
   }
 }
 
@@ -256,21 +235,17 @@
   }
 
   .figure:hover .bob {
-    animation: bobble 1.4s var(--ease-in-out) 1; /* one cycle, so a lingering hover ends upright (leaving mid-wobble still resets it at once) */
+    animation: bobble 1.4s var(--ease-out) 1; /* one cycle, so a lingering hover ends upright (leaving mid-wobble still resets it at once) */
   }
 
-  .figure:hover .pedestal::after {
-    opacity: 1;
-  }
 
   .figure:hover .nickname {
-    color: var(--accent);
+    color: var(--pencil);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lift,
-  .pedestal::after {
+  .lift {
     transition: none;
   }
 

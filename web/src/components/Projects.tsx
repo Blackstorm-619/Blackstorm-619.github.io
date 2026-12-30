@@ -155,7 +155,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="container section">
-      <h2 className="section-title">Projects</h2>
+      <h2>Projects</h2>
       {error && (
         <p className={styles.status} role="alert">
           Couldn't load projects right now.

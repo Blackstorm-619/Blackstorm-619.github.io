@@ -32,18 +32,9 @@
   top: 0;
 }
 
-/* Soft, wide, static cyan atmosphere behind the stage. */
-.viewport::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(50rem 32rem at 30% 45%, var(--accent-ambient), transparent 70%);
-}
-
 .title {
-  margin: 0; /* the shared section label: .section-title in index.css (added in the TSX) */
+  margin: 0 auto; /* centres the .container; type comes from the global h2 rule in index.css */
+  width: 100%;
 }
 
 /* --- Stage: one slide at a time --------------------------------------------------------- */
@@ -99,14 +90,13 @@
   left: calc(100% / (2 * var(--count)));
   right: calc(100% / (2 * var(--count)));
   height: 1px;
-  background: var(--border-subtle);
+  background: var(--ink-muted);
 }
 
 .fill {
   display: block;
   height: 100%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
+  background: var(--pencil);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -128,31 +118,30 @@
   width: 100%;
   padding: 0 0.25rem 0.25rem;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--text-secondary);
+  color: var(--ink-muted);
   font: inherit;
   cursor: pointer;
 }
 
 .node[aria-current] {
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .dot {
   flex: none;
   width: 9px;
   height: 9px;
-  border: 1px solid var(--text-secondary);
+  border: 1px solid var(--ink-muted);
   border-radius: 50%;
-  background: var(--bg-main);
+  background: var(--paper);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 .node[aria-current] .dot {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent-glow);
+  border-color: var(--pencil);
+  background: var(--pencil);
   transform: scale(1.35);
 }
 
@@ -161,7 +150,7 @@
 .nodeShort {
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(0.7rem, min(1.1vw, 1.9vh), 0.85rem);
+  font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -184,7 +173,7 @@
 @media (hover: hover) and (pointer: fine) {
   /* Hover lifts an inactive label to primary ink (instant: colour never animates). */
   .node:hover {
-    color: var(--text-primary);
+    color: var(--ink);
   }
 }
 

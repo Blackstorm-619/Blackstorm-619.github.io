@@ -6,25 +6,21 @@ type Props = Pick<PortfolioConfig, 'skills'> & { paragraphs: PortfolioConfig['ab
 export function About({ paragraphs, skills }: Props) {
   return (
     <section id="about" className="container section">
-      <h2 className="section-title">About</h2>
+      <h2>About</h2>
       <div className={styles.layout}>
         <div className={`prose ${styles.bio}`}>
           {paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}
         </div>
-        <div className={styles.skills}>
+        <dl className={styles.skills}>
           {skills.map((group) => (
-            <div key={group.group}>
-              <h3 className={styles.groupTitle}>{group.group}</h3>
-              <ul className="tag-list">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <div key={group.group} className={styles.group}>
+              <dt>{group.group}</dt>
+              <dd>{group.items.join(', ')}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )

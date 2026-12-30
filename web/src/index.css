@@ -41,45 +41,16 @@
   --dur-base: 180ms;
   --dur-slow: 240ms;
 
-  /* Legacy aliases: existing components keep rendering until Task 5 removes them. */
-  --bg-main: var(--paper);
-  --bg-surface: var(--surface);
-  --bg-deep: var(--surface);
-  --bg-raised: var(--rule);
-  --vinyl-groove: var(--grid);
-  --pedestal-top: var(--rule);
-  --pin: var(--ink-muted);
-  --text-primary: var(--ink);
-  --text-secondary: var(--ink-muted);
-  --border-subtle: var(--rule);
-  --accent: var(--pencil);
-  --accent-glow: color-mix(in srgb, var(--pencil) 35%, transparent);
-  --accent-sheen: color-mix(in srgb, var(--pencil) 10%, transparent);
-  --accent-ambient: transparent;
-  --on-accent: var(--on-pencil);
-  --danger: var(--pencil);
-  --text-title: var(--text-heading);
-  --text-label: var(--text-sm);
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: var(--text-heading);
-  --text-2xl: var(--text-heading);
-  --font-display: var(--font-sans);
-  --font-body: var(--font-sans);
-  --font-mono: var(--font-sans);
-  --tracking-tight: -0.01em;
-  --tracking-label: 0.02em;
-  --rule-width: 2.5rem;
-  --radius-sm: var(--radius-control);
-  --radius: var(--radius-control);
-  --radius-lg: var(--radius-control);
-  --radius-pill: var(--radius-control);
-  --ease-in-out: var(--ease-out);
-  --highlight-faint: rgba(255, 255, 255, 0.03);
-  --shadow-ink: rgba(0, 0, 0, 0.5);
-  --shadow-soft: rgba(0, 0, 0, 0.3);
-  --overlay-light: rgba(255, 255, 255, 0.22);
-  --shadow-float: 0 8px 32px -12px var(--shadow-soft);
+  /* Interests materials (spec 5.1, decision 0027): the record, shelves, poster windows and jerseys are dark objects in
+     both modes, so they read against light paper as well as against the blueprint. */
+  --bg-deep: #26384f;
+  --bg-raised: #3b516b;
+  --vinyl-groove: #384a62;
+  --pedestal-top: #5d7089;
+  --pin: #9db0c6;
+  --shadow-ink: rgba(19, 35, 58, 0.35);
+  --shadow-soft: rgba(19, 35, 58, 0.22);
+  --highlight-faint: rgba(255, 255, 255, 0.06);
 }
 
 :root[data-theme='dark'] {
@@ -91,6 +62,15 @@
   --grid: #16293d;
   --pencil: #ff8466;
   --on-pencil: #0e1c2c;
+
+  --bg-deep: #091523;
+  --bg-raised: #1f354d;
+  --vinyl-groove: #1a2c42;
+  --pedestal-top: #3a5370;
+  --pin: #6f86a0;
+  --shadow-ink: rgba(0, 0, 0, 0.5);
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --highlight-faint: rgba(255, 255, 255, 0.06);
 }
 
 html {
@@ -127,36 +107,48 @@ html {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--pencil);
+  color: var(--on-pencil);
 }
 
 a {
-  color: var(--accent);
+  color: var(--pencil);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 600;
   line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  color: var(--ink);
   margin: 0;
+}
+
+/* Section titles (Projects, Experience, About, Interests, Contact): sentence case, one size. */
+h2 {
+  font-size: var(--text-heading);
+  font-stretch: 75%;
+  font-weight: 750;
+}
+
+.section > h2 {
+  margin-bottom: var(--space-8);
 }
 
 code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 /* One visible focus style for keyboard users; mouse clicks don't show it.
    No border-radius here: the outline already follows each element's own radius. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--pencil);
   outline-offset: 3px;
 }
 
@@ -174,58 +166,12 @@ main[tabindex='-1']:focus {
 
 .section {
   position: relative;
-  isolation: isolate;
-  padding: clamp(4rem, 10vh, 6rem) 0;
+  padding-block: clamp(4rem, 10vh, 6rem); /* block only: .container keeps its side padding */
   scroll-margin-top: 5rem; /* clears the floating navbar */
-}
-
-/*
- * The same wide, soft, static cyan wash as the Experience and Interests decks. Full-bleed (not
- * clipped to the container) and sized with closest-side, so it fades out before any edge: no
- * visible lines. <main> clips the sideways overflow of the 100vw layer.
- */
-.section::before {
-  content: '';
-  position: absolute;
-  top: -8rem;
-  bottom: -8rem;
-  left: 50%;
-  width: 100vw;
-  margin-left: -50vw;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(closest-side at 30% 45%, var(--accent-ambient), transparent);
 }
 
 main {
   overflow-x: clip; /* clip, not hidden: no scroll container, so the sticky decks keep working */
-}
-
-/*
- * Section label (also the Experience and Interests deck titles, Deck.module.css): a short cyan
- * rule and a small uppercase mono label. Content titles below it use --text-title.
- */
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-8);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.section-title::before {
-  content: '';
-  flex: none;
-  width: var(--rule-width);
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
 }
 
 /* Body copy: shared size, leading, reading width and the secondary ink. */
@@ -233,31 +179,11 @@ main {
   max-width: var(--measure);
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  color: var(--text-secondary);
+  color: var(--ink-muted);
 }
 
 .prose p {
   margin: 0 0 var(--space-4);
-}
-
-/* Mono metadata pills (tags, skills): open hairline, no filled box. */
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tag-list li {
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
 }
 
 .site-footer {

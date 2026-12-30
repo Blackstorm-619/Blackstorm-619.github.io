@@ -4,40 +4,27 @@
   max-width: 60ch;
 }
 
-.eyebrow {
-  margin: 0 0 clamp(0.4rem, 1.5vh, 0.9rem);
-  font-family: var(--font-mono);
-  font-size: clamp(0.7rem, 1.6vh, 0.8rem);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Short cyan rule above the eyebrow. */
-.eyebrow::before {
-  content: '';
-  display: block;
-  width: 2.5rem;
-  height: 2px;
-  margin-bottom: clamp(0.6rem, 2vh, 1.25rem);
-  border-radius: 2px;
-  background: var(--accent);
+.dates {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
 }
 
 .role {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, min(2.6vw, 4.2vh), 2.15rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  font-size: var(--text-heading);
+  font-stretch: 75%;
+  font-weight: 750;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .subtitle {
-  margin: clamp(0.25rem, 1vh, 0.6rem) 0 0;
-  font-size: clamp(0.9rem, min(1.2vw, 2.3vh), 1.05rem);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
   line-height: 1.55;
-  color: var(--text-secondary);
+  color: var(--ink-muted);
 }
 
 .points {
@@ -47,7 +34,7 @@
   margin: clamp(0.75rem, 3vh, 2rem) 0 0;
   padding: 0;
   list-style: none;
-  font-size: clamp(0.88rem, min(1.2vw, 2.3vh), 1.05rem);
+  font-size: var(--text-body);
   line-height: var(--leading-body);
 }
 
@@ -63,11 +50,12 @@
   top: 0.8em;
   width: 0.65em;
   height: 1px;
-  background: var(--accent);
+  background: var(--ink-muted);
 }
 
 .pointLink {
   font-weight: 600;
   white-space: nowrap;
-  text-decoration: none;
+  color: var(--ink);
+  text-underline-offset: 0.2em;
 }
