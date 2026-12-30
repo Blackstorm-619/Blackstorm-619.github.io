@@ -1,7 +1,7 @@
 # 0016: Dark-only theme and design tokens
 
 - Date: 2026-12-24
-- Status: Accepted. Supersedes the light/dark part of 0001.
+- Status: Superseded by 0027. (Was: supersedes the light/dark part of 0001.)
 
 ## Context
 The redesign (Phase 6) is a motion-heavy, dark developer portfolio. The current site follows the visitor's `prefers-color-scheme` with a light and a dark palette and an indigo accent. Every animation, glow and contrast check would have to be designed twice. The user gave a fixed palette and wants it in CSS custom properties so colours are easy to try out later.

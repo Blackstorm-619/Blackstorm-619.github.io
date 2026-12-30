@@ -47,6 +47,8 @@ jobs:
 
       - run: npm run lint
 
+      - run: npm test
+
       # <user>.github.io repos are served at the root; any other repo at /<repo>/.
       - name: Work out the base path
         id: base

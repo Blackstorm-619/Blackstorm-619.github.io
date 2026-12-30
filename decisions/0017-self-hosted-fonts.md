@@ -1,7 +1,7 @@
 # 0017: Fonts: Space Grotesk, Inter and JetBrains Mono, self-hosted
 
 - Date: 2026-12-24
-- Status: Accepted
+- Status: Superseded by 0027.
 
 ## Context
 The site uses system fonts only. The redesign needs a display font for headings, a readable body font and a monospace font for code-style details (tags, metrics, terminal-style previews). Three pairings were offered:

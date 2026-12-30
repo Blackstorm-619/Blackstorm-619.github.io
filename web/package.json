@@ -9,12 +9,12 @@
     "build": "npm run fetch-repos && tsc -b && vite build",
     "build:pages": "npm run fetch-repos && tsc -b && vite build --mode pages",
     "lint": "oxlint",
+    "test": "node --test test/",
+    "check:contrast": "node scripts/check-contrast.ts",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/archivo": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

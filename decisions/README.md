@@ -19,17 +19,18 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0013 | [Public site on GitHub Pages, deployed from this repo](0013-github-pages-static-deploy.md) | Accepted (Phase 5) |
 | 0014 | [PostgreSQL: postgres.js, SQL migrations, password as a Compose secret](0014-postgres-driver-migrations-secrets.md) | Accepted |
 | 0015 | [GitHub Pages build: Vite mode, base path, workflow](0015-pages-build-mode-and-workflow.md) | Accepted |
-| 0016 | [Dark-only theme and design tokens](0016-dark-only-theme-and-design-tokens.md) | Accepted (supersedes part of 0001) |
-| 0017 | [Fonts: Space Grotesk, Inter, JetBrains Mono, self-hosted](0017-self-hosted-fonts.md) | Accepted |
-| 0018 | [Motion: CSS, Web Animations API, `useInView` (no GSAP)](0018-motion-architecture.md) | Accepted |
+| 0016 | [Dark-only theme and design tokens](0016-dark-only-theme-and-design-tokens.md) | Superseded by 0027 |
+| 0017 | [Fonts: Space Grotesk, Inter, JetBrains Mono, self-hosted](0017-self-hosted-fonts.md) | Superseded by 0027 |
+| 0018 | [Motion: CSS, Web Animations API, `useInView` (no GSAP)](0018-motion-architecture.md) | Accepted (motion values superseded in part by 0027) |
 | 0019 | [Interactive intro screen on canvas, once per visit](0019-interactive-intro-screen.md) | Accepted |
-| 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003; in part superseded by 0022, 0024, 0026) |
+| 0020 | [Content model: experience, case studies, interests](0020-content-model-for-redesign.md) | Accepted (extends 0003; in part superseded by 0022, 0024, 0026, 0027) |
 | 0021 | [Contact: "Let's talk" with a Copy Email button](0021-contact-section-copy-email.md) | Accepted |
 | 0022 | [Spotify iFrame API for music, local files for interest media](0022-spotify-embed-and-local-interest-media.md) | Accepted |
 | 0023 | [Link previews, touch icon and a self-contained 404 page](0023-link-previews-and-404.md) | Accepted |
 | 0024 | [Project content from the READMEs, and Chatbots removed](0024-project-content-from-readmes.md) | Accepted (supersedes 0020 in part) |
 | 0025 | [Drawer gallery and demo videos](0025-drawer-gallery-and-demo-videos.md) | Accepted (extends 0020, 0024) |
 | 0026 | [Hide empty case-study sections](0026-hide-empty-case-study-sections.md) | Accepted (supersedes 0020 in part) |
+| 0027 | [Drafting design system (light and dark, Archivo, red pencil)](0027-drafting-design-system.md) | Accepted (supersedes 0016, 0017; 0018 and 0020 in part) |
 
 ## Template
 

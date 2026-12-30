@@ -1,9 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Self-hosted variable fonts (decisions/0017). Each sheet uses unicode-range, so browsers fetch only the Latin file.
-import '@fontsource-variable/inter'
-import '@fontsource-variable/jetbrains-mono'
-import '@fontsource-variable/space-grotesk'
+// Self-hosted variable font with the width axis (decisions/0027). Unicode-range, so browsers fetch only the Latin file.
+import '@fontsource-variable/archivo/wdth.css'
 import './index.css'
 import App from './App.tsx'
 
