@@ -1,4 +1,4 @@
-/* Case-study drawer (milestone 7). Entrance and exit are animated in CaseStudyDrawer.tsx (transform, opacity). */
+/* Project drawer as a spec sheet (spec 7.4). Slide in and out is animated in CaseStudyDrawer.tsx (transform, opacity). */
 
 /* The <dialog> itself is a transparent full-screen layer holding the scrim and the panel. */
 .dialog {
@@ -11,7 +11,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--ink);
   overflow: hidden;
 }
 
@@ -22,7 +22,7 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--bg-main) 78%, transparent); /* no backdrop blur: it would re-blur every frame of the fade */
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
 }
 
 .panel {
@@ -35,12 +35,8 @@
   overscroll-behavior: contain;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   padding: 0 var(--gutter) var(--space-16);
-  border-left: 1px solid var(--border-subtle);
-  /* Open dark canvas with the same soft cyan wash as the decks, not a grey box. */
-  background:
-    radial-gradient(40rem 26rem at 100% 0%, var(--accent-ambient), transparent 70%),
-    var(--bg-main);
-  box-shadow: var(--shadow-float);
+  border-left: 1px solid var(--rule);
+  background: var(--paper);
 }
 
 .header {
@@ -49,49 +45,57 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin: 0 calc(-1 * var(--gutter)) var(--space-6);
-  padding: var(--space-4) var(--gutter);
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-main);
-}
-
-.eyebrow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
+  padding: var(--space-3) var(--gutter);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
 }
 
 .close {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--text-secondary);
+  color: var(--ink);
   font: inherit;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
-.close:focus-visible,
-.close:active {
-  color: var(--text-primary);
+.close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .close:hover {
-    color: var(--text-primary);
+    border-color: var(--ink);
   }
 }
 
 .title {
-  font-size: var(--text-title);
+  font-size: var(--text-heading);
+}
+
+/* Pencil result with a leader line, as on the index rows. */
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  color: var(--pencil);
+}
+
+.result::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 3px;
+  background:
+    linear-gradient(var(--pencil), var(--pencil)) left center / 17px 1px no-repeat,
+    radial-gradient(circle at center, var(--pencil) 1.5px, transparent 1.6px) right center / 3px 3px no-repeat;
 }
 
 .description {
@@ -99,33 +103,44 @@
   margin: var(--space-3) 0 0;
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  color: var(--text-secondary);
+  color: var(--ink);
 }
 
 .stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-6) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stack li {
-  padding: 0.15rem 0.6rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.02em;
-  color: var(--accent);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  gap: var(--space-1) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+/* Text links; "Copy link" is a button styled the same. */
+.action {
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    color: var(--pencil);
+  }
 }
 
 .section {
@@ -133,42 +148,33 @@
 }
 
 .sectionTitle {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  font-size: var(--text-lg);
-}
-
-.sectionIndex {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 400;
-  color: var(--accent);
+  font-size: var(--text-body);
+  font-weight: 600;
 }
 
 .text {
   max-width: var(--measure);
-  margin: var(--space-3) 0 0;
+  margin: var(--space-2) 0 0;
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  color: var(--text-secondary);
+  color: var(--ink);
 }
 
-/* Architecture diagram (an SVG rendered from web/diagrams/*.mmd); not rendered without one. */
+/* Architecture diagram plate (an SVG rendered from web/diagrams/*.mmd in the current theme). The SVGs carry
+   their width and height and are shown at natural size so their text stays at its rendered size (15px);
+   a plate narrower than the diagram scrolls sideways instead of shrinking it. */
 .diagram {
-  margin: var(--space-6) 0 0;
+  margin: var(--space-4) 0 0;
 }
 
-/* Natural size (the SVGs carry their width and height), shrunk only if wider than the drawer, so
-   tall top-to-bottom diagrams aren't blown up past their text size. */
+.diagram figure {
+  overflow-x: auto;
+}
+
 .diagram img {
-  display: block;
   width: auto;
-  max-width: 100%;
-  height: auto;
+  max-width: none;
+  aspect-ratio: auto;
   margin-inline: auto;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-  background: var(--bg-main);
+  object-fit: contain;
 }
-

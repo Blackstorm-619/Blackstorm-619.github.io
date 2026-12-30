@@ -252,9 +252,11 @@ const config: PortfolioConfig = {
   // preview: a 16:10 WebP in web/public/projects/ (1280x800, quality 82), cropped from the README's screenshots.
   // demo: an MP4 in web/public/projects/ (H.264, about 960px wide, no audio), from the README's demo GIF or video.
   // gallery: more 16:10 WebP screenshots for the drawer's thumbnail strip, cropped like `preview` (decisions/0025).
-  // diagram: the README's architecture flowchart, copied to web/diagrams/<name>.mmd and rendered, in web/, with
-  //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent -c diagrams/mermaid.config.json
-  // then set diagram: { src: '/diagrams/<name>.svg', alt: '...' }.
+  // diagram: the README's architecture flowchart, copied to web/diagrams/<name>.mmd and rendered twice, once per theme,
+  //   in web/ (PUPPETEER_SKIP_DOWNLOAD=1, with a puppeteer config pointing at the local Chrome via -p):
+  //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>-<mode>.svg -b transparent -c diagrams/mermaid.<mode>.json -p <puppeteer.json>
+  //   (<mode> is light or dark). Then set diagram: { src: '/diagrams/<name>', alt: '...' }: no extension, because the
+  //   drawer appends -light.svg or -dark.svg to match the current theme.
   featuredRepos: [
     {
       name: 'Motiverse_video_query',
@@ -293,7 +295,7 @@ const config: PortfolioConfig = {
           },
         ],
         diagram: {
-          src: '/diagrams/motiverse-video-query.svg',
+          src: '/diagrams/motiverse-video-query',
           alt: 'Architecture: the web UI and the CLI send queries into the pipeline. A QueryParser uses Claude on Amazon Bedrock or an offline keyword parser; its filter goes through schema validation, five domain corrections, then filtering over the dataset (sample TSV, local TSV or S3).',
         },
       },
@@ -331,7 +333,7 @@ const config: PortfolioConfig = {
           },
         ],
         diagram: {
-          src: '/diagrams/gpt2-from-scratch.svg',
+          src: '/diagrams/gpt2-from-scratch',
           alt: 'Architecture: the chapter notebooks, the scripts and the FastAPI server all import the llm/ package. The scripts write checkpoints and the API loads them; the React + Vite web app talks to the API over /api with server-sent events.',
         },
       },
@@ -371,7 +373,7 @@ const config: PortfolioConfig = {
           },
         ],
         diagram: {
-          src: '/diagrams/feedrank.svg',
+          src: '/diagrams/feedrank',
           alt: 'Architecture: the React SPA calls nginx, which serves the static assets and proxies /api to the C++17 Crow API. Behind it sit validation, the FeedManager (bounded min-heap top-k) and a mutex-guarded database layer over SQLite in WAL mode on a named volume.',
         },
       },
@@ -409,7 +411,7 @@ const config: PortfolioConfig = {
           },
         ],
         diagram: {
-          src: '/diagrams/pathfinding-visualizer.svg',
+          src: '/diagrams/pathfinding-visualizer',
           alt: 'Architecture: the Vite + React web app calls pathd (cpp-httplib server and JSON API) over HTTP. pathd and the SFML 3 desktop app both use the pathcore static library (grid, search, maze generator) and load maze files; ctest covers pathcore and the API.',
         },
       },
@@ -441,7 +443,7 @@ const config: PortfolioConfig = {
           },
         ],
         diagram: {
-          src: '/diagrams/ap-market.svg',
+          src: '/diagrams/ap-market',
           alt: 'Architecture: the React SPA calls the Flask JSON API, and the Jinja pages post forms to the HTML routes. Both use the shared cart and checkout rules, which write to the SQLAlchemy database and call the Razorpay or mock payment gateway; the browser opens the Razorpay Checkout widget.',
         },
       },

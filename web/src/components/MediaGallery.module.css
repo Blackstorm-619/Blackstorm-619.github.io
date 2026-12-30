@@ -1,4 +1,4 @@
-/* Drawer media: a 16:10 stage and a sideways-scrolling strip of 16:10 thumbnails (decisions/0025). */
+/* Drawer media: the stage on a plate and a sideways-scrolling row of small plates (decisions/0025, spec 7.4). */
 
 .gallery {
   margin: var(--space-8) 0 var(--space-4);
@@ -6,6 +6,10 @@
 
 .stage {
   margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
+  background: var(--surface);
 }
 
 .stage img,
@@ -15,12 +19,9 @@
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-  background: var(--bg-main);
 }
 
-/* Room around each thumb so the focus outline and the active ring aren't clipped by the scroller. */
+/* Room around each thumb so the focus outline isn't clipped by the scroller. */
 .thumbs {
   display: flex;
   gap: var(--space-2);
@@ -44,10 +45,10 @@
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  opacity: 0.6;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
+  background: var(--surface);
+  opacity: 0.7;
   cursor: pointer;
   transition:
     opacity var(--dur-fast) var(--ease-out),
@@ -61,12 +62,12 @@
 }
 
 .thumb[aria-pressed='true'] {
-  border-color: var(--accent);
+  border-color: var(--ink);
   opacity: 1;
 }
 
 .thumb:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
   opacity: 1;
 }
@@ -77,6 +78,13 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
+
+/* Play badge: a small ink disc with a paper triangle, readable on any thumbnail. */
 .play {
   position: absolute;
   display: grid;
@@ -84,13 +92,12 @@
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  background: rgba(5, 5, 7, 0.75);
-  color: var(--accent);
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.65rem;
 }
 
 .thumbText {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }

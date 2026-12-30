@@ -13,7 +13,7 @@ export interface Repo {
   updatedAt: string
 }
 
-/** An image or SVG in web/public/, given as a site-root path ("/diagrams/feedrank.svg"). */
+/** An image or SVG in web/public/, given as a site-root path ("/diagrams/feedrank"). */
 export interface MediaRef {
   src: string
   /** Describes the picture for screen readers. Required: every preview and diagram needs one. */
