@@ -1,75 +1,30 @@
-import type { ReactNode } from 'react'
 import { useTheme } from '../hooks/useTheme.ts'
-import type { ThemePref } from '../lib/theme.ts'
 import styles from './ThemeControl.module.css'
 
-const icon = (children: ReactNode) => (
-  <svg
-    className={styles.icon}
-    viewBox="0 0 16 16"
-    width="16"
-    height="16"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-)
-
-const options: { value: ThemePref; label: string; icon: ReactNode }[] = [
-  {
-    value: 'system',
-    label: 'System',
-    icon: icon(
-      <>
-        <rect x="2" y="3" width="12" height="8" rx="1" />
-        <path d="M6 14h4M8 11v3" />
-      </>,
-    ),
-  },
-  {
-    value: 'light',
-    label: 'Light',
-    icon: icon(
-      <>
-        <circle cx="8" cy="8" r="2.5" />
-        <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1" />
-      </>,
-    ),
-  },
-  {
-    value: 'dark',
-    label: 'Dark',
-    icon: icon(<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" />),
-  },
-]
-
 /**
- * System / Light / Dark as a native radio group, styled as a segmented control. On narrow screens
- * the text is visually hidden and the icons remain (CSS).
+ * Light/dark toggle (decision 0027, note of 2026-12-30): one button showing the theme it switches to, a moon in
+ * light mode and a sun in dark mode. Until it's pressed the page follows the system setting (pref "system");
+ * pressing it saves an explicit light or dark choice. Both icons stay in the DOM so the swap can cross-fade.
  */
 export function ThemeControl() {
-  const { pref, setPref } = useTheme()
+  const { mode, setPref } = useTheme()
+  const dark = mode === 'dark'
   return (
-    <div role="radiogroup" aria-label="Theme" className={styles.group}>
-      {options.map((option) => (
-        <label key={option.value} className={styles.option}>
-          <input
-            type="radio"
-            name="theme"
-            value={option.value}
-            checked={pref === option.value}
-            onChange={() => setPref(option.value)}
-            className={styles.input}
-          />
-          {option.icon}
-          <span className={styles.text}>{option.label}</span>
-        </label>
-      ))}
-    </div>
+    <button
+      type="button"
+      className={styles.toggle}
+      aria-label="Dark theme"
+      aria-pressed={dark}
+      data-mode={mode}
+      onClick={() => setPref(dark ? 'light' : 'dark')}
+    >
+      <svg className={`${styles.icon} ${styles.moon}`} viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" />
+      </svg>
+      <svg className={`${styles.icon} ${styles.sun}`} viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="2.75" />
+        <path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.05 1.05M11.75 11.75l1.05 1.05M12.8 3.2l-1.05 1.05M4.25 11.75L3.2 12.8" />
+      </svg>
+    </button>
   )
 }

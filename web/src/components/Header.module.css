@@ -55,7 +55,7 @@
 
 .link[aria-current] {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--pencil);
 }
 
 .menuButton {

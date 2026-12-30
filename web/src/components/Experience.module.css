@@ -59,3 +59,26 @@
   color: var(--ink);
   text-underline-offset: 0.2em;
 }
+
+/*
+ * Experience only (owner request 2026-12-30): the heading sits just above its slide instead of pinned to the top of
+ * the stage. The heading and the stage are centred together in the space above the timeline, which stays at the
+ * bottom; each slide starts at the top of the stage, so its first line is the same short distance below the heading.
+ * On short screens the stage can still shrink (min-height: 0), and a slide that doesn't fit scrolls inside itself.
+ */
+.viewport > h2 {
+  margin-top: auto;
+}
+
+.viewport > :nth-child(2) {
+  flex: 0 1 auto;
+  margin-top: clamp(1.75rem, 6.5vh, 4rem);
+}
+
+.viewport > :last-child {
+  margin-top: auto;
+}
+
+.viewport .entry {
+  align-self: start;
+}

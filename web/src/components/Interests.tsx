@@ -43,10 +43,9 @@ export function Interests({ groups }: Props) {
   const posters = groups.flatMap((g) => (g.layout === 'posters' ? [g] : []))
   const figurines = groups.flatMap((g) => (g.layout === 'figurines' ? [g] : []))
 
+  // Slide order (owner request 2026-12-30): Watch first, so the section opens on a full-width slide under the
+  // heading, then Music, then Sports.
   const slides: Slide[] = []
-  if (music?.layout === 'music') {
-    slides.push({ key: 'music', title: music.group, short: 'Music', content: <MusicShelf items={music.items} /> })
-  }
   if (posters.length > 0) {
     slides.push({
       key: 'watch',
@@ -54,6 +53,9 @@ export function Interests({ groups }: Props) {
       short: 'Watch',
       content: <PosterLoops groups={posters} paused={activeKey !== 'watch'} />,
     })
+  }
+  if (music?.layout === 'music') {
+    slides.push({ key: 'music', title: music.group, short: 'Music', content: <MusicShelf items={music.items} /> })
   }
   for (const group of figurines) {
     slides.push({
@@ -88,7 +90,7 @@ export function Interests({ groups }: Props) {
   return (
     <section id="interests" className={deck.section}>
       <div ref={scrollerRef} className={deck.scroller}>
-        <div className={deck.viewport}>
+        <div className={`${deck.viewport} ${styles.viewport}`}>
           <h2 className={`container ${deck.title}`}>Interests</h2>
 
           <div className={`container ${deck.stage}`}>
@@ -98,7 +100,7 @@ export function Interests({ groups }: Props) {
                 ref={(el) => {
                   entryRefs.current[index] = el
                 }}
-                className={`${deck.slide} ${styles.slide}`}
+                className={`${deck.slide} ${styles.slide}${slide.key !== 'watch' ? ` ${styles.centred}` : ''}`}
                 aria-label={slide.title}
               >
                 <h3 className="sr-only">{slide.title}</h3>

@@ -1,83 +1,56 @@
-/* Segmented theme control (spec 6, 7.1): native radios, 4px corners, boundary in --ink-muted. */
+/* Light/dark toggle (spec 6, 7.1; decision 0027 note): one square button, 4px corners, boundary in --ink-muted.
+   It shows the theme it switches to: a moon in light mode, a sun in dark mode. */
 
-.group {
-  display: inline-flex;
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
   border: 1px solid var(--ink-muted);
   border-radius: var(--radius-control);
-  overflow: hidden;
-}
-
-.option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.3rem 0.7rem;
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-.option + .option {
-  border-left: 1px solid var(--ink-muted);
-}
-
-.option:has(:checked) {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* The radio is the focus target; it's drawn as a ring on the segment. */
-.input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.option:has(:focus-visible) {
+.toggle:focus-visible {
   outline: 2px solid var(--pencil);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
+/* Both icons share the one cell; the hidden one turns away and fades out. */
 .icon {
-  display: none;
-  flex: none;
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.toggle[data-mode='light'] .sun,
+.toggle[data-mode='dark'] .moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .option:not(:has(:checked)):hover {
+  .toggle:hover {
     background: var(--surface);
   }
 }
 
-@media (max-width: 720px) {
-  .icon {
-    display: block;
-  }
-
-  .option {
-    padding: 0.45rem 0.6rem;
-  }
-
-  .text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .option {
+  .toggle,
+  .icon {
     transition: none;
   }
 }

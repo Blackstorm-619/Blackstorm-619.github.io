@@ -3,3 +3,40 @@
 .slide {
   width: 100%;
 }
+
+/*
+ * Same as Experience (owner request 2026-12-30; see Experience.module.css): the heading sits just above its slide.
+ * Heading and stage are centred together above the timeline; each slide starts at the top of the stage.
+ */
+.viewport > h2 {
+  margin-top: auto;
+}
+
+.viewport > :nth-child(2) {
+  flex: 0 1 auto;
+  margin-top: clamp(1.75rem, 6.5vh, 4rem);
+}
+
+.viewport > :last-child {
+  margin-top: auto;
+}
+
+.viewport .slide {
+  align-self: start;
+}
+
+/* Short windows: the Watch slide is the tallest, and the full gap would give it an inner scrollbar. */
+@media (max-height: 700px) {
+  .viewport > :nth-child(2) {
+    margin-top: 1rem;
+  }
+}
+
+/*
+ * Music and Sports (owner request 2026-12-30): both are much shorter than the posters, so pinned to the top they
+ * float high above the timeline. Centring them in the stage (as tall as the Watch slide) sits them midway between
+ * the heading and the timeline. Watch stays top-aligned.
+ */
+.viewport .centred {
+  align-self: center;
+}
