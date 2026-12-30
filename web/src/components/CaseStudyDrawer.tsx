@@ -184,7 +184,7 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
               {/* diagram.src has the base path and no extension: the SVG matching the theme is picked here. */}
               {diagram && (
                 <div className={styles.diagram}>
-                  <FigurePlate media={{ ...diagram, src: `${diagram.src}-${mode}.svg` }} />
+                  <FigurePlate scrollable media={{ ...diagram, src: `${diagram.src}-${mode}.svg` }} />
                 </div>
               )}
             </section>

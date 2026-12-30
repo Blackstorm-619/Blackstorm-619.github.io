@@ -39,6 +39,11 @@
   background: var(--paper);
 }
 
+/* The panel takes focus when the drawer opens (it isn't a control): no ring around it, or its left edge shows as a stray line. */
+.panel:focus-visible {
+  outline: none;
+}
+
 .header {
   position: sticky;
   top: 0;

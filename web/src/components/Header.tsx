@@ -14,12 +14,12 @@ interface Props {
   sections: NavSection[]
 }
 
-/** Past this many px below the top of the hero's bottom edge, the bar gets its paper background. */
-const BAR_HEIGHT = 64
+/** Past this many px of scrolling, the bar gets its paper background (so the hero never scrolls under bare text). */
+const SCROLLED_AFTER = 8
 
 /**
- * Fixed single-line header (spec 7.1): transparent over the hero, then `--paper` with a hairline
- * once the page has scrolled past it. At <= 720px the links collapse into a "Menu" panel.
+ * Fixed single-line header (spec 7.1): transparent at the top of the hero, then `--paper` with a hairline
+ * as soon as the page scrolls. At <= 720px the links collapse into a "Menu" panel.
  */
 export function Header({ name, sections }: Props) {
   const active = useActiveSection(['top', ...sections.map((s) => s.id)])
@@ -27,12 +27,10 @@ export function Header({ name, sections }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
-  // "Past the hero": the bottom of #top is above the bar.
+  // Transparent only at the very top, over the hero; paper as soon as the page moves.
   useEffect(() => {
     const update = () => {
-      const hero = document.getElementById('top')
-      const past = hero ? hero.getBoundingClientRect().bottom <= BAR_HEIGHT : window.scrollY > BAR_HEIGHT
-      setScrolled(past)
+      setScrolled(window.scrollY > SCROLLED_AFTER)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

@@ -5,12 +5,17 @@ interface Props {
   media: MediaRef
   /** Decorative copy (the floating hover plate): hidden from screen readers. */
   decorative?: boolean
+  /** The plate may scroll sideways (the drawer's diagram): keyboard users can focus it and scroll with the arrows. */
+  scrollable?: boolean
 }
 
 /** A picture on a drafting plate: thin rule border, small radius, caption only when one was approved. */
-export function FigurePlate({ media, decorative = false }: Props) {
+export function FigurePlate({ media, decorative = false, scrollable = false }: Props) {
   return (
-    <figure className={styles.plate}>
+    <figure
+      className={styles.plate}
+      {...(scrollable && { tabIndex: 0, role: 'group', 'aria-label': media.alt })}
+    >
       <img
         className={styles.image}
         src={media.src}

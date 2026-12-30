@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { Repo } from '../../../shared/types.ts'
-import { getProjectInfo, getProjectSlugs, getRepos } from '../lib/api.ts'
+import { getInitialRepos, getProjectInfo, getProjectSlugs, getRepos } from '../lib/api.ts'
 import { prefersReducedMotion } from '../lib/motion.ts'
 import { parseProjectHash } from '../lib/projectLinks.ts'
 import { CaseStudyDrawer } from './CaseStudyDrawer.tsx'
@@ -19,7 +19,7 @@ const EDGE = 16 // px kept clear of the viewport edges
  * figure plate next to the cursor; touch gets plain rows.
  */
 export function Projects() {
-  const [repos, setRepos] = useState<Repo[] | null>(null)
+  const [repos, setRepos] = useState<Repo[] | null>(getInitialRepos)
   const [error, setError] = useState(false)
   // The open project's slug. A slug from the URL hash stays here until the repo list has loaded
   // (it may come from a slow fetch), and the drawer opens as soon as the repos arrive.

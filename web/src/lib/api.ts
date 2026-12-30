@@ -42,6 +42,14 @@ export async function getRepos(signal?: AbortSignal): Promise<Repo[]> {
 }
 
 /**
+ * The repo list for the first render when it is already bundled (the static build has no API), so the
+ * projects section doesn't start empty and push the page down when it fills in. Null when the API is used.
+ */
+export function getInitialRepos(): Repo[] | null {
+  return apiEnabled ? null : (snapshot as Repo[])
+}
+
+/**
  * Site profile. Synchronous on purpose: it's static content from shared/portfolio.config.ts,
  * bundled into the page, and isn't served by the API (decisions/0012).
  */
