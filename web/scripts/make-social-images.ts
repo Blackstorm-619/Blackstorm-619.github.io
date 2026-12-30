@@ -33,21 +33,21 @@ if (!browser) {
   process.exit(1)
 }
 
-function fontUrl(pkg: string, file: string) {
-  return pathToFileURL(join(webDir, 'node_modules/@fontsource-variable', pkg, 'files', file)).href
-}
+// Archivo Variable (width axis) embedded as a data URL, so the screenshot needs no file access to the font.
+const archivo = readFileSync(
+  join(webDir, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'),
+).toString('base64')
 
 const fontFaces = `
-  @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('${fontUrl('space-grotesk', 'space-grotesk-latin-wght-normal.woff2')}') format('woff2'); }
-  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('${fontUrl('inter', 'inter-latin-wght-normal.woff2')}') format('woff2'); }
-  @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; src: url('${fontUrl('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')}') format('woff2'); }
+  @font-face { font-family: 'Archivo'; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url('data:font/woff2;base64,${archivo}') format('woff2'); }
 `
 
 function escapeHtml(text: string) {
   return text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c)
 }
 
-// Same palette as the site's tokens in src/index.css.
+// Light-mode palette from the site's tokens in src/index.css: drafting paper with a 24px grid.
 const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
   ${fontFaces}
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
@@ -55,28 +55,28 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     box-sizing: border-box;
     display: flex; flex-direction: column; justify-content: center;
     padding: 0 96px;
-    background:
-      radial-gradient(640px 420px at 88% 8%, rgba(34, 211, 238, 0.14), transparent 70%),
-      radial-gradient(520px 380px at 6% 100%, rgba(34, 211, 238, 0.06), transparent 70%),
-      #050507;
-    color: #f4f4f5;
+    background-color: #EEF2F5;
+    background-image:
+      linear-gradient(#DCE3EA 1px, transparent 1px),
+      linear-gradient(90deg, #DCE3EA 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #13233A;
+    font-family: 'Archivo', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .label { display: flex; align-items: center; gap: 18px; font: 500 22px/1 'JetBrains Mono', monospace;
-    letter-spacing: 0.1em; text-transform: uppercase; color: #22d3ee; }
-  .label::before { content: ''; width: 56px; height: 3px; border-radius: 3px; background: #22d3ee; }
-  h1 { margin: 36px 0 28px; font: 700 104px/1.02 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
-  p { margin: 0; max-width: 960px; font: 400 32px/1.5 'Inter', sans-serif; color: #9ca3af; }
+  h1 { margin: 0 0 28px; font-size: 128px; line-height: 1; font-weight: 750; font-stretch: 75%; letter-spacing: -0.01em; }
+  p { margin: 0; max-width: 960px; font-size: 32px; line-height: 1.5; font-weight: 400; color: #4A5A6E; }
+  .host { margin-top: 44px; font-size: 26px; font-weight: 500; color: #13233A; }
 </style></head><body>
-  <div class="label">${escapeHtml(SITE_HOST)}</div>
   <h1>${escapeHtml(config.name)}</h1>
   <p>${escapeHtml(config.tagline)}</p>
+  <div class="host">${escapeHtml(SITE_HOST)}</div>
 </body></html>`
 
 // The favicon fills the whole icon: iOS rounds the corners itself, so the SVG's own rounded corners would show as
 // dark wedges. The page background takes the favicon's first fill colour, so those corners match.
 const favicon = readFileSync(join(publicDir, 'favicon.svg'), 'utf8')
-const faviconFill = /fill="(#[0-9a-fA-F]{3,8})"/.exec(favicon)?.[1] ?? '#050507'
+const faviconFill = /fill="(#[0-9a-fA-F]{3,8})"/.exec(favicon)?.[1] ?? '#13233A'
 const iconHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
   html, body { margin: 0; width: 180px; height: 180px; overflow: hidden; background: ${faviconFill}; }
   img { display: block; width: 180px; height: 180px; }

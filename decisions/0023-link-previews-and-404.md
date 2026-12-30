@@ -24,3 +24,6 @@ Before launch, a shared link to the site showed no preview card, iOS had no home
 - Social platforms cache previews: after changing `og.png`, a platform may show the old card until its cache expires (most have a "re-scrape" tool).
 - If the site ever moves to a project repo or a custom domain, update the absolute URLs in `index.html`, the `SITE_HOST` label in the script, and the `/` home link in `404.html`.
 - The touch icon follows the favicon: a dark `#050507` "A" on a cyan `#22d3ee` rounded square, replacing the original indigo (`#4f46e5`) one. A solid cyan fill reads at 16px on both light and dark tab bars, where a thin cyan border on a dark square would blur. Changing it means editing `public/favicon.svg` and rerunning the script.
+
+## Note, 2026-12-30: drafting palette
+The drafting redesign moved the images to the new look; the decision above is unchanged. `og.png` is now `#EEF2F5` paper with a `#DCE3EA` 24px grid, the name in condensed Archivo (`#13233A`), the tagline in `#4A5A6E` and the site address in sentence-case Archivo, with no label. Archivo Variable is embedded in the page as a data URL. The favicon is a `#EEF2F5` "A" on a `#13233A` square with 2px corners, drawn as an SVG path (no font needed); the touch icon is still the favicon filling 180×180. The earlier cyan colours in the Consequences section are superseded.
