@@ -257,6 +257,9 @@ const config: PortfolioConfig = {
   //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>-<mode>.svg -b transparent -c diagrams/mermaid.<mode>.json -p <puppeteer.json>
   //   (<mode> is light or dark). Then set diagram: { src: '/diagrams/<name>', alt: '...' }: no extension, because the
   //   drawer appends -light.svg or -dark.svg to match the current theme.
+  // Project sheets (decision 0029): after changing any case-study text, result or media below, re-run
+  //   node scripts/make-project-sheets.ts   (in web/)
+  // and commit the PDFs in web/public/sheets/.
   featuredRepos: [
     {
       name: 'Motiverse_video_query',

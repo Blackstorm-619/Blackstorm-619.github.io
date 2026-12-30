@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { CaseStudy, Repo } from '../../../shared/types.ts'
 import { useTheme } from '../hooks/useTheme.ts'
-import type { ProjectInfo } from '../lib/api.ts'
+import { sitePath, type ProjectInfo } from '../lib/api.ts'
 import { duration, easing, prefersReducedMotion } from '../lib/motion.ts'
 import { projectLink } from '../lib/projectLinks.ts'
 import { FigurePlate } from './FigurePlate.tsx'
@@ -157,6 +157,9 @@ export function CaseStudyDrawer({ repo, info, onClose }: Props) {
               Live site<span className="sr-only"> for {info.title}</span>
             </a>
           )}
+          <a className={styles.action} href={sitePath(`/sheets/${info.slug}.pdf`)} target="_blank" rel="noreferrer">
+            Project sheet (PDF)<span className="sr-only"> for {info.title}</span>
+          </a>
           <button type="button" className={styles.action} onClick={copyLink}>
             {copied ? 'Copied' : 'Copy link'}
           </button>
