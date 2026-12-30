@@ -91,6 +91,7 @@ export function getProjectInfo(repoName: string): ProjectInfo {
     ...entry.caseStudy,
     preview: withSitePath(entry.caseStudy.preview),
     demo: withSitePath(entry.caseStudy.demo),
+    gallery: entry.caseStudy.gallery?.map((shot) => ({ ...shot, src: sitePath(shot.src) })),
     diagram: withSitePath(entry.caseStudy.diagram),
   }
   return { title: entry?.title ?? repoDisplayName(repoName), caseStudy }

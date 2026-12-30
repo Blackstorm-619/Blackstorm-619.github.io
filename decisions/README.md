@@ -28,6 +28,7 @@ One file per decision, numbered in order (`NNNN-short-title.md`). Records are ne
 | 0022 | [Spotify iFrame API for music, local files for interest media](0022-spotify-embed-and-local-interest-media.md) | Accepted |
 | 0023 | [Link previews, touch icon and a self-contained 404 page](0023-link-previews-and-404.md) | Accepted |
 | 0024 | [Project content from the READMEs, and Chatbots removed](0024-project-content-from-readmes.md) | Accepted (supersedes 0020 in part) |
+| 0025 | [Drawer gallery and demo videos](0025-drawer-gallery-and-demo-videos.md) | Accepted (extends 0020, 0024) |
 
 ## Template
 

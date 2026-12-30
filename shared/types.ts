@@ -35,9 +35,11 @@ export interface CaseStudy {
   /** Screenshot or GIF for the hover preview and the drawer's media slot. Without one, the hover shows a
    * text-style card and the drawer shows no media box. */
   preview?: MediaRef
-  /** Animated demo (animated WebP) for the drawer's media slot, in place of `preview`. The hover keeps the
-   * still `preview`, and so does the drawer when the visitor prefers reduced motion. */
+  /** Demo video (.mp4) shown first in the drawer, with `preview` as its poster. Muted, looping, with controls;
+   * it doesn't autoplay for visitors who prefer reduced motion. The hover card keeps the still `preview`. */
   demo?: MediaRef
+  /** More screenshots for the drawer, after the demo and `preview`, picked from a thumbnail strip. */
+  gallery?: MediaRef[]
   /** Architecture diagram, pre-rendered from web/diagrams/<name>.mmd. Without one, an empty slot is shown. */
   diagram?: MediaRef
 }

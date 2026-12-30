@@ -244,7 +244,8 @@ const config: PortfolioConfig = {
   //
   // caseStudy (decisions/0020, 0024): text from the project READMEs; a missing section shows "Coming soon".
   // preview: a 16:10 WebP in web/public/projects/ (1280x800, quality 82), cropped from the README's screenshots.
-  // demo: an animated WebP in web/public/projects/, converted from the README's demo GIF; the drawer plays it.
+  // demo: an MP4 in web/public/projects/ (H.264, about 960px wide, no audio), from the README's demo GIF or video.
+  // gallery: more 16:10 WebP screenshots for the drawer's thumbnail strip, cropped like `preview` (decisions/0025).
   // diagram: the README's architecture flowchart, copied to web/diagrams/<name>.mmd and rendered, in web/, with
   //   npx @mermaid-js/mermaid-cli -i diagrams/<name>.mmd -o public/diagrams/<name>.svg -b transparent -c diagrams/mermaid.config.json
   // then set diagram: { src: '/diagrams/<name>.svg', alt: '...' }.
@@ -270,9 +271,19 @@ const config: PortfolioConfig = {
           alt: 'Dashcam search for "Vehicle loses traction in desert with clear weather": the query pipeline shows the raw filter, a vehicle-control correction, and the final filter.',
         },
         demo: {
-          src: '/projects/motiverse-video-query-demo.webp',
+          src: '/projects/motiverse-video-query-demo.mp4',
           alt: 'Demo: an exclusion query, then a query where a correction rule fires.',
         },
+        gallery: [
+          {
+            src: '/projects/motiverse-video-query-exclusion.webp',
+            alt: 'Exclusion query "Show t-bone collisions but exclude silver vehicles": the excluded vehicles are shown in rose, and no correction was needed.',
+          },
+          {
+            src: '/projects/motiverse-video-query-search.webp',
+            alt: 'The search screen, "What footage are you looking for?", with example queries.',
+          },
+        ],
         diagram: {
           src: '/diagrams/motiverse-video-query.svg',
           alt: 'Architecture: the web UI and the CLI send queries into the pipeline. A QueryParser uses Claude on Amazon Bedrock or an offline keyword parser; its filter goes through schema validation, five domain corrections, then filtering over the dataset (sample TSV, local TSV or S3).',
@@ -299,6 +310,16 @@ const config: PortfolioConfig = {
           src: '/projects/gpt2-from-scratch.webp',
           alt: 'The Playground: GPT-2 124M continues "Every effort moves you", with greedy and sampled output side by side and the logit lens open on one token.',
         },
+        gallery: [
+          {
+            src: '/projects/gpt2-from-scratch-instruct.webp',
+            alt: 'Instruct tab comparing the instruction-tuned 355M model, which answers in one line and stops, with base GPT-2, which repeats the input until the token limit.',
+          },
+          {
+            src: '/projects/gpt2-from-scratch-spam.webp',
+            alt: 'Spam Detector labelling the book\'s "cash prize" message as spam, 62.2% confident, matching the book\'s label.',
+          },
+        ],
         diagram: {
           src: '/diagrams/gpt2-from-scratch.svg',
           alt: 'Architecture: the chapter notebooks, the scripts and the FastAPI server all import the llm/ package. The scripts write checkpoints and the API loads them; the React + Vite web app talks to the API over /api with server-sent events.',
@@ -323,6 +344,20 @@ const config: PortfolioConfig = {
           src: '/projects/feedrank.webp',
           alt: 'The FeedRank feed in the dark theme: user avatars, post and score stats, the ranking formula, and the top-ranked post.',
         },
+        demo: {
+          src: '/projects/feedrank-demo.mp4',
+          alt: 'Demo: liking and commenting on posts moves them up and down the ranked feed, with rank-change chips and the score formula on hover.',
+        },
+        gallery: [
+          {
+            src: '/projects/feedrank-rank-change.webp',
+            alt: 'The ranked feed after a like, light theme: chips under the rank numbers show which posts moved up or down.',
+          },
+          {
+            src: '/projects/feedrank-score-drawer.webp',
+            alt: "A post's drawer, light theme: its score broken into engagement and time decay, above its comments.",
+          },
+        ],
         diagram: {
           src: '/diagrams/feedrank.svg',
           alt: 'Architecture: the React SPA calls nginx, which serves the static assets and proxies /api to the C++17 Crow API. Behind it sit validation, the FeedManager (bounded min-heap top-k) and a mutex-guarded database layer over SQLite in WAL mode on a named volume.',
@@ -346,9 +381,19 @@ const config: PortfolioConfig = {
           alt: 'The Compare view: Dijkstra, A*, BFS and DFS solve the same 51×31 maze side by side, each with its cells visited, path length and time.',
         },
         demo: {
-          src: '/projects/pathfinding-visualizer-demo.webp',
+          src: '/projects/pathfinding-visualizer-demo.mp4',
           alt: 'A* solving a generated 81×49 maze in the Visualizer, then Dijkstra, A*, BFS and DFS racing side by side in the Compare view.',
         },
+        gallery: [
+          {
+            src: '/projects/pathfinding-visualizer-grid.webp',
+            alt: 'The Visualizer: A* on a generated 51×31 maze, with cells visited, path length and search time.',
+          },
+          {
+            src: '/projects/pathfinding-visualizer-desktop.webp',
+            alt: 'The native SFML desktop app: Dijkstra on maze1, 7,894 cells visited, path length 160.',
+          },
+        ],
         diagram: {
           src: '/diagrams/pathfinding-visualizer.svg',
           alt: 'Architecture: the Vite + React web app calls pathd (cpp-httplib server and JSON API) over HTTP. pathd and the SFML 3 desktop app both use the pathcore static library (grid, search, maze generator) and load maze files; ctest covers pathcore and the API.',
@@ -373,6 +418,12 @@ const config: PortfolioConfig = {
           src: '/projects/ap-market.webp',
           alt: 'The AP Market shop floor, "Desk gear, one of each": a bought desk lamp hangs on "Your line" above the grid of items for sale.',
         },
+        gallery: [
+          {
+            src: '/projects/ap-market-product.webp',
+            alt: 'An item drawer for the Ergonomic Mouse, with its description, Add to cart and Buy now.',
+          },
+        ],
         diagram: {
           src: '/diagrams/ap-market.svg',
           alt: 'Architecture: the React SPA calls the Flask JSON API, and the Jinja pages post forms to the HTML routes. Both use the shared cart and checkout rules, which write to the SQLAlchemy database and call the Razorpay or mock payment gateway; the browser opens the Razorpay Checkout widget.',

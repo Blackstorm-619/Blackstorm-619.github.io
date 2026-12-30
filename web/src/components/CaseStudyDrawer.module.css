@@ -128,22 +128,6 @@
   margin-top: var(--space-6);
 }
 
-/* Screenshot or GIF slot; not rendered at all until the config sets a preview. */
-.media {
-  margin: var(--space-8) 0 var(--space-4);
-}
-
-.media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-  background: var(--bg-main);
-}
-
 .section {
   padding-top: var(--space-8);
 }
