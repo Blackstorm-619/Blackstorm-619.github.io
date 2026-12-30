@@ -1,26 +1,31 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { Repo } from '../../../shared/types.ts'
-import { getProjectInfo, getRepos } from '../lib/api.ts'
+import { getProjectInfo, getProjectSlugs, getRepos } from '../lib/api.ts'
 import { prefersReducedMotion } from '../lib/motion.ts'
+import { parseProjectHash } from '../lib/projectLinks.ts'
 import { CaseStudyDrawer } from './CaseStudyDrawer.tsx'
-import { ProjectPreview } from './ProjectPreview.tsx'
+import { FigurePlate } from './FigurePlate.tsx'
 import styles from './Projects.module.css'
 
 const FINE_HOVER_QUERY = '(hover: hover) and (pointer: fine)'
-const PREVIEW_GAP = 28 // px between the cursor and the floating preview
+const PREVIEW_GAP = 28 // px between the cursor and the floating plate
 const EDGE = 16 // px kept clear of the viewport edges
 
 /**
- * Projects (milestone 7): an index of rows. Every row opens its case-study drawer, and has its
- * own GitHub link. With a mouse, hovering a row shifts it, highlights its tags and shows a
- * floating preview next to the cursor; keyboard focus gets the same shift and highlight, and
- * touch gets plain rows (no preview).
+ * Projects (spec 7.3): an index of rows, each with its pencil result, description, stack and a GitHub
+ * link. Every row opens its case-study drawer, and the drawer has a #slug link (the hash follows it
+ * with replaceState, so Back never walks through drawers). With a mouse, hovering a row fades in its
+ * figure plate next to the cursor; touch gets plain rows.
  */
 export function Projects() {
   const [repos, setRepos] = useState<Repo[] | null>(null)
   const [error, setError] = useState(false)
-  const [openName, setOpenName] = useState<string | null>(null)
+  // The open project's slug. A slug from the URL hash stays here until the repo list has loaded
+  // (it may come from a slow fetch), and the drawer opens as soon as the repos arrive.
+  const [openSlug, setOpenSlug] = useState<string | null>(() => parseProjectHash(window.location.hash, getProjectSlugs()))
+  // True while the open slug came from the URL: the page then scrolls to the section once.
+  const scrollPending = useRef(openSlug !== null)
   // Floating preview: which repo it shows (kept while fading out) and whether it's visible.
   const [previewName, setPreviewName] = useState<string | null>(null)
   const [previewVisible, setPreviewVisible] = useState(false)
@@ -39,6 +44,32 @@ export function Projects() {
       })
     return () => controller.abort()
   }, [])
+
+  // The page renders client-side, so the browser's own jump to #projects has already missed: do it here.
+  useEffect(() => {
+    if (window.location.hash === '#projects') document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const slug = parseProjectHash(window.location.hash, getProjectSlugs())
+      if (slug) {
+        scrollPending.current = true
+        setOpenSlug(slug)
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const openRepo = repos?.find((r) => getProjectInfo(r.name).slug === openSlug)
+
+  // Once the drawer's repo is known, bring the section into view (only for links from the URL).
+  useEffect(() => {
+    if (!openRepo || !scrollPending.current) return
+    scrollPending.current = false
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
+  }, [openRepo])
 
   // Measure the preview when its content changes (one layout read), then place it before paint.
   useLayoutEffect(() => {
@@ -110,9 +141,17 @@ export function Projects() {
     setPreviewVisible(false)
   }
 
-  const previewRepo = repos?.find((r) => r.name === previewName)
-  const openRepo = repos?.find((r) => r.name === openName)
   const openInfo = openRepo ? getProjectInfo(openRepo.name) : null
+
+  const openDrawer = (repo: Repo) => {
+    hidePreview()
+    history.replaceState(null, '', '#' + getProjectInfo(repo.name).slug)
+    setOpenSlug(getProjectInfo(repo.name).slug)
+  }
+  const closeDrawer = () => {
+    history.replaceState(null, '', '#projects')
+    setOpenSlug(null)
+  }
 
   return (
     <section id="projects" className="container section">
@@ -131,39 +170,28 @@ export function Projects() {
 
       {repos && repos.length > 0 && (
         <ol className={styles.list} onPointerMove={onListMove} onPointerLeave={hidePreview}>
-          {repos.map((repo, index) => {
+          {repos.map((repo) => {
             const info = getProjectInfo(repo.name)
-            const tags = info.caseStudy?.stack ?? (repo.language ? [repo.language] : [])
+            const stack = info.caseStudy?.stack ?? (repo.language ? [repo.language] : [])
             return (
               <li key={repo.name} className={styles.item} data-repo={repo.name} onPointerEnter={onRowEnter(repo.name)}>
-                <div className={styles.shift}>
-                  <span className={styles.index} aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                <div className={styles.row}>
                   <div className={styles.main}>
                     <h3 className={styles.title}>
                       <button
                         type="button"
                         className={styles.stretch}
                         aria-haspopup="dialog"
-                        onClick={() => {
-                          hidePreview()
-                          setOpenName(repo.name)
-                        }}
+                        onClick={() => openDrawer(repo)}
                       >
                         <span className={styles.label}>{info.title}</span>
                         <span className="sr-only">: open the case study</span>
                       </button>
                     </h3>
+                    {info.result && <p className={styles.result}>{info.result}</p>}
                     {repo.description && <p className={styles.description}>{repo.description}</p>}
+                    {stack.length > 0 && <p className={styles.stack}>{stack.join(', ')}</p>}
                   </div>
-                  {tags.length > 0 && (
-                    <ul className={styles.tags} aria-label="Tech stack">
-                      {tags.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                  )}
                   {/* Sits above the row-wide button (z-index), so it opens GitHub, not the drawer. */}
                   <a
                     className={styles.action}
@@ -172,8 +200,7 @@ export function Projects() {
                     rel="noreferrer"
                     onClick={(event) => event.stopPropagation()}
                   >
-                    GitHub<span className="sr-only">: {info.title} code (opens in a new tab)</span>{' '}
-                    <span aria-hidden="true">↗</span>
+                    GitHub<span className="sr-only">: {info.title} code (opens in a new tab)</span>
                   </a>
                 </div>
               </li>
@@ -182,8 +209,8 @@ export function Projects() {
         </ol>
       )}
 
-      {/* Floating preview (mouse only), in <body> so no Reveal transform offsets it. The box is always
-          mounted (at opacity 0) once the list exists, so even the first hover fades in. */}
+      {/* Floating plates (mouse only), in <body> so no ancestor transform offsets them. All plates are
+          stacked, so changing project cross-fades them (opacity, 240ms). */}
       {repos &&
         repos.length > 0 &&
         createPortal(
@@ -193,12 +220,21 @@ export function Projects() {
             data-visible={previewVisible ? '' : undefined}
             aria-hidden="true"
           >
-            {previewRepo && <ProjectPreview repo={previewRepo} info={getProjectInfo(previewRepo.name)} />}
+            {repos.map((repo) => {
+              const preview = getProjectInfo(repo.name).caseStudy?.preview
+              return (
+                preview && (
+                  <div key={repo.name} className={styles.plate} data-active={repo.name === previewName ? '' : undefined}>
+                    <FigurePlate media={preview} decorative />
+                  </div>
+                )
+              )
+            })}
           </div>,
           document.body,
         )}
 
-      {openRepo && openInfo && <CaseStudyDrawer repo={openRepo} info={openInfo} onClose={() => setOpenName(null)} />}
+      {openRepo && openInfo && <CaseStudyDrawer key={openRepo.name} repo={openRepo} info={openInfo} onClose={closeDrawer} />}
     </section>
   )
 }

@@ -258,6 +258,8 @@ const config: PortfolioConfig = {
   featuredRepos: [
     {
       name: 'Motiverse_video_query',
+      slug: 'motiverse-video-query',
+      result: "2nd place at MotiveVerse AI Hackathon 2025, 83.2/90",
       title: 'Motiverse Video Query',
       description:
         'Natural-language search over dashcam video metadata. 2nd place, MotiveVerse AI Hackathon 2025.',
@@ -298,6 +300,8 @@ const config: PortfolioConfig = {
     },
     {
       name: 'LLM_from_scratch_solo',
+      slug: 'gpt2-from-scratch',
+      result: "Matches the book: 95.67% spam accuracy",
       title: 'GPT-2 from Scratch',
       description:
         'GPT-2 built from first principles in PyTorch, served through FastAPI and a React app that lets you look inside the model while it writes.',
@@ -334,6 +338,8 @@ const config: PortfolioConfig = {
     },
     {
       name: 'feedrank',
+      slug: 'feedrank',
+      result: "Top k in O(n log k), checked against std::sort",
       title: 'FeedRank',
       caseStudy: {
         hook: 'A social feed whose ranking engine is written in C++17. Its React frontend shows ranks moving live as people like and comment.',
@@ -372,6 +378,8 @@ const config: PortfolioConfig = {
     },
     {
       name: 'pathfinding-visualizer',
+      slug: 'pathfinding-visualizer',
+      result: "Four algorithms, one C++17 core, 47 tests",
       title: 'Pathfinding Visualizer',
       description:
         'Dijkstra, A*, BFS and DFS on an editable grid, from one C++17 core shared by a native SFML desktop app and a React web app.',
@@ -408,6 +416,8 @@ const config: PortfolioConfig = {
     },
     {
       name: 'flask-ecommerce-app',
+      slug: 'ap-market',
+      result: "Can't charge twice or sell an item twice",
       title: 'AP Market',
       description:
         'A Flask shop where every item exists once, with Razorpay checkout and two frontends (React + TypeScript, and Jinja) over one database.',

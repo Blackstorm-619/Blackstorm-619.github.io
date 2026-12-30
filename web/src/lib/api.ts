@@ -68,9 +68,16 @@ export function getInterests(): InterestGroup[] {
   })
 }
 
+/** Slugs of the featured projects, for #slug links. */
+export function getProjectSlugs(): string[] {
+  return config.featuredRepos.map((r) => r.slug)
+}
+
 /** What the config adds to a GitHub repo: display title and case study. */
 export interface ProjectInfo {
+  slug: string
   title: string
+  result?: string
   caseStudy?: CaseStudy
 }
 
@@ -94,14 +101,19 @@ export function getProjectInfo(repoName: string): ProjectInfo {
     gallery: entry.caseStudy.gallery?.map((shot) => ({ ...shot, src: sitePath(shot.src) })),
     diagram: withSitePath(entry.caseStudy.diagram),
   }
-  return { title: entry?.title ?? repoDisplayName(repoName), caseStudy }
+  return {
+    slug: entry?.slug ?? repoName.toLowerCase(),
+    title: entry?.title ?? repoDisplayName(repoName),
+    result: entry?.result,
+    caseStudy,
+  }
 }
 
 /**
  * Turns a site-root path from the config ("/resume.pdf") into one that works under the deploy's
  * base path: GitHub Pages serves a project repo at /<repo>/. Full URLs are returned unchanged.
  */
-function sitePath(url: string): string {
+export function sitePath(url: string): string {
   if (!url.startsWith('/') || url.startsWith('//')) return url
   return import.meta.env.BASE_URL.replace(/\/$/, '') + url
 }

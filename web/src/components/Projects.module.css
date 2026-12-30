@@ -1,63 +1,27 @@
-/* Projects index (milestone 7). Only transform, opacity and clip-path animate. */
+/* Projects index (spec 7.3). Only opacity animates. */
 
 .status {
-  color: var(--text-secondary);
+  color: var(--ink-muted);
 }
 
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--rule);
 }
 
 .item {
-  position: relative; /* the title's button or link stretches over the whole row */
-  border-bottom: 1px solid var(--border-subtle);
+  position: relative; /* the title's button stretches over the whole row */
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Cyan bar on the left edge, grown on hover or focus. */
-.item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: var(--space-4);
-  bottom: var(--space-4);
-  width: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.shift {
+.row {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: var(--space-2) var(--space-6);
-  padding: var(--space-6) var(--space-4);
-}
-
-/* What shifts on hover/focus. Never an ancestor of .stretch::after, so the row-wide hit area
-   and focus ring stay on the row (a transformed ancestor would become their containing block). */
-.index,
-.label,
-.description,
-.tags,
-.action {
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.label {
-  display: inline-block;
-}
-
-.index {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  color: var(--text-secondary);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2) var(--space-8);
+  padding: var(--space-6) 0;
 }
 
 .main {
@@ -65,7 +29,9 @@
 }
 
 .title {
-  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); /* a step under --text-title */
+  margin: 0;
+  font-size: var(--text-heading);
+  font-stretch: 75%;
   line-height: var(--leading-tight);
 }
 
@@ -75,10 +41,9 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text-primary);
+  color: var(--ink);
   font: inherit;
   text-align: left;
-  text-decoration: none;
   cursor: pointer;
 }
 
@@ -89,164 +54,117 @@
   z-index: 1;
 }
 
-/* Focus ring around the whole row, not just the title. */
 .stretch:focus-visible {
   outline: none;
 }
 
 .stretch:focus-visible::after {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-plate);
+}
+
+.label {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+/* Pencil result with a leader line: a 20px rule and a 3px dot, drawn in CSS. */
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  color: var(--pencil);
+}
+
+.result::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 3px;
+  background:
+    linear-gradient(var(--pencil), var(--pencil)) left center / 17px 1px no-repeat,
+    radial-gradient(circle at center, var(--pencil) 1.5px, transparent 1.6px) right center / 3px 3px no-repeat;
 }
 
 .description {
   max-width: var(--measure);
-  margin: var(--space-1) 0 0;
-  overflow: hidden;
+  margin: var(--space-2) 0 0;
   font-size: var(--text-body);
-  color: var(--text-secondary);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  color: var(--ink);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  max-width: 18rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Tags light up on hover or focus: the cyan fill and ring fade in (opacity), the text turns cyan. */
-.tags li {
-  position: relative;
-  isolation: isolate;
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-}
-
-.tags li::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--accent-sheen);
-  box-shadow: inset 0 0 0 1px var(--accent-glow);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
+.stack {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }
 
 .action {
   position: relative;
   z-index: 2; /* above .stretch::after */
-  margin: -0.5rem;
-  padding: 0.5rem; /* larger tap target without moving the text */
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  text-decoration: none;
+  padding: var(--space-2) 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   white-space: nowrap;
 }
 
 .action:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.item:has(:focus-visible) .label {
+  text-decoration-color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .item:hover .label {
+    text-decoration-color: var(--ink);
+  }
+
   .action:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    color: var(--pencil);
   }
 }
 
-/* Hover (mouse) and keyboard focus (:focus-visible, so a mouse click does not leave it lit): shift right, bar, tags and action light up. */
-.item:has(:focus-visible)::before {
-  transform: scaleY(1);
-}
-
-.item:has(:focus-visible) :is(.index, .label, .description, .tags, .action) {
-  transform: translate3d(12px, 0, 0);
-}
-
-.item:has(:focus-visible) .tags li::before {
-  opacity: 1;
-}
-
-.item:has(:focus-visible) .tags li,
-.item:has(:focus-visible) .action,
-.item:has(:focus-visible) .index {
-  color: var(--accent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .item:hover::before {
-    transform: scaleY(1);
-  }
-
-  .item:hover :is(.index, .label, .description, .tags, .action) {
-    transform: translate3d(12px, 0, 0);
-  }
-
-  .item:hover .tags li::before {
-    opacity: 1;
-  }
-
-  .item:hover .tags li,
-  .item:hover .action,
-  .item:hover .index {
-    color: var(--accent);
-  }
-}
-
-/* Floating preview next to the cursor (Projects.tsx positions it; mouse only). */
+/* Floating plates next to the cursor (Projects.tsx positions it; mouse only). */
 .floating {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 40; /* under the navbar (50) */
+  display: grid;
   width: 20rem;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  transition: opacity var(--dur-slow) var(--ease-out);
 }
 
 .floating[data-visible] {
   opacity: 1;
 }
 
-/* Narrow screens: title and description, then the tags and the action stacked below. */
+/* All plates share one grid cell; the active one is opaque. */
+.plate {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.plate[data-active] {
+  opacity: 1;
+}
+
 @media (max-width: 760px) {
-  .shift {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    padding: var(--space-4) var(--space-2);
-  }
-
-  .description {
-    white-space: normal;
-  }
-
-  .tags {
-    grid-column: 2;
-    justify-content: flex-start;
-    max-width: none;
-  }
-
-  .action {
-    grid-column: 2;
+  .row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .floating {
@@ -255,19 +173,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item::before,
-  .index,
   .label,
-  .description,
-  .tags,
-  .action,
-  .tags li::before,
-  .floating {
+  .floating,
+  .plate {
     transition: none;
-  }
-
-  .item:has(:focus-visible) :is(.index, .label, .description, .tags, .action),
-  .item:hover :is(.index, .label, .description, .tags, .action) {
-    transform: none;
   }
 }

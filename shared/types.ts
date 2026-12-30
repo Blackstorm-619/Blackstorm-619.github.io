@@ -18,6 +18,8 @@ export interface MediaRef {
   src: string
   /** Describes the picture for screen readers. Required: every preview and diagram needs one. */
   alt: string
+  /** Optional figure caption. Only written when the owner approves the text. */
+  caption?: string
 }
 
 /**
@@ -48,6 +50,10 @@ export interface CaseStudy {
 export interface FeaturedRepo {
   /** Repo name on GitHub, exactly as in the URL. */
   name: string
+  /** URL fragment for the project's link ("#feedrank"): lowercase letters, digits and hyphens. */
+  slug: string
+  /** One-line result shown in pencil on the project row (approved copy only). */
+  result?: string
   /** Shown instead of the GitHub description, if set. */
   description?: string
   /** Display name, e.g. "FeedRank". Defaults to the repo name with _ and - as spaces. */
