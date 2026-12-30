@@ -1,48 +1,32 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
-import { applyTheme, readThemePref, resolveTheme, saveThemePref } from '../lib/theme.ts'
+import { useSyncExternalStore } from 'react'
+import { applyTheme } from '../lib/theme.ts'
 import type { ThemeMode, ThemePref } from '../lib/theme.ts'
+import { createThemeStore } from '../lib/themeStore.ts'
+import type { ThemeStore } from '../lib/themeStore.ts'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
-// Reading window.localStorage itself can throw when storage is blocked.
-function getStorage(): Storage | null {
-  try {
-    return window.localStorage
-  } catch {
-    return null
+let store: ThemeStore | undefined
+
+// Created on first use: one store and one matchMedia listener for the whole page.
+function getStore(): ThemeStore {
+  if (!store) {
+    const query = window.matchMedia(DARK_QUERY)
+    store = createThemeStore({
+      getStorage: () => window.localStorage, // the getter itself throws when storage is blocked
+      systemDark: () => query.matches,
+      apply: applyTheme,
+    })
+    query.addEventListener('change', () => store?.systemChanged())
   }
+  return store
 }
 
-function subscribeMode(onChange: () => void): () => void {
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => observer.disconnect()
-}
-
-function getMode(): ThemeMode {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-}
+const subscribe = (onChange: () => void) => getStore().subscribe(onChange)
 
 /** Current theme: `mode` is what is shown (also for canvas and diagram code), `pref` is the user's choice. */
 export function useTheme(): { mode: ThemeMode; pref: ThemePref; setPref: (pref: ThemePref) => void } {
-  const mode = useSyncExternalStore(subscribeMode, getMode, () => 'light' as ThemeMode)
-  const [pref, setPrefState] = useState<ThemePref>(() => readThemePref(getStorage()))
-
-  // In 'system' mode, follow the OS setting live.
-  useEffect(() => {
-    if (pref !== 'system') return
-    const query = window.matchMedia(DARK_QUERY)
-    const sync = () => applyTheme(resolveTheme('system', query.matches))
-    sync()
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [pref])
-
-  const setPref = useCallback((next: ThemePref) => {
-    saveThemePref(getStorage(), next)
-    setPrefState(next)
-    applyTheme(resolveTheme(next, window.matchMedia(DARK_QUERY).matches))
-  }, [])
-
-  return { mode, pref, setPref }
+  const mode = useSyncExternalStore(subscribe, () => getStore().getMode(), () => 'light' as ThemeMode)
+  const pref = useSyncExternalStore(subscribe, () => getStore().getPref(), () => 'system' as ThemePref)
+  return { mode, pref, setPref: (next) => getStore().setPref(next) }
 }

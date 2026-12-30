@@ -9,7 +9,7 @@
     "build": "npm run fetch-repos && tsc -b && vite build",
     "build:pages": "npm run fetch-repos && tsc -b && vite build --mode pages",
     "lint": "oxlint",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.ts\"",
     "check:contrast": "node scripts/check-contrast.ts",
     "preview": "vite preview"
   },
