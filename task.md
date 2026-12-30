@@ -116,3 +116,16 @@ After the user upgraded the five featured repos on GitHub (pushed 2026-12-26 to 
 - [x] Each step checked: lint, build and `build:pages` pass; drawers checked in the browser; deploy succeeded and live media return 200.
 - [ ] **User:** add the case-study text the READMEs don't cover: Pathfinding's `hardPart` and `tradeOff`, AP Market's `outcome` (hidden until set)
 - [ ] Optional: dark-theme replacements for FeedRank's light screenshots and video if the repo gets them
+
+## Phase 8: Drafting redesign ([0027](decisions/0027-drafting-design-system.md), [0028](decisions/0028-live-pathcore-demo.md), [0029](decisions/0029-project-links-and-sheets.md))
+Branch `drafting-redesign` (spec: `docs/superpowers/specs/2026-12-30-drafting-redesign-design.md`). The dark-only design is replaced by a light and dark drafting design.
+
+- [x] **Design system** (0027): paper, ink and pencil tokens, Archivo Variable only, System/Light/Dark control that follows the system by default, no flash on reload; `npm run check:contrast` checks every text pair (4.5:1 in both modes).
+- [x] **Header, hero and projects index** with `#slug` links to each drawer; the drawer is a spec sheet with light and dark diagrams.
+- [x] **Restyled sections**: Experience, About, Interests and the footer.
+- [x] **Live demo** (0028): "Try the pathfinding core" runs Pathfinding Visualizer's C++ core as WebAssembly (`web/public/wasm/`, rebuilt with `bash scripts/build-wasm.sh`, needs Docker). The recording plays instead if the module can't load.
+- [x] **PDF project sheets** (0029): `node scripts/make-project-sheets.ts` writes `web/public/sheets/`.
+- [x] **Favicon and social images** in the drafting palette.
+- [x] **Final checks** (2026-12-30): web tests (32), lint, `check:contrast`, `build`, `build:pages` (also with `VITE_BASE=/test/`), api tests (20) and typecheck pass. Browser sweep at 1440x900 and 390x844 in both themes: projects on the first screen, no theme flash, `#feedrank` opens its drawer, the demo loads and runs, reduced motion respected, no text under 13px above the fold, keyboard focus visible. Fixes from the sweep: the projects list renders from the bundled snapshot in the static build (layout shift 0.24 to 0), the drawer's diagram is keyboard-focusable, no stray ring on the drawer panel, the header turns opaque as soon as the page scrolls.
+- [x] Lighthouse (mobile, `vite preview` of the pages build): Accessibility 100; Performance 0.85 to 0.89 on this PC (about 0.93 was seen on a fast run). The rest is Total Blocking Time (about 450 ms, in layout of the page and the two pinned decks).
+- [ ] Merge `drafting-redesign` into `main` and push (deploys the site), then check the live site: the theme, `#feedrank`, the demo and one PDF
